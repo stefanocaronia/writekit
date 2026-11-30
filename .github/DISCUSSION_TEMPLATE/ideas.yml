@@ -1,0 +1,15 @@
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: What you would like writekit to do, and for what kind of book. English or Italian.
+    validations:
+      required: true
+
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it matters
+      description: The problem it solves, or how you work around it today.

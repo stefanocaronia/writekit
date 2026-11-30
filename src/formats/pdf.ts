@@ -31,6 +31,12 @@ const CHROME_PATHS_LINUX = [
 ];
 
 function findBrowser(): string | null {
+    // CHROME_PATH wins over the standard locations, and is enough on its own.
+    const configuredPath = process.env.CHROME_PATH;
+    if (configuredPath) {
+        return existsSync(configuredPath) ? configuredPath : null;
+    }
+
     const platform = process.platform;
     let paths: string[] = [];
 
@@ -60,7 +66,9 @@ export async function buildPdf(
     const browserPath = findBrowser();
     if (!browserPath) {
         throw new Error(
-            "No Chrome or Edge found. Install Chrome/Edge or set CHROME_PATH environment variable.",
+            process.env.CHROME_PATH
+                ? `CHROME_PATH points to "${process.env.CHROME_PATH}", which does not exist.`
+                : "No Chrome or Edge found. Install Chrome/Edge or set the CHROME_PATH environment variable to the browser executable.",
         );
     }
 
@@ -89,7 +97,7 @@ export async function buildPdf(
     await writeFile(htmlPath, html, "utf-8");
 
     const browser = await puppeteer.launch({
-        executablePath: process.env.CHROME_PATH || browserPath,
+        executablePath: browserPath,
         headless: true,
         args: ["--no-sandbox", "--disable-setuid-sandbox"],
     });

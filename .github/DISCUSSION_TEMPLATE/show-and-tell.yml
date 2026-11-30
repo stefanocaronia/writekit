@@ -1,0 +1,14 @@
+body:
+  - type: textarea
+    id: work
+    attributes:
+      label: What you made
+      description: A book, a theme, a preset, a plugin… Links and screenshots welcome. English or Italian.
+    validations:
+      required: true
+
+  - type: textarea
+    id: setup
+    attributes:
+      label: How you built it (optional)
+      description: Project type, formats, preset, theme, anything others could reuse.

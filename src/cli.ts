@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 
+import { createRequire } from "node:module";
 import { Command } from "commander";
 import { initCommand } from "./commands/init.js";
 import { buildCommand } from "./commands/build.js";
@@ -15,12 +16,14 @@ import { translateCommand } from "./commands/translate.js";
 import { exportCommand } from "./commands/export.js";
 import { importCommand } from "./commands/import.js";
 
+const packageJson = createRequire(import.meta.url)("../package.json") as { version: string };
+
 const program = new Command();
 
 program
     .name("wk")
     .description("CLI toolkit for writing books, essays, and articles")
-    .version("1.0.8");
+    .version(packageJson.version);
 
 program.addCommand(initCommand);
 program.addCommand(buildCommand);

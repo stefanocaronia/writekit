@@ -18,6 +18,8 @@ npm install -g writekit
 
 Now you can use the `writekit` command. In this guide we will use the shorter alias `wk`.
 
+For PDF output, writekit uses the Google Chrome or Microsoft Edge already installed on your computer. If it cannot find one, or you want another Chromium-based browser, set the `CHROME_PATH` environment variable to the browser's executable.
+
 ### 2. Create a project
 
 ```bash
@@ -723,6 +725,14 @@ See [src/index.ts](./src/index.ts) for the complete list.
 **Any static host** — Just upload the contents of `build/`. The HTML output is a single file with all CSS and images embedded inline — no server required.
 
 For ePub distribution, `wk build epub` produces a standard `.epub` file you can upload to any ebook store or attach to a GitHub Release.
+
+## Getting help
+
+- **Questions** — ask in [Discussions → Q&A](https://github.com/stefanocaronia/writekit/discussions/categories/q-a).
+- **Ideas** — share them in [Discussions → Ideas](https://github.com/stefanocaronia/writekit/discussions/categories/ideas).
+- **Bugs** — open an [issue](https://github.com/stefanocaronia/writekit/issues/new/choose) with the output of `wk --version`, `node --version` and the failing command.
+
+English or Italian, both are fine.
 
 ## License
 
