@@ -35,15 +35,18 @@ export { computeStats } from "./project/stats.js";
 export type { ProjectStats, ChapterStats, DraftStats } from "./project/stats.js";
 
 // Project snapshot (read-only view of a whole project)
-export { loadProjectSnapshot, loadCollections } from "./snapshot/index.js";
+export { loadProjectSnapshot, loadCollections, loadPlanningDocuments } from "./snapshot/index.js";
 export type {
     ProjectSnapshot,
     SnapshotProject,
     SnapshotChapter,
     SnapshotOutlineChapter,
     SnapshotNote,
+    SnapshotTimelineEvent,
     OutlineChapter,
     TimelineEvent,
+    PlanningDocument,
+    PlanningDocumentState,
     Collection,
     CollectionEntry,
     CollectionSection,

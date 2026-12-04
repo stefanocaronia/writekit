@@ -5,10 +5,13 @@ import { applyDocumentLanguage, chooseLanguage, createTranslator, readStoredLang
 import { Overview, changeRows } from "../src/dashboard/ui/screens/overview/index.ts";
 import { Problems, issueLocation, issueMessage, hintFor } from "../src/dashboard/ui/screens/problems/index.ts";
 import { Placeholder } from "../src/dashboard/ui/screens/placeholder/index.ts";
+import { Plan } from "../src/dashboard/ui/screens/plan/index.ts";
+import { Outline } from "../src/dashboard/ui/screens/outline/index.ts";
+import { Timeline } from "../src/dashboard/ui/screens/timeline/index.ts";
 import { Sidebar } from "../src/dashboard/ui/navigation/index.ts";
 import { DisconnectedBanner } from "../src/dashboard/ui/app.tsx";
 import { initials } from "../src/dashboard/ui/format/index.ts";
-import { emptySnapshot, novelSnapshot } from "./fixtures/dashboard-snapshots";
+import { emptySnapshot, essaySnapshot, novelSnapshot, planningSnapshot } from "./fixtures/dashboard-snapshots";
 import { catalogs, inLanguage, translatorFor } from "./fixtures/dashboard-translations";
 import type { ProjectSnapshot } from "../src/snapshot/index";
 
@@ -235,7 +238,21 @@ describe("dashboard text coverage", () => {
             changeRows(snapshot.changes, snapshot.chapters).forEach((row) => strings.push(row.title));
         }
 
+        // The planning screens show names as initials, and folders and files the dashboard knows by name.
+        snapshot.outline.forEach((entry) => [entry.pov ?? "", ...entry.characters].forEach((name) => strings.push(initials(name))));
+        strings.push("outline/chapters", "timeline.yaml");
+
         return [...strings, "wk dashboard", "wk build", "wk check", "writekit", "wk"].filter((value) => value.length > 0);
+    }
+
+    /** The words of the text an author wrote in Markdown or YAML, which the planning screens show reformatted: keys, values, booleans. */
+    function authorWords(snapshot: ProjectSnapshot): string[] {
+        const written = [
+            ...snapshot.documents.map((document) => `${document.body} ${JSON.stringify(document.data)}`),
+            ...snapshot.outline.map((entry) => entry.body),
+        ].join(" ");
+
+        return [...new Set(written.match(/[A-Za-z]+/g) ?? [])];
     }
 
     function unmarked(html: string, snapshot: ProjectSnapshot): string {
@@ -246,8 +263,14 @@ describe("dashboard text coverage", () => {
             remaining = remaining.replace(/⟦[^⟦⟧]*⟧/g, " ");
         }
 
-        for (const content of userContent(snapshot).sort((a, b) => b.length - a.length)) {
-            remaining = remaining.split(content).join(" ");
+        // Longest first, so a short user text such as the language code "en" never cuts a longer one apart; author words only whole.
+        const contents = [
+            ...userContent(snapshot).map((value) => ({ value, pattern: null })),
+            ...authorWords(snapshot).map((value) => ({ value, pattern: new RegExp(`\\b${value}\\b`, "g") })),
+        ];
+
+        for (const { value, pattern } of contents.sort((a, b) => b.value.length - a.value.length)) {
+            remaining = pattern ? remaining.replace(pattern, " ") : remaining.split(value).join(" ");
         }
 
         return remaining;
@@ -257,7 +280,7 @@ describe("dashboard text coverage", () => {
         return renderToString(inLanguage(pseudo, node));
     }
 
-    for (const [name, snapshot] of [["novel", novelSnapshot], ["empty", emptySnapshot]] as const) {
+    for (const [name, snapshot] of [["novel", novelSnapshot], ["empty", emptySnapshot], ["planning", planningSnapshot], ["essay", essaySnapshot]] as const) {
         for (const live of [true, false]) {
             it(`leaves no English text in the ${name} project's screens (${live ? "live" : "static"})`, () => {
                 const languages = [{ code: "ja", name: "日本語" }, { code: "ko", name: "한국어" }];
@@ -270,6 +293,9 @@ describe("dashboard text coverage", () => {
                     rendered(h(Placeholder, { item })),
                     rendered(h(Placeholder, { item: undefined })),
                     rendered(h(DisconnectedBanner, {})),
+                    rendered(h(Plan, { snapshot, now: NOW })),
+                    rendered(h(Outline, { snapshot })),
+                    rendered(h(Timeline, { snapshot })),
                 ].join(" ");
 
                 expect(unmarked(html, snapshot)).not.toMatch(/[A-Za-z]/);

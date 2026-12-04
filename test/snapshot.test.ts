@@ -16,7 +16,9 @@ const FRESH_NAME = "test-snapshot-fresh";
 const FRESH_DIR = join(SANDBOX, FRESH_NAME);
 const BUILT_NAME = "test-snapshot-built";
 const BUILT_DIR = join(SANDBOX, BUILT_NAME);
-const ALL_DIRS = [NOVEL_DIR, PARTS_DIR, ESSAY_DIR, BROKEN_DIR, FRESH_DIR, BUILT_DIR];
+const PLAN_NAME = "test-snapshot-plan";
+const PLAN_DIR = join(SANDBOX, PLAN_NAME);
+const ALL_DIRS = [NOVEL_DIR, PARTS_DIR, ESSAY_DIR, BROKEN_DIR, FRESH_DIR, BUILT_DIR, PLAN_DIR];
 
 function run(cmd: string, cwd: string): string {
     return execSync(cmd, { cwd, encoding: "utf-8", timeout: 60_000 });
@@ -90,6 +92,7 @@ describe("loadProjectSnapshot", () => {
 
         run(`${CLI} init ${FRESH_NAME} --yes`, SANDBOX);
         run(`${CLI} init ${BUILT_NAME} --yes`, SANDBOX);
+        run(`${CLI} init ${PLAN_NAME} --yes`, SANDBOX);
     }, 60_000);
 
     afterAll(() => {
@@ -102,10 +105,11 @@ describe("loadProjectSnapshot", () => {
         const snapshot = await loadProjectSnapshot(NOVEL_DIR);
 
         expect(snapshot.navigation.map((item) => item.id)).toEqual([
-            "overview", "manuscript", "outline", "timeline", "characters", "world", "contributors", "notes", "problems", "statistics", "builds",
+            "overview", "plan", "manuscript", "outline", "timeline", "characters", "world", "contributors", "notes", "problems", "statistics", "builds",
         ]);
         const counts = Object.fromEntries(snapshot.navigation.map((item) => [item.id, item.count]));
         expect(counts).toMatchObject({
+            plan: 5,
             manuscript: 2,
             outline: 2,
             timeline: 2,
@@ -194,6 +198,114 @@ describe("loadProjectSnapshot", () => {
         expect(snapshot.changes).toBeNull();
     });
 
+    it("lists a novel's planning documents in the type's order, with their format", async () => {
+        const snapshot = await loadProjectSnapshot(NOVEL_DIR);
+
+        expect(snapshot.documents.map(({ path, name, format }) => [path, name, format])).toEqual([
+            ["style.yaml", "Style", "yaml"],
+            ["timeline.yaml", "Timeline", "yaml"],
+            ["synopsis.md", "Synopsis", "markdown"],
+            ["backcover.md", "Backcover", "markdown"],
+            ["outline/plot.md", "Plot", "markdown"],
+        ]);
+        expect(snapshot.documents.map((document) => document.state)).toEqual(["missing", "ok", "missing", "missing", "missing"]);
+        expect(snapshot.documents[0]).toEqual({
+            path: "style.yaml", name: "Style", format: "yaml", state: "missing", words: 0, modifiedAt: null, data: {}, body: "",
+        });
+        expect(snapshot.documents[1].data).toMatchObject({ events: [{ description: "Arrival" }, { description: "Storm" }] });
+        expect(snapshot.documents[1].modifiedAt).toMatch(/^\d{4}-\d{2}-\d{2}T/);
+        expect(snapshot.navigation[1]).toEqual({ id: "plan", kind: "plan", label: "Plan", icon: "plan", count: 5 });
+        expectJsonRoundTrip(snapshot);
+    });
+
+    it("lists the planning documents of a fresh project as samples", async () => {
+        const snapshot = await loadProjectSnapshot(FRESH_DIR);
+
+        expect(snapshot.documents.map((document) => [document.path, document.state])).toEqual([
+            ["style.yaml", "sample"],
+            ["timeline.yaml", "sample"],
+            ["synopsis.md", "sample"],
+            ["backcover.md", "sample"],
+            ["outline/plot.md", "sample"],
+        ]);
+
+        const synopsis = snapshot.documents.find((document) => document.path === "synopsis.md")!;
+        expect(synopsis.body).toContain("Write your synopsis here");
+        expect(synopsis.words).toBeGreaterThan(0);
+        expect(synopsis.data).toEqual({});
+
+        const plot = snapshot.documents.find((document) => document.path === "outline/plot.md")!;
+        expect(plot.data.acts).toEqual([
+            { name: "Act 1", summary: "" },
+            { name: "Act 2", summary: "" },
+            { name: "Act 3", summary: "" },
+        ]);
+        expect(plot.body.startsWith("# Plot")).toBe(true);
+    });
+
+    it("tells written, missing, invalid and extra planning documents apart", async () => {
+        writeFiles(PLAN_DIR, {
+            "synopsis.md": "# Synopsis\r\n\r\nA lighthouse keeper finds a letter.\r\n",
+            "style.yaml": "narrator: [unclosed\n",
+            "outline/notes-on-structure.md": markdown("when: 2024-01-05\nratio: .inf", "Three acts, maybe four."),
+            "outline/a-first.md": "No frontmatter here.\n",
+        });
+        rmSync(join(PLAN_DIR, "backcover.md"));
+
+        const snapshot = await loadProjectSnapshot(PLAN_DIR);
+        const byPath = Object.fromEntries(snapshot.documents.map((document) => [document.path, document]));
+
+        expect(snapshot.documents.map((document) => document.path)).toEqual([
+            "style.yaml", "timeline.yaml", "synopsis.md", "backcover.md", "outline/plot.md", "outline/a-first.md", "outline/notes-on-structure.md",
+        ]);
+        expect(byPath["synopsis.md"]).toMatchObject({ state: "ok", words: 8 });
+        expect(byPath["backcover.md"]).toMatchObject({ state: "missing", words: 0, modifiedAt: null, data: {}, body: "" });
+        expect(byPath["style.yaml"]).toMatchObject({ state: "invalid", data: {} });
+        expect(byPath["outline/plot.md"].state).toBe("sample");
+        expect(byPath["outline/a-first.md"]).toMatchObject({ name: "A-first", state: "ok", data: {}, words: 3 });
+        expect(byPath["outline/notes-on-structure.md"]).toMatchObject({
+            name: "Notes-on-structure", format: "markdown", state: "ok", data: { when: "2024-01-05", ratio: null }, words: 4,
+        });
+        expect(snapshot.navigation.find((item) => item.id === "plan")?.count).toBe(7);
+        expect(snapshot.chapters.length).toBeGreaterThan(0);
+        expectJsonRoundTrip(snapshot);
+    });
+
+    it("lists an essay's thesis among its planning documents", async () => {
+        const snapshot = await loadProjectSnapshot(ESSAY_DIR);
+
+        expect(snapshot.documents.map((document) => document.path)).toEqual(["style.yaml", "synopsis.md", "thesis.md", "backcover.md"]);
+        expect(snapshot.documents.find((document) => document.path === "thesis.md")).toMatchObject({ name: "Thesis", format: "markdown", state: "missing" });
+    });
+
+    it("gives outline chapters their body and timeline events their position and chapter", async () => {
+        const snapshot = await loadProjectSnapshot(NOVEL_DIR);
+
+        expect(snapshot.outline.map((chapter) => chapter.body)).toEqual(["Ann arrives.\n", "\n"]);
+        expect(snapshot.timeline).toEqual([
+            { date: "1900", description: "Arrival", chapter: 1, position: 1, chapterNumber: 1 },
+            { date: "1901", description: "Storm", chapter: 2, position: 2, chapterNumber: 2 },
+        ]);
+    });
+
+    it("attaches timeline issues to the event they are about", async () => {
+        writeFiles(PLAN_DIR, {
+            "timeline.yaml": "events:\n  - date: \"1\"\n    description: Start\n    chapter: 1\n  - date: \"2\"\n    description: Odd\n    chapter: soon\n"
+                + "  - date: \"3\"\n    description: Undated\n    chapter: \"\"\n  - date: \"4\"\n    description: Far\n    chapter: \"9\"\n",
+        });
+
+        const snapshot = await loadProjectSnapshot(PLAN_DIR);
+
+        expect(snapshot.timeline.map(({ position, chapterNumber }) => [position, chapterNumber])).toEqual([[1, 1], [2, null], [3, null], [4, 9]]);
+
+        const timelineIssues = snapshot.check.issues.filter((issue) => issue.area === "timeline" && issue.code.startsWith("timeline."));
+        expect(timelineIssues.map(({ code, entry, message }) => ({ code, entry, message }))).toEqual([
+            { code: "timeline.chapter.invalid", entry: 2, message: "timeline.yaml: event 2 chapter \"soon\" is not a valid chapter number" },
+            { code: "timeline.chapter.missing", entry: 4, message: "timeline.yaml: event 4 refers to missing chapter 9" },
+        ]);
+        expectJsonRoundTrip(snapshot);
+    });
+
     it("finds appearances in chapters inside parts, skipping section files", async () => {
         const snapshot = await loadProjectSnapshot(PARTS_DIR);
         const ann = snapshot.collections.find((collection) => collection.folder === "characters")!.entries[0];
@@ -215,7 +327,7 @@ describe("loadProjectSnapshot", () => {
             { folder: "contributors", label: "Contributors", icon: "character" },
         ]);
         expect(snapshot.navigation.map((item) => item.id)).toEqual([
-            "overview", "manuscript", "arguments", "concepts", "contributors", "notes", "problems", "statistics", "builds",
+            "overview", "plan", "manuscript", "arguments", "concepts", "contributors", "notes", "problems", "statistics", "builds",
         ]);
         expect(snapshot.project.typeLabel).toBe("Essay");
 

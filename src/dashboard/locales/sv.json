@@ -10,7 +10,22 @@
     "wordDelta_other": "{{delta}} ord",
     "readingMinutes": "{{minutes}} min",
     "readingHours": "{{hours}} h",
-    "readingHoursMinutes": "{{hours}} h {{minutes}} min"
+    "readingHoursMinutes": "{{hours}} h {{minutes}} min",
+    "summary": "Sammanfattning",
+    "words_one": "{{count}} ord",
+    "words_other": "{{count}} ord",
+    "chapters_one": "{{count}} kapitel",
+    "chapters_other": "{{count}} kapitel",
+    "events_one": "{{count}} händelse",
+    "events_other": "{{count}} händelser",
+    "edited": "redigerad {{when}}",
+    "chapterNumber": "Kapitel {{number}}",
+    "chapterChip": "Kap. {{number}} · {{title}}",
+    "chapterChipUntitled": "Kap. {{number}}",
+    "notWrittenYet": "Inte skrivet än",
+    "nothingWritten": "Inget skrivet än.",
+    "needsAttention": "Behöver ses över",
+    "seeInProblems": "Visa i Problem"
   },
   "level": {
     "error": "FEL",
@@ -25,6 +40,7 @@
       "output": "Utdata"
     },
     "overview": "Översikt",
+    "plan": "Plan",
     "manuscript": "Manus",
     "outline": "Disposition",
     "timeline": "Tidslinje",
@@ -246,5 +262,80 @@
         "unknown": "Sätt print_preset i config.yaml till en av de tillgängliga förinställningarna."
       }
     }
+  },
+  "plan": {
+    "documentCount_one": "{{count}} planeringsdokument",
+    "documentCount_other": "{{count}} planeringsdokument",
+    "attention_one": "{{count}} behöver ses över",
+    "attention_other": "{{count}} behöver ses över",
+    "documents": "Dokument",
+    "chapterOutline": "Kapiteldisposition",
+    "acts_one": "{{count}} akt",
+    "acts_other": "{{count}} akter",
+    "missing": "Saknas",
+    "cannotBeRead": "Kan inte läsas",
+    "dependsOnType": "Vilka dokument ett projekt har beror på dess typ.",
+    "sample": "Det här är fortfarande exempeltexten som writekit skapade.",
+    "act": "Akt {{number}}",
+    "empty": "Projektet har inga planeringsdokument."
+  },
+  "outline": {
+    "outlined": "I dispositionen",
+    "written": "Skrivna",
+    "toWrite": "Att skriva",
+    "progress": "Framsteg",
+    "progressCount": "{{written}} av {{total}} skrivna",
+    "progressDescription": "Skrivna kapitel i dispositionen: {{written}} av {{total}}.",
+    "chapters": "Kapitel",
+    "columns": {
+      "number": "#",
+      "title": "Titel",
+      "pov": "Perspektiv",
+      "characters": "Karaktärer",
+      "location": "Plats",
+      "state": "Status"
+    },
+    "writtenWords": "Skrivet · {{words}}",
+    "charactersLabel": "Karaktärer: {{names}}",
+    "selectedChapter": "Valt kapitel",
+    "whatHappens": "Vad som händer",
+    "writtenDraft_one": "Skrivet — {{count}} ord, utkast {{draft}}",
+    "writtenDraft_other": "Skrivet — {{count}} ord, utkast {{draft}}",
+    "writtenUntracked_one": "Skrivet — {{count}} ord, utkast inte angivet",
+    "writtenUntracked_other": "Skrivet — {{count}} ord, utkast inte angivet",
+    "povAgrees": "Dispositionen och manuset har samma perspektiv",
+    "povDiffers": "Perspektivet skiljer sig: dispositionen {{outline}}, manuset {{manuscript}}",
+    "empty": "Inga kapitel i dispositionen än."
+  },
+  "timeline": {
+    "events": "Händelser",
+    "linked": "Kopplade till ett kapitel",
+    "needAttention": "Behöver ses över",
+    "noChapter": "Inget kapitel än",
+    "chart": {
+      "title": "Kronologi och kapitelordning",
+      "chapterAxis": "kapitel ↑",
+      "timeAxis": "tid →",
+      "description": "Händelser kopplade till ett kapitel: {{events}}, vågrätt i tidsordning och lodrätt efter kapitelnummer. Ur ordning: {{outOfStep}}.",
+      "tooFew": "Koppla minst tre händelser till kapitel för att se diagrammet.",
+      "explanation": "När berättelsen berättas i ordning stiger punkterna från vänster till höger. En punkt ur ordning berättas tidigare eller senare än den händer."
+    },
+    "allowNonLinear": "Avsiktliga tillbakablickar kan tillåtas med {{setting}} i {{file}}.",
+    "empty": "Inga händelser än.",
+    "emptyHint": "Händelser skrivs i {{file}}."
+  },
+  "document": {
+    "synopsis": "Synopsis",
+    "backcover": "Baksidestext",
+    "thesis": "Tes",
+    "abstract": "Sammandrag",
+    "outline": {
+      "plot": "Intrig",
+      "contents": "Innehåll",
+      "structure": "Struktur"
+    },
+    "style": "Stil",
+    "timeline": "Tidslinje",
+    "bibliography": "Litteraturlista"
   }
 }

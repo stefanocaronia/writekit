@@ -10,8 +10,15 @@
 @import "./button.css";
 @import "./avatar.css";
 @import "./meter.css";
+@import "./summary-tile.css";
+@import "./issue-line.css";
+@import "./reading.css";
+@import "./structured-data.css";
 @import "./cover.css";
 @import "./status-pill.css";
 @import "./banner.css";
 @import "./overview.css";
 @import "./problems.css";
+@import "./plan.css";
+@import "./outline.css";
+@import "./timeline.css";

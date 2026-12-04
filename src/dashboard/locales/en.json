@@ -10,7 +10,22 @@
     "wordDelta_other": "{{delta}} words",
     "readingMinutes": "{{minutes}} min",
     "readingHours": "{{hours}}h",
-    "readingHoursMinutes": "{{hours}}h {{minutes}}m"
+    "readingHoursMinutes": "{{hours}}h {{minutes}}m",
+    "summary": "Summary",
+    "words_one": "{{count}} word",
+    "words_other": "{{count}} words",
+    "chapters_one": "{{count}} chapter",
+    "chapters_other": "{{count}} chapters",
+    "events_one": "{{count}} event",
+    "events_other": "{{count}} events",
+    "edited": "edited {{when}}",
+    "chapterNumber": "Chapter {{number}}",
+    "chapterChip": "Ch. {{number}} · {{title}}",
+    "chapterChipUntitled": "Ch. {{number}}",
+    "notWrittenYet": "Not written yet",
+    "nothingWritten": "Nothing written yet.",
+    "needsAttention": "Needs attention",
+    "seeInProblems": "See in Problems"
   },
   "level": {
     "error": "ERROR",
@@ -25,6 +40,7 @@
       "output": "Output"
     },
     "overview": "Overview",
+    "plan": "Plan",
     "manuscript": "Manuscript",
     "outline": "Outline",
     "timeline": "Timeline",
@@ -246,5 +262,80 @@
         "unknown": "Set print_preset in config.yaml to one of the available presets."
       }
     }
+  },
+  "plan": {
+    "documentCount_one": "{{count}} planning document",
+    "documentCount_other": "{{count}} planning documents",
+    "attention_one": "{{count}} needs attention",
+    "attention_other": "{{count}} need attention",
+    "documents": "Documents",
+    "chapterOutline": "Chapter outline",
+    "acts_one": "{{count}} act",
+    "acts_other": "{{count}} acts",
+    "missing": "Missing",
+    "cannotBeRead": "Cannot be read",
+    "dependsOnType": "Which documents a project has depends on its type.",
+    "sample": "This is still the sample text writekit created.",
+    "act": "Act {{number}}",
+    "empty": "This project has no planning documents."
+  },
+  "outline": {
+    "outlined": "Outlined",
+    "written": "Written",
+    "toWrite": "To write",
+    "progress": "Progress",
+    "progressCount": "{{written}} of {{total}} written",
+    "progressDescription": "Outlined chapters written: {{written}} of {{total}}.",
+    "chapters": "Chapters",
+    "columns": {
+      "number": "#",
+      "title": "Title",
+      "pov": "POV",
+      "characters": "Characters",
+      "location": "Location",
+      "state": "State"
+    },
+    "writtenWords": "Written · {{words}}",
+    "charactersLabel": "Characters: {{names}}",
+    "selectedChapter": "Selected chapter",
+    "whatHappens": "What happens",
+    "writtenDraft_one": "Written — {{count}} word, draft {{draft}}",
+    "writtenDraft_other": "Written — {{count}} words, draft {{draft}}",
+    "writtenUntracked_one": "Written — {{count}} word, draft not tracked",
+    "writtenUntracked_other": "Written — {{count}} words, draft not tracked",
+    "povAgrees": "Outline and manuscript agree on POV",
+    "povDiffers": "POV differs: outline {{outline}}, manuscript {{manuscript}}",
+    "empty": "No chapters outlined yet."
+  },
+  "timeline": {
+    "events": "Events",
+    "linked": "Linked to a chapter",
+    "needAttention": "Need attention",
+    "noChapter": "No chapter yet",
+    "chart": {
+      "title": "Chronology and chapter order",
+      "chapterAxis": "chapter ↑",
+      "timeAxis": "time →",
+      "description": "Events linked to a chapter: {{events}}, in time order across and by chapter number up. Out of step: {{outOfStep}}.",
+      "tooFew": "Link at least three events to chapters to see this chart.",
+      "explanation": "When the story is told in order the dots climb from left to right. A dot out of step is told earlier or later than it happens."
+    },
+    "allowNonLinear": "Intended flashbacks can be allowed with {{setting}} in {{file}}.",
+    "empty": "No events yet.",
+    "emptyHint": "Events live in {{file}}."
+  },
+  "document": {
+    "synopsis": "Synopsis",
+    "backcover": "Back cover",
+    "thesis": "Thesis",
+    "abstract": "Abstract",
+    "outline": {
+      "plot": "Plot",
+      "contents": "Contents",
+      "structure": "Structure"
+    },
+    "style": "Style",
+    "timeline": "Timeline",
+    "bibliography": "Bibliography"
   }
 }

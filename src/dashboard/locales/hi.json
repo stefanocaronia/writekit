@@ -10,7 +10,22 @@
     "wordDelta_other": "{{delta}} शब्द",
     "readingMinutes": "{{minutes}} मिनट",
     "readingHours": "{{hours}} घंटे",
-    "readingHoursMinutes": "{{hours}} घं {{minutes}} मि"
+    "readingHoursMinutes": "{{hours}} घं {{minutes}} मि",
+    "summary": "सारांश",
+    "words_one": "{{count}} शब्द",
+    "words_other": "{{count}} शब्द",
+    "chapters_one": "{{count}} अध्याय",
+    "chapters_other": "{{count}} अध्याय",
+    "events_one": "{{count}} घटना",
+    "events_other": "{{count}} घटनाएँ",
+    "edited": "संपादित {{when}}",
+    "chapterNumber": "अध्याय {{number}}",
+    "chapterChip": "अध्या. {{number}} · {{title}}",
+    "chapterChipUntitled": "अध्या. {{number}}",
+    "notWrittenYet": "अभी लिखा नहीं गया",
+    "nothingWritten": "अभी कुछ लिखा नहीं गया।",
+    "needsAttention": "ध्यान देना है",
+    "seeInProblems": "समस्याएँ में देखें"
   },
   "level": {
     "error": "त्रुटि",
@@ -25,6 +40,7 @@
       "output": "आउटपुट"
     },
     "overview": "अवलोकन",
+    "plan": "योजना",
     "manuscript": "पांडुलिपि",
     "outline": "रूपरेखा",
     "timeline": "समयरेखा",
@@ -246,5 +262,80 @@
         "unknown": "config.yaml में print_preset को उपलब्ध प्रीसेट में से किसी एक पर सेट करें।"
       }
     }
+  },
+  "plan": {
+    "documentCount_one": "{{count}} योजना दस्तावेज़",
+    "documentCount_other": "{{count}} योजना दस्तावेज़",
+    "attention_one": "{{count}} पर ध्यान देना है",
+    "attention_other": "{{count}} पर ध्यान देना है",
+    "documents": "दस्तावेज़",
+    "chapterOutline": "अध्यायों की रूपरेखा",
+    "acts_one": "{{count}} अंक",
+    "acts_other": "{{count}} अंक",
+    "missing": "मौजूद नहीं",
+    "cannotBeRead": "पढ़ा नहीं जा सकता",
+    "dependsOnType": "किसी प्रोजेक्ट में कौन-से दस्तावेज़ होते हैं, यह उसके प्रकार पर निर्भर है।",
+    "sample": "यह अभी भी writekit का बनाया नमूना पाठ है।",
+    "act": "अंक {{number}}",
+    "empty": "इस प्रोजेक्ट में कोई योजना दस्तावेज़ नहीं है।"
+  },
+  "outline": {
+    "outlined": "रूपरेखा में",
+    "written": "लिखे गए",
+    "toWrite": "लिखने बाकी",
+    "progress": "प्रगति",
+    "progressCount": "{{total}} में से {{written}} लिखे गए",
+    "progressDescription": "रूपरेखा के लिखे गए अध्याय: {{total}} में से {{written}}।",
+    "chapters": "अध्याय",
+    "columns": {
+      "number": "#",
+      "title": "शीर्षक",
+      "pov": "दृष्टिकोण",
+      "characters": "पात्र",
+      "location": "स्थान",
+      "state": "स्थिति"
+    },
+    "writtenWords": "लिखा गया · {{words}}",
+    "charactersLabel": "पात्र: {{names}}",
+    "selectedChapter": "चुना गया अध्याय",
+    "whatHappens": "क्या होता है",
+    "writtenDraft_one": "लिखा गया — {{count}} शब्द, ड्राफ़्ट {{draft}}",
+    "writtenDraft_other": "लिखा गया — {{count}} शब्द, ड्राफ़्ट {{draft}}",
+    "writtenUntracked_one": "लिखा गया — {{count}} शब्द, ड्राफ़्ट ट्रैक नहीं",
+    "writtenUntracked_other": "लिखा गया — {{count}} शब्द, ड्राफ़्ट ट्रैक नहीं",
+    "povAgrees": "रूपरेखा और पांडुलिपि का दृष्टिकोण एक है",
+    "povDiffers": "दृष्टिकोण अलग है: रूपरेखा में {{outline}}, पांडुलिपि में {{manuscript}}",
+    "empty": "रूपरेखा में अभी कोई अध्याय नहीं।"
+  },
+  "timeline": {
+    "events": "घटनाएँ",
+    "linked": "किसी अध्याय से जुड़ी",
+    "needAttention": "ध्यान देना है",
+    "noChapter": "अभी कोई अध्याय नहीं",
+    "chart": {
+      "title": "कालक्रम और अध्यायों का क्रम",
+      "chapterAxis": "अध्याय ↑",
+      "timeAxis": "समय →",
+      "description": "किसी अध्याय से जुड़ी घटनाएँ: {{events}}, क्षैतिज रूप से समय के क्रम में और लंबवत रूप से अध्याय संख्या के अनुसार। क्रम से बाहर: {{outOfStep}}।",
+      "tooFew": "यह चार्ट देखने के लिए कम से कम तीन घटनाओं को अध्यायों से जोड़ें।",
+      "explanation": "जब कहानी क्रम से कही जाती है तो बिंदु बाएँ से दाएँ ऊपर चढ़ते हैं। क्रम से बाहर का बिंदु घटने से पहले या बाद में कहा गया है।"
+    },
+    "allowNonLinear": "जानबूझकर रखे गए फ़्लैशबैक की अनुमति {{file}} में {{setting}} से दी जा सकती है।",
+    "empty": "अभी कोई घटना नहीं।",
+    "emptyHint": "घटनाएँ {{file}} में लिखी जाती हैं।"
+  },
+  "document": {
+    "synopsis": "सारांश",
+    "backcover": "पिछला आवरण",
+    "thesis": "थीसिस",
+    "abstract": "सार",
+    "outline": {
+      "plot": "कथानक",
+      "contents": "विषय-सूची",
+      "structure": "संरचना"
+    },
+    "style": "शैली",
+    "timeline": "समयरेखा",
+    "bibliography": "संदर्भ-सूची"
   }
 }

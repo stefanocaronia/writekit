@@ -19,6 +19,7 @@ import {
 import { resolveFormatPlugin } from "../formats/format-registry.js";
 import { loadNormalizationConfig, checkNormalization } from "../support/text-normalize.js";
 import { collectKeyValues, normalizedReference, referenceValues } from "../project/references.js";
+import { eventChapterNumber } from "../project/timeline.js";
 
 export interface CheckResult {
     warnings: string[];
@@ -68,14 +69,9 @@ function pushMissingReferenceWarning(
         `${filePath}: ${label} "${value}" not found in ${destination}`));
 }
 
-function chapterRef(value: unknown): number | null {
-    if (typeof value === "number" && Number.isInteger(value) && value > 0) {
-        return value;
-    }
-    if (typeof value === "string" && /^\d+$/.test(value.trim())) {
-        return Number.parseInt(value.trim(), 10);
-    }
-    return null;
+/** A timeline warning about the event at 1-based position `entry` of timeline.yaml. */
+function timelineIssue(code: string, entry: number, message: string): ValidationIssue {
+    return { ...issue("warning", code, "timeline", "timeline.yaml", message), entry };
 }
 
 async function validateCrossReferences(
@@ -179,17 +175,18 @@ async function validateTimelineTracking(
         const rawChapter = event.chapter;
         if (rawChapter === undefined || rawChapter === null || rawChapter === "") continue;
 
-        const filePath = `timeline.yaml: event ${index + 1}`;
-        const currentChapter = chapterRef(rawChapter);
+        const position = index + 1;
+        const filePath = `timeline.yaml: event ${position}`;
+        const currentChapter = eventChapterNumber(rawChapter);
 
         if (currentChapter === null) {
-            issues.push(issue("warning", "timeline.chapter.invalid", "timeline", "timeline.yaml",
+            issues.push(timelineIssue("timeline.chapter.invalid", position,
                 `${filePath} chapter "${String(rawChapter)}" is not a valid chapter number`));
             continue;
         }
 
         if (!chapterNumbers.has(currentChapter)) {
-            issues.push(issue("warning", "timeline.chapter.missing", "timeline", "timeline.yaml",
+            issues.push(timelineIssue("timeline.chapter.missing", position,
                 `${filePath} refers to missing chapter ${currentChapter}`));
             continue;
         }
@@ -197,8 +194,8 @@ async function validateTimelineTracking(
         if (!nonLinear && previousChapter !== null && currentChapter < previousChapter) {
             const label = typeof event.description === "string" && event.description.trim()
                 ? `"${event.description.trim()}"`
-                : `event ${index + 1}`;
-            issues.push(issue("warning", "timeline.order", "timeline", "timeline.yaml",
+                : `event ${position}`;
+            issues.push(timelineIssue("timeline.order", position,
                 `${filePath} (${label}) points back to chapter ${currentChapter} after chapter ${previousChapter} — timeline chronology diverges from chapter order`));
         }
 

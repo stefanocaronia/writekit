@@ -9,7 +9,19 @@
     "wordDelta_other": "{{delta}} 字",
     "readingMinutes": "{{minutes}} 分钟",
     "readingHours": "{{hours}} 小时",
-    "readingHoursMinutes": "{{hours}} 小时 {{minutes}} 分"
+    "readingHoursMinutes": "{{hours}} 小时 {{minutes}} 分",
+    "summary": "摘要",
+    "words_other": "{{count}} 字",
+    "chapters_other": "{{count}} 章",
+    "events_other": "{{count}} 个事件",
+    "edited": "编辑于 {{when}}",
+    "chapterNumber": "第 {{number}} 章",
+    "chapterChip": "第 {{number}} 章 · {{title}}",
+    "chapterChipUntitled": "第 {{number}} 章",
+    "notWrittenYet": "尚未写作",
+    "nothingWritten": "还没有写任何内容。",
+    "needsAttention": "需要处理",
+    "seeInProblems": "在“问题”中查看"
   },
   "level": {
     "error": "错误",
@@ -24,6 +36,7 @@
       "output": "输出"
     },
     "overview": "概览",
+    "plan": "规划",
     "manuscript": "正文",
     "outline": "大纲",
     "timeline": "时间线",
@@ -229,5 +242,75 @@
         "unknown": "将 config.yaml 中的 print_preset 设为可用的预设之一。"
       }
     }
+  },
+  "plan": {
+    "documentCount_other": "{{count}} 份规划文档",
+    "attention_other": "{{count}} 份需要处理",
+    "documents": "文档",
+    "chapterOutline": "章节大纲",
+    "acts_other": "{{count}} 幕",
+    "missing": "缺失",
+    "cannotBeRead": "无法读取",
+    "dependsOnType": "项目有哪些文档取决于项目类型。",
+    "sample": "这仍是 writekit 创建的示例文本。",
+    "act": "第 {{number}} 幕",
+    "empty": "这个项目没有规划文档。"
+  },
+  "outline": {
+    "outlined": "已列入大纲",
+    "written": "已写",
+    "toWrite": "待写",
+    "progress": "进度",
+    "progressCount": "已写 {{written}} / {{total}}",
+    "progressDescription": "大纲中已写的章节：{{written}} / {{total}}。",
+    "chapters": "章节",
+    "columns": {
+      "number": "#",
+      "title": "标题",
+      "pov": "视角",
+      "characters": "角色",
+      "location": "地点",
+      "state": "状态"
+    },
+    "writtenWords": "已写 · {{words}}",
+    "charactersLabel": "角色：{{names}}",
+    "selectedChapter": "选中的章节",
+    "whatHappens": "情节",
+    "writtenDraft_other": "已写 — {{count}} 字，第 {{draft}} 稿",
+    "writtenUntracked_other": "已写 — {{count}} 字，未跟踪稿次",
+    "povAgrees": "大纲与正文的视角一致",
+    "povDiffers": "视角不一致：大纲为 {{outline}}，正文为 {{manuscript}}",
+    "empty": "大纲中还没有章节。"
+  },
+  "timeline": {
+    "events": "事件",
+    "linked": "已关联章节",
+    "needAttention": "需要处理",
+    "noChapter": "尚无章节",
+    "chart": {
+      "title": "时间顺序与章节顺序",
+      "chapterAxis": "章节 ↑",
+      "timeAxis": "时间 →",
+      "description": "关联章节的事件：{{events}} 个，横向按时间顺序，纵向按章节编号。顺序不一致：{{outOfStep}} 个。",
+      "tooFew": "至少将三个事件关联到章节，才能看到此图表。",
+      "explanation": "按顺序讲述故事时，点会从左到右逐步上升。顺序不一致的点，讲述得比发生得更早或更晚。"
+    },
+    "allowNonLinear": "有意的倒叙可以在 {{file}} 中用 {{setting}} 允许。",
+    "empty": "还没有事件。",
+    "emptyHint": "事件写在 {{file}} 中。"
+  },
+  "document": {
+    "synopsis": "梗概",
+    "backcover": "封底文案",
+    "thesis": "论点",
+    "abstract": "摘要",
+    "outline": {
+      "plot": "情节",
+      "contents": "目录",
+      "structure": "结构"
+    },
+    "style": "风格",
+    "timeline": "时间线",
+    "bibliography": "参考文献"
   }
 }

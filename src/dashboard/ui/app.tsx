@@ -4,6 +4,9 @@ import { TranslatorContext, applyDocumentLanguage, createTranslator, storeLangua
 import { Sidebar, parseRoute, routeItem, type Route } from "./navigation/index.ts";
 import { Overview } from "./screens/overview/index.ts";
 import { Problems } from "./screens/problems/index.ts";
+import { Plan } from "./screens/plan/index.ts";
+import { Outline } from "./screens/outline/index.ts";
+import { Timeline } from "./screens/timeline/index.ts";
 import { Placeholder } from "./screens/placeholder/index.ts";
 import { projectTitle } from "./format/index.ts";
 
@@ -97,6 +100,18 @@ function Screen({ snapshot, route, live, building, onBuild }: ScreenProps)
 
     if (route.kind === "problems") {
         return <Problems snapshot={snapshot} live={live} now={now} onRefresh={() => void requestRefresh()} />;
+    }
+
+    if (route.kind === "plan") {
+        return <Plan snapshot={snapshot} now={now} />;
+    }
+
+    if (route.kind === "outline") {
+        return <Outline snapshot={snapshot} />;
+    }
+
+    if (route.kind === "timeline") {
+        return <Timeline snapshot={snapshot} />;
     }
 
     return <Placeholder item={routeItem(snapshot.navigation, route)} />;

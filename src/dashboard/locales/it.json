@@ -11,7 +11,25 @@
     "wordDelta_other": "{{delta}} parole",
     "readingMinutes": "{{minutes}} min",
     "readingHours": "{{hours}} h",
-    "readingHoursMinutes": "{{hours}} h {{minutes}} min"
+    "readingHoursMinutes": "{{hours}} h {{minutes}} min",
+    "summary": "Riepilogo",
+    "words_one": "{{count}} parola",
+    "words_many": "{{count}} di parole",
+    "words_other": "{{count}} parole",
+    "chapters_one": "{{count}} capitolo",
+    "chapters_many": "{{count}} di capitoli",
+    "chapters_other": "{{count}} capitoli",
+    "events_one": "{{count}} evento",
+    "events_many": "{{count}} di eventi",
+    "events_other": "{{count}} eventi",
+    "edited": "modificato {{when}}",
+    "chapterNumber": "Capitolo {{number}}",
+    "chapterChip": "Cap. {{number}} · {{title}}",
+    "chapterChipUntitled": "Cap. {{number}}",
+    "notWrittenYet": "Non ancora scritto",
+    "nothingWritten": "Non c'è ancora niente di scritto.",
+    "needsAttention": "Da sistemare",
+    "seeInProblems": "Vedi in Problemi"
   },
   "level": {
     "error": "ERRORE",
@@ -26,6 +44,7 @@
       "output": "Output"
     },
     "overview": "Panoramica",
+    "plan": "Piano",
     "manuscript": "Manoscritto",
     "outline": "Scaletta",
     "timeline": "Cronologia",
@@ -263,5 +282,85 @@
         "unknown": "Imposta print_preset in config.yaml su uno dei preset disponibili."
       }
     }
+  },
+  "plan": {
+    "documentCount_one": "{{count}} documento di pianificazione",
+    "documentCount_many": "{{count}} di documenti di pianificazione",
+    "documentCount_other": "{{count}} documenti di pianificazione",
+    "attention_one": "{{count}} da sistemare",
+    "attention_many": "{{count}} da sistemare",
+    "attention_other": "{{count}} da sistemare",
+    "documents": "Documenti",
+    "chapterOutline": "Scaletta dei capitoli",
+    "acts_one": "{{count}} atto",
+    "acts_many": "{{count}} di atti",
+    "acts_other": "{{count}} atti",
+    "missing": "Mancante",
+    "cannotBeRead": "Illeggibile",
+    "dependsOnType": "I documenti di un progetto dipendono dal suo tipo.",
+    "sample": "È ancora il testo di esempio creato da writekit.",
+    "act": "Atto {{number}}",
+    "empty": "Questo progetto non ha documenti di pianificazione."
+  },
+  "outline": {
+    "outlined": "In scaletta",
+    "written": "Scritti",
+    "toWrite": "Da scrivere",
+    "progress": "Avanzamento",
+    "progressCount": "{{written}} scritti su {{total}}",
+    "progressDescription": "Capitoli in scaletta già scritti: {{written}} su {{total}}.",
+    "chapters": "Capitoli",
+    "columns": {
+      "number": "#",
+      "title": "Titolo",
+      "pov": "Punto di vista",
+      "characters": "Personaggi",
+      "location": "Luogo",
+      "state": "Stato"
+    },
+    "writtenWords": "Scritto · {{words}}",
+    "charactersLabel": "Personaggi: {{names}}",
+    "selectedChapter": "Capitolo selezionato",
+    "whatHappens": "Cosa succede",
+    "writtenDraft_one": "Scritto — {{count}} parola, stesura {{draft}}",
+    "writtenDraft_many": "Scritto — {{count}} di parole, stesura {{draft}}",
+    "writtenDraft_other": "Scritto — {{count}} parole, stesura {{draft}}",
+    "writtenUntracked_one": "Scritto — {{count}} parola, stesura non indicata",
+    "writtenUntracked_many": "Scritto — {{count}} di parole, stesura non indicata",
+    "writtenUntracked_other": "Scritto — {{count}} parole, stesura non indicata",
+    "povAgrees": "Scaletta e manoscritto concordano sul punto di vista",
+    "povDiffers": "Il punto di vista non coincide: scaletta {{outline}}, manoscritto {{manuscript}}",
+    "empty": "Ancora nessun capitolo in scaletta."
+  },
+  "timeline": {
+    "events": "Eventi",
+    "linked": "Collegati a un capitolo",
+    "needAttention": "Da sistemare",
+    "noChapter": "Ancora senza capitolo",
+    "chart": {
+      "title": "Cronologia e ordine dei capitoli",
+      "chapterAxis": "capitolo ↑",
+      "timeAxis": "tempo →",
+      "description": "Eventi collegati a un capitolo: {{events}}, in ordine di tempo in orizzontale e per numero di capitolo in verticale. Fuori sequenza: {{outOfStep}}.",
+      "tooFew": "Collega almeno tre eventi a dei capitoli per vedere questo grafico.",
+      "explanation": "Quando la storia è raccontata in ordine, i punti salgono da sinistra a destra. Un punto fuori sequenza è raccontato prima o dopo di quando accade."
+    },
+    "allowNonLinear": "I flashback voluti si possono consentire con {{setting}} in {{file}}.",
+    "empty": "Ancora nessun evento.",
+    "emptyHint": "Gli eventi si scrivono in {{file}}."
+  },
+  "document": {
+    "synopsis": "Sinossi",
+    "backcover": "Quarta di copertina",
+    "thesis": "Tesi",
+    "abstract": "Abstract",
+    "outline": {
+      "plot": "Trama",
+      "contents": "Indice",
+      "structure": "Struttura"
+    },
+    "style": "Stile",
+    "timeline": "Cronologia",
+    "bibliography": "Bibliografia"
   }
 }

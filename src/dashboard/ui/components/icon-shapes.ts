@@ -5,6 +5,7 @@ export type IconShape = ["path" | "circle" | "rect", Record<string, string>];
 
 export const iconShapes = {
     overview: [["rect", { x: "3", y: "3", width: "7", height: "9", rx: "1" }], ["rect", { x: "14", y: "3", width: "7", height: "5", rx: "1" }], ["rect", { x: "14", y: "12", width: "7", height: "9", rx: "1" }], ["rect", { x: "3", y: "16", width: "7", height: "5", rx: "1" }]],
+    plan: [["circle", { cx: "12", cy: "12", r: "10" }], ["path", { d: "m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" }]],
     manuscript: [["path", { d: "M12 7v14" }], ["path", { d: "M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" }]],
     outline: [["path", { d: "M21 12h-8" }], ["path", { d: "M21 6H8" }], ["path", { d: "M21 18h-8" }], ["path", { d: "M3 6v4c0 1.1.9 2 2 2h3" }], ["path", { d: "M3 10v6c0 1.1.9 2 2 2h3" }]],
     timeline: [["circle", { cx: "12", cy: "12", r: "3" }], ["path", { d: "M3 12h6" }], ["path", { d: "M15 12h6" }]],
@@ -39,6 +40,7 @@ export const iconShapes = {
     plus: [["path", { d: "M5 12h14" }], ["path", { d: "M12 5v14" }]],
     copy: [["rect", { x: "8", y: "8", width: "14", height: "14", rx: "2" }], ["path", { d: "M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" }]],
     pen: [["path", { d: "M21.17 6.81a1 1 0 0 0-3.99-3.99L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z" }]],
+    calendar: [["path", { d: "M8 2v4" }], ["path", { d: "M16 2v4" }], ["rect", { width: "18", height: "18", x: "3", y: "4", rx: "2" }], ["path", { d: "M3 10h18" }]],
 } satisfies Record<string, IconShape[]>;
 
 export type IconName = keyof typeof iconShapes;

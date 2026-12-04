@@ -36,3 +36,9 @@
     background: var(--color-ok-soft);
     color: var(--color-ok);
 }
+
+.icon-chip--small {
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius-medium);
+}

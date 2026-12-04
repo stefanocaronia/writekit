@@ -8,3 +8,6 @@ export type IssueArea = Issue["area"];
 export type IssueLevel = Issue["level"];
 export type ProjectStats = NonNullable<ProjectSnapshot["stats"]>;
 export type ChapterEntry = ProjectSnapshot["chapters"][number];
+export type PlanningDocument = ProjectSnapshot["documents"][number];
+export type OutlineEntry = ProjectSnapshot["outline"][number];
+export type TimelineEntry = ProjectSnapshot["timeline"][number];

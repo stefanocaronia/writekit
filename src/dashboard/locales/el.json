@@ -10,7 +10,22 @@
     "wordDelta_other": "{{delta}} λέξεις",
     "readingMinutes": "{{minutes}} λεπ.",
     "readingHours": "{{hours}} ώ.",
-    "readingHoursMinutes": "{{hours}} ώ. {{minutes}} λ."
+    "readingHoursMinutes": "{{hours}} ώ. {{minutes}} λ.",
+    "summary": "Σύνοψη",
+    "words_one": "{{count}} λέξη",
+    "words_other": "{{count}} λέξεις",
+    "chapters_one": "{{count}} κεφάλαιο",
+    "chapters_other": "{{count}} κεφάλαια",
+    "events_one": "{{count}} γεγονός",
+    "events_other": "{{count}} γεγονότα",
+    "edited": "επεξεργασία {{when}}",
+    "chapterNumber": "Κεφάλαιο {{number}}",
+    "chapterChip": "Κεφ. {{number}} · {{title}}",
+    "chapterChipUntitled": "Κεφ. {{number}}",
+    "notWrittenYet": "Δεν έχει γραφτεί ακόμη",
+    "nothingWritten": "Δεν έχει γραφτεί τίποτα ακόμη.",
+    "needsAttention": "Θέλει προσοχή",
+    "seeInProblems": "Δείτε στα Προβλήματα"
   },
   "level": {
     "error": "ΣΦΑΛΜΑ",
@@ -25,6 +40,7 @@
       "output": "Έξοδος"
     },
     "overview": "Επισκόπηση",
+    "plan": "Σχεδιασμός",
     "manuscript": "Χειρόγραφο",
     "outline": "Σχεδιάγραμμα",
     "timeline": "Χρονολόγιο",
@@ -246,5 +262,80 @@
         "unknown": "Ορίστε το print_preset στο config.yaml σε μία από τις διαθέσιμες προρυθμίσεις."
       }
     }
+  },
+  "plan": {
+    "documentCount_one": "{{count}} έγγραφο σχεδιασμού",
+    "documentCount_other": "{{count}} έγγραφα σχεδιασμού",
+    "attention_one": "{{count}} θέλει προσοχή",
+    "attention_other": "{{count}} θέλουν προσοχή",
+    "documents": "Έγγραφα",
+    "chapterOutline": "Σχεδιάγραμμα κεφαλαίων",
+    "acts_one": "{{count}} πράξη",
+    "acts_other": "{{count}} πράξεις",
+    "missing": "Λείπει",
+    "cannotBeRead": "Δεν διαβάζεται",
+    "dependsOnType": "Τα έγγραφα ενός έργου εξαρτώνται από τον τύπο του.",
+    "sample": "Αυτό είναι ακόμη το δείγμα κειμένου που δημιούργησε το writekit.",
+    "act": "Πράξη {{number}}",
+    "empty": "Αυτό το έργο δεν έχει έγγραφα σχεδιασμού."
+  },
+  "outline": {
+    "outlined": "Στο σχεδιάγραμμα",
+    "written": "Γραμμένα",
+    "toWrite": "Προς γραφή",
+    "progress": "Πρόοδος",
+    "progressCount": "{{written}} από {{total}} γραμμένα",
+    "progressDescription": "Γραμμένα κεφάλαια του σχεδιαγράμματος: {{written}} από {{total}}.",
+    "chapters": "Κεφάλαια",
+    "columns": {
+      "number": "#",
+      "title": "Τίτλος",
+      "pov": "Οπτική γωνία",
+      "characters": "Χαρακτήρες",
+      "location": "Τοποθεσία",
+      "state": "Κατάσταση"
+    },
+    "writtenWords": "Γραμμένο · {{words}}",
+    "charactersLabel": "Χαρακτήρες: {{names}}",
+    "selectedChapter": "Επιλεγμένο κεφάλαιο",
+    "whatHappens": "Τι συμβαίνει",
+    "writtenDraft_one": "Γραμμένο — {{count}} λέξη, προσχέδιο {{draft}}",
+    "writtenDraft_other": "Γραμμένο — {{count}} λέξεις, προσχέδιο {{draft}}",
+    "writtenUntracked_one": "Γραμμένο — {{count}} λέξη, χωρίς προσχέδιο",
+    "writtenUntracked_other": "Γραμμένο — {{count}} λέξεις, χωρίς προσχέδιο",
+    "povAgrees": "Σχεδιάγραμμα και χειρόγραφο έχουν την ίδια οπτική γωνία",
+    "povDiffers": "Η οπτική γωνία διαφέρει: σχεδιάγραμμα {{outline}}, χειρόγραφο {{manuscript}}",
+    "empty": "Δεν υπάρχουν ακόμη κεφάλαια στο σχεδιάγραμμα."
+  },
+  "timeline": {
+    "events": "Γεγονότα",
+    "linked": "Συνδεδεμένα με κεφάλαιο",
+    "needAttention": "Θέλουν προσοχή",
+    "noChapter": "Χωρίς κεφάλαιο ακόμη",
+    "chart": {
+      "title": "Χρονολογία και σειρά κεφαλαίων",
+      "chapterAxis": "κεφάλαιο ↑",
+      "timeAxis": "χρόνος →",
+      "description": "Γεγονότα συνδεδεμένα με κεφάλαιο: {{events}}, οριζόντια με χρονική σειρά και κάθετα κατά αριθμό κεφαλαίου. Εκτός σειράς: {{outOfStep}}.",
+      "tooFew": "Συνδέστε τουλάχιστον τρία γεγονότα με κεφάλαια για να δείτε αυτό το διάγραμμα.",
+      "explanation": "Όταν η ιστορία αφηγείται με τη σειρά, τα σημεία ανεβαίνουν από αριστερά προς τα δεξιά. Ένα σημείο εκτός σειράς αφηγείται νωρίτερα ή αργότερα απ' ό,τι συμβαίνει."
+    },
+    "allowNonLinear": "Τα σκόπιμα φλασμπάκ επιτρέπονται με {{setting}} στο {{file}}.",
+    "empty": "Δεν υπάρχουν ακόμη γεγονότα.",
+    "emptyHint": "Τα γεγονότα γράφονται στο {{file}}."
+  },
+  "document": {
+    "synopsis": "Σύνοψη",
+    "backcover": "Οπισθόφυλλο",
+    "thesis": "Θέση",
+    "abstract": "Περίληψη",
+    "outline": {
+      "plot": "Πλοκή",
+      "contents": "Περιεχόμενα",
+      "structure": "Δομή"
+    },
+    "style": "Ύφος",
+    "timeline": "Χρονολόγιο",
+    "bibliography": "Βιβλιογραφία"
   }
 }

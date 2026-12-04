@@ -16,3 +16,21 @@
     background: var(--color-accent-strong);
     color: var(--color-on-dark);
 }
+
+.avatar-group {
+    display: flex;
+    align-items: center;
+    padding-inline-start: var(--space-2);
+}
+
+.avatar-group .avatar {
+    margin-inline-start: calc(-1 * var(--space-2));
+    border: 2px solid var(--color-surface);
+}
+
+.avatar-group__more {
+    margin-inline-start: var(--space-1);
+    font-size: 12px;
+    color: var(--color-text-muted);
+    font-variant-numeric: tabular-nums;
+}

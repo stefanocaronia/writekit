@@ -12,7 +12,28 @@
     "wordDelta_other": "{{delta}} слова",
     "readingMinutes": "{{minutes}} мин",
     "readingHours": "{{hours}} ч",
-    "readingHoursMinutes": "{{hours}} ч {{minutes}} мин"
+    "readingHoursMinutes": "{{hours}} ч {{minutes}} мин",
+    "summary": "Сводка",
+    "words_one": "{{count}} слово",
+    "words_few": "{{count}} слова",
+    "words_many": "{{count}} слов",
+    "words_other": "{{count}} слова",
+    "chapters_one": "{{count}} глава",
+    "chapters_few": "{{count}} главы",
+    "chapters_many": "{{count}} глав",
+    "chapters_other": "{{count}} главы",
+    "events_one": "{{count}} событие",
+    "events_few": "{{count}} события",
+    "events_many": "{{count}} событий",
+    "events_other": "{{count}} события",
+    "edited": "изменено {{when}}",
+    "chapterNumber": "Глава {{number}}",
+    "chapterChip": "Гл. {{number}} · {{title}}",
+    "chapterChipUntitled": "Гл. {{number}}",
+    "notWrittenYet": "Ещё не написано",
+    "nothingWritten": "Пока ничего не написано.",
+    "needsAttention": "Требует внимания",
+    "seeInProblems": "Открыть в «Проблемах»"
   },
   "level": {
     "error": "ОШИБКА",
@@ -27,6 +48,7 @@
       "output": "Результат"
     },
     "overview": "Обзор",
+    "plan": "План",
     "manuscript": "Рукопись",
     "outline": "План",
     "timeline": "Хронология",
@@ -280,5 +302,90 @@
         "unknown": "Укажите в print_preset в config.yaml один из доступных пресетов."
       }
     }
+  },
+  "plan": {
+    "documentCount_one": "{{count}} документ планирования",
+    "documentCount_few": "{{count}} документа планирования",
+    "documentCount_many": "{{count}} документов планирования",
+    "documentCount_other": "{{count}} документа планирования",
+    "attention_one": "{{count}} требует внимания",
+    "attention_few": "{{count}} требуют внимания",
+    "attention_many": "{{count}} требуют внимания",
+    "attention_other": "{{count}} требуют внимания",
+    "documents": "Документы",
+    "chapterOutline": "План глав",
+    "acts_one": "{{count}} акт",
+    "acts_few": "{{count}} акта",
+    "acts_many": "{{count}} актов",
+    "acts_other": "{{count}} акта",
+    "missing": "Отсутствует",
+    "cannotBeRead": "Не читается",
+    "dependsOnType": "Набор документов зависит от типа проекта.",
+    "sample": "Это всё ещё образец текста, созданный writekit.",
+    "act": "Акт {{number}}",
+    "empty": "В этом проекте нет документов планирования."
+  },
+  "outline": {
+    "outlined": "По плану",
+    "written": "Написано",
+    "toWrite": "Написать",
+    "progress": "Ход работы",
+    "progressCount": "Написано {{written}} из {{total}}",
+    "progressDescription": "Написано глав из плана: {{written}} из {{total}}.",
+    "chapters": "Главы",
+    "columns": {
+      "number": "№",
+      "title": "Название",
+      "pov": "Точка зрения",
+      "characters": "Персонажи",
+      "location": "Место",
+      "state": "Состояние"
+    },
+    "writtenWords": "Написано · {{words}}",
+    "charactersLabel": "Персонажи: {{names}}",
+    "selectedChapter": "Выбранная глава",
+    "whatHappens": "Что происходит",
+    "writtenDraft_one": "Написано — {{count}} слово, редакция {{draft}}",
+    "writtenDraft_few": "Написано — {{count}} слова, редакция {{draft}}",
+    "writtenDraft_many": "Написано — {{count}} слов, редакция {{draft}}",
+    "writtenDraft_other": "Написано — {{count}} слова, редакция {{draft}}",
+    "writtenUntracked_one": "Написано — {{count}} слово, редакция не указана",
+    "writtenUntracked_few": "Написано — {{count}} слова, редакция не указана",
+    "writtenUntracked_many": "Написано — {{count}} слов, редакция не указана",
+    "writtenUntracked_other": "Написано — {{count}} слова, редакция не указана",
+    "povAgrees": "Точка зрения в плане и в рукописи совпадает",
+    "povDiffers": "Точка зрения расходится: в плане {{outline}}, в рукописи {{manuscript}}",
+    "empty": "В плане пока нет глав."
+  },
+  "timeline": {
+    "events": "События",
+    "linked": "Связаны с главой",
+    "needAttention": "Требуют внимания",
+    "noChapter": "Глава не указана",
+    "chart": {
+      "title": "Хронология и порядок глав",
+      "chapterAxis": "глава ↑",
+      "timeAxis": "время →",
+      "description": "События, связанные с главой: {{events}}; по горизонтали — порядок во времени, по вертикали — номер главы. Не по порядку: {{outOfStep}}.",
+      "tooFew": "Свяжите с главами хотя бы три события, чтобы увидеть этот график.",
+      "explanation": "Когда история рассказана по порядку, точки поднимаются слева направо. Точка не по порядку рассказана раньше или позже, чем происходит."
+    },
+    "allowNonLinear": "Намеренные флешбэки можно разрешить настройкой {{setting}} в {{file}}.",
+    "empty": "Событий пока нет.",
+    "emptyHint": "События записываются в {{file}}."
+  },
+  "document": {
+    "synopsis": "Синопсис",
+    "backcover": "Аннотация на обложке",
+    "thesis": "Тезис",
+    "abstract": "Аннотация",
+    "outline": {
+      "plot": "Сюжет",
+      "contents": "Содержание",
+      "structure": "Структура"
+    },
+    "style": "Стиль",
+    "timeline": "Хронология",
+    "bibliography": "Библиография"
   }
 }

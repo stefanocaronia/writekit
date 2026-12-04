@@ -12,7 +12,28 @@
     "wordDelta_other": "{{delta}} słowa",
     "readingMinutes": "{{minutes}} min",
     "readingHours": "{{hours}} godz.",
-    "readingHoursMinutes": "{{hours}} godz. {{minutes}} min"
+    "readingHoursMinutes": "{{hours}} godz. {{minutes}} min",
+    "summary": "Podsumowanie",
+    "words_one": "{{count}} słowo",
+    "words_few": "{{count}} słowa",
+    "words_many": "{{count}} słów",
+    "words_other": "{{count}} słowa",
+    "chapters_one": "{{count}} rozdział",
+    "chapters_few": "{{count}} rozdziały",
+    "chapters_many": "{{count}} rozdziałów",
+    "chapters_other": "{{count}} rozdziału",
+    "events_one": "{{count}} wydarzenie",
+    "events_few": "{{count}} wydarzenia",
+    "events_many": "{{count}} wydarzeń",
+    "events_other": "{{count}} wydarzenia",
+    "edited": "edytowano {{when}}",
+    "chapterNumber": "Rozdział {{number}}",
+    "chapterChip": "Rozdz. {{number}} · {{title}}",
+    "chapterChipUntitled": "Rozdz. {{number}}",
+    "notWrittenYet": "Jeszcze nie napisany",
+    "nothingWritten": "Nic jeszcze nie napisano.",
+    "needsAttention": "Wymaga uwagi",
+    "seeInProblems": "Zobacz w Problemach"
   },
   "level": {
     "error": "BŁĄD",
@@ -27,6 +48,7 @@
       "output": "Wynik"
     },
     "overview": "Przegląd",
+    "plan": "Plan",
     "manuscript": "Rękopis",
     "outline": "Konspekt",
     "timeline": "Oś czasu",
@@ -280,5 +302,90 @@
         "unknown": "Ustaw print_preset w config.yaml na jedno z dostępnych ustawień."
       }
     }
+  },
+  "plan": {
+    "documentCount_one": "{{count}} dokument planistyczny",
+    "documentCount_few": "{{count}} dokumenty planistyczne",
+    "documentCount_many": "{{count}} dokumentów planistycznych",
+    "documentCount_other": "{{count}} dokumentu planistycznego",
+    "attention_one": "{{count}} wymaga uwagi",
+    "attention_few": "{{count}} wymagają uwagi",
+    "attention_many": "{{count}} wymaga uwagi",
+    "attention_other": "{{count}} wymaga uwagi",
+    "documents": "Dokumenty",
+    "chapterOutline": "Konspekt rozdziałów",
+    "acts_one": "{{count}} akt",
+    "acts_few": "{{count}} akty",
+    "acts_many": "{{count}} aktów",
+    "acts_other": "{{count}} aktu",
+    "missing": "Brak",
+    "cannotBeRead": "Nie można odczytać",
+    "dependsOnType": "To, jakie dokumenty ma projekt, zależy od jego typu.",
+    "sample": "To wciąż przykładowy tekst utworzony przez writekit.",
+    "act": "Akt {{number}}",
+    "empty": "Ten projekt nie ma dokumentów planistycznych."
+  },
+  "outline": {
+    "outlined": "W konspekcie",
+    "written": "Napisane",
+    "toWrite": "Do napisania",
+    "progress": "Postęp",
+    "progressCount": "Napisano {{written}} z {{total}}",
+    "progressDescription": "Napisane rozdziały z konspektu: {{written}} z {{total}}.",
+    "chapters": "Rozdziały",
+    "columns": {
+      "number": "#",
+      "title": "Tytuł",
+      "pov": "Punkt widzenia",
+      "characters": "Postacie",
+      "location": "Miejsce",
+      "state": "Stan"
+    },
+    "writtenWords": "Napisany · {{words}}",
+    "charactersLabel": "Postacie: {{names}}",
+    "selectedChapter": "Wybrany rozdział",
+    "whatHappens": "Co się dzieje",
+    "writtenDraft_one": "Napisany — {{count}} słowo, wersja {{draft}}",
+    "writtenDraft_few": "Napisany — {{count}} słowa, wersja {{draft}}",
+    "writtenDraft_many": "Napisany — {{count}} słów, wersja {{draft}}",
+    "writtenDraft_other": "Napisany — {{count}} słowa, wersja {{draft}}",
+    "writtenUntracked_one": "Napisany — {{count}} słowo, wersja nieśledzona",
+    "writtenUntracked_few": "Napisany — {{count}} słowa, wersja nieśledzona",
+    "writtenUntracked_many": "Napisany — {{count}} słów, wersja nieśledzona",
+    "writtenUntracked_other": "Napisany — {{count}} słowa, wersja nieśledzona",
+    "povAgrees": "Konspekt i rękopis mają ten sam punkt widzenia",
+    "povDiffers": "Punkt widzenia się różni: konspekt {{outline}}, rękopis {{manuscript}}",
+    "empty": "W konspekcie nie ma jeszcze rozdziałów."
+  },
+  "timeline": {
+    "events": "Wydarzenia",
+    "linked": "Powiązane z rozdziałem",
+    "needAttention": "Wymagają uwagi",
+    "noChapter": "Jeszcze bez rozdziału",
+    "chart": {
+      "title": "Chronologia i kolejność rozdziałów",
+      "chapterAxis": "rozdział ↑",
+      "timeAxis": "czas →",
+      "description": "Wydarzenia powiązane z rozdziałem: {{events}}, w poziomie w kolejności czasu, w pionie według numeru rozdziału. Poza kolejnością: {{outOfStep}}.",
+      "tooFew": "Powiąż z rozdziałami co najmniej trzy wydarzenia, aby zobaczyć ten wykres.",
+      "explanation": "Gdy historia jest opowiadana po kolei, punkty wznoszą się od lewej do prawej. Punkt poza kolejnością jest opowiedziany wcześniej lub później, niż się dzieje."
+    },
+    "allowNonLinear": "Zamierzone retrospekcje można dopuścić ustawieniem {{setting}} w {{file}}.",
+    "empty": "Nie ma jeszcze wydarzeń.",
+    "emptyHint": "Wydarzenia zapisuje się w {{file}}."
+  },
+  "document": {
+    "synopsis": "Streszczenie",
+    "backcover": "Tekst na okładkę",
+    "thesis": "Teza",
+    "abstract": "Abstrakt",
+    "outline": {
+      "plot": "Fabuła",
+      "contents": "Spis treści",
+      "structure": "Struktura"
+    },
+    "style": "Styl",
+    "timeline": "Oś czasu",
+    "bibliography": "Bibliografia"
   }
 }

@@ -8,7 +8,7 @@ export interface NavigationGroup
 }
 
 const GROUPS: { id: NavigationGroup["id"]; kinds: NavigationKind[] }[] = [
-    { id: "project", kinds: ["overview", "manuscript", "outline", "timeline"] },
+    { id: "project", kinds: ["overview", "plan", "manuscript", "outline", "timeline"] },
     { id: "world", kinds: ["collection", "notes"] },
     { id: "quality", kinds: ["problems", "statistics"] },
     { id: "output", kinds: ["builds"] },

@@ -1,7 +1,7 @@
 import type { ProjectType } from "../project/project-type.js";
 import type { Collection } from "../project/collections.js";
 
-export type NavigationKind = "overview" | "manuscript" | "outline" | "timeline" | "collection" | "notes" | "problems" | "statistics" | "builds";
+export type NavigationKind = "overview" | "plan" | "manuscript" | "outline" | "timeline" | "collection" | "notes" | "problems" | "statistics" | "builds";
 
 export interface NavigationItem {
     id: string;
@@ -15,6 +15,8 @@ export interface NavigationItem {
 
 /** What the navigation counts, already loaded. */
 export interface NavigationCounts {
+    /** Planning documents. */
+    documents: number;
     chapters: number;
     outlineChapters: number;
     timelineEvents: number;
@@ -28,8 +30,13 @@ export interface NavigationCounts {
 export function buildNavigation(typeDef: ProjectType, counts: NavigationCounts): NavigationItem[] {
     const items: NavigationItem[] = [
         fixedItem("overview", "Overview"),
-        fixedItem("manuscript", "Manuscript", counts.chapters),
     ];
+
+    if (counts.documents > 0) {
+        items.push(fixedItem("plan", "Plan", counts.documents));
+    }
+
+    items.push(fixedItem("manuscript", "Manuscript", counts.chapters));
 
     if (typeDef.dirs.includes("outline/chapters")) {
         items.push(fixedItem("outline", "Outline", counts.outlineChapters));

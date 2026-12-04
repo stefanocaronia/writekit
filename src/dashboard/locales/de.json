@@ -10,7 +10,22 @@
     "wordDelta_other": "{{delta}} Wörter",
     "readingMinutes": "{{minutes}} Min.",
     "readingHours": "{{hours}} Std.",
-    "readingHoursMinutes": "{{hours}} Std. {{minutes}} Min."
+    "readingHoursMinutes": "{{hours}} Std. {{minutes}} Min.",
+    "summary": "Zusammenfassung",
+    "words_one": "{{count}} Wort",
+    "words_other": "{{count}} Wörter",
+    "chapters_one": "{{count}} Kapitel",
+    "chapters_other": "{{count}} Kapitel",
+    "events_one": "{{count}} Ereignis",
+    "events_other": "{{count}} Ereignisse",
+    "edited": "bearbeitet {{when}}",
+    "chapterNumber": "Kapitel {{number}}",
+    "chapterChip": "Kap. {{number}} · {{title}}",
+    "chapterChipUntitled": "Kap. {{number}}",
+    "notWrittenYet": "Noch nicht geschrieben",
+    "nothingWritten": "Noch nichts geschrieben.",
+    "needsAttention": "Zu prüfen",
+    "seeInProblems": "In Probleme ansehen"
   },
   "level": {
     "error": "FEHLER",
@@ -25,6 +40,7 @@
       "output": "Ausgabe"
     },
     "overview": "Übersicht",
+    "plan": "Planung",
     "manuscript": "Manuskript",
     "outline": "Gliederung",
     "timeline": "Zeitleiste",
@@ -246,5 +262,80 @@
         "unknown": "Setze print_preset in config.yaml auf eine der verfügbaren Vorlagen."
       }
     }
+  },
+  "plan": {
+    "documentCount_one": "{{count}} Planungsdokument",
+    "documentCount_other": "{{count}} Planungsdokumente",
+    "attention_one": "{{count}} zu prüfen",
+    "attention_other": "{{count}} zu prüfen",
+    "documents": "Dokumente",
+    "chapterOutline": "Kapitelgliederung",
+    "acts_one": "{{count}} Akt",
+    "acts_other": "{{count}} Akte",
+    "missing": "Fehlt",
+    "cannotBeRead": "Nicht lesbar",
+    "dependsOnType": "Welche Dokumente ein Projekt hat, hängt von seinem Typ ab.",
+    "sample": "Das ist noch der Beispieltext, den writekit angelegt hat.",
+    "act": "Akt {{number}}",
+    "empty": "Dieses Projekt hat keine Planungsdokumente."
+  },
+  "outline": {
+    "outlined": "Gegliedert",
+    "written": "Geschrieben",
+    "toWrite": "Zu schreiben",
+    "progress": "Fortschritt",
+    "progressCount": "{{written}} von {{total}} geschrieben",
+    "progressDescription": "Geschriebene Kapitel der Gliederung: {{written}} von {{total}}.",
+    "chapters": "Kapitel",
+    "columns": {
+      "number": "#",
+      "title": "Titel",
+      "pov": "Perspektive",
+      "characters": "Figuren",
+      "location": "Ort",
+      "state": "Stand"
+    },
+    "writtenWords": "Geschrieben · {{words}}",
+    "charactersLabel": "Figuren: {{names}}",
+    "selectedChapter": "Ausgewähltes Kapitel",
+    "whatHappens": "Was passiert",
+    "writtenDraft_one": "Geschrieben — {{count}} Wort, Fassung {{draft}}",
+    "writtenDraft_other": "Geschrieben — {{count}} Wörter, Fassung {{draft}}",
+    "writtenUntracked_one": "Geschrieben — {{count}} Wort, Fassung nicht angegeben",
+    "writtenUntracked_other": "Geschrieben — {{count}} Wörter, Fassung nicht angegeben",
+    "povAgrees": "Gliederung und Manuskript haben dieselbe Perspektive",
+    "povDiffers": "Perspektive weicht ab: Gliederung {{outline}}, Manuskript {{manuscript}}",
+    "empty": "Noch keine Kapitel gegliedert."
+  },
+  "timeline": {
+    "events": "Ereignisse",
+    "linked": "Mit einem Kapitel verknüpft",
+    "needAttention": "Zu prüfen",
+    "noChapter": "Noch kein Kapitel",
+    "chart": {
+      "title": "Chronologie und Kapitelfolge",
+      "chapterAxis": "Kapitel ↑",
+      "timeAxis": "Zeit →",
+      "description": "Mit einem Kapitel verknüpfte Ereignisse: {{events}}, waagrecht in zeitlicher Folge, senkrecht nach Kapitelnummer. Aus der Reihe: {{outOfStep}}.",
+      "tooFew": "Verknüpfe mindestens drei Ereignisse mit Kapiteln, um dieses Diagramm zu sehen.",
+      "explanation": "Wird die Geschichte der Reihe nach erzählt, steigen die Punkte von links nach rechts an. Ein Punkt aus der Reihe wird früher oder später erzählt, als er geschieht."
+    },
+    "allowNonLinear": "Gewollte Rückblenden lassen sich mit {{setting}} in {{file}} erlauben.",
+    "empty": "Noch keine Ereignisse.",
+    "emptyHint": "Ereignisse stehen in {{file}}."
+  },
+  "document": {
+    "synopsis": "Exposé",
+    "backcover": "Klappentext",
+    "thesis": "These",
+    "abstract": "Abstract",
+    "outline": {
+      "plot": "Handlung",
+      "contents": "Inhalt",
+      "structure": "Aufbau"
+    },
+    "style": "Stil",
+    "timeline": "Zeitleiste",
+    "bibliography": "Literaturverzeichnis"
   }
 }

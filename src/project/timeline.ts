@@ -2,6 +2,9 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { parse as parseYaml } from "yaml";
 
+/** The rule that turns an event's `chapter` into a chapter number, shared by the validator and the snapshot. */
+export { chapterNumber as eventChapterNumber } from "./markdown-files.js";
+
 export interface TimelineEvent {
     date: string;
     description: string;

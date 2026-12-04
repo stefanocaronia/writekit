@@ -9,6 +9,8 @@
     --color-surface: #FFFFFF;
     --color-border: #E3E5EA;
     --color-border-strong: #C9CDD6;
+    /* The outline of an empty marker: a progress cell to write, an event with no written chapter. */
+    --color-marker-empty: #9AA0AD;
     --color-gridline: #EEF0F3;
     --color-text: #16181D;
     --color-text-muted: #5B616E;

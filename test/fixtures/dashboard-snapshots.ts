@@ -1,4 +1,4 @@
-import type { ProjectSnapshot } from "../../src/snapshot/index";
+import type { PlanningDocument, ProjectSnapshot, SnapshotOutlineChapter } from "../../src/snapshot/index";
 
 const GENERATED_AT = "2026-12-04T14:32:00";
 
@@ -51,6 +51,7 @@ export const novelSnapshot: ProjectSnapshot = {
         { id: "statistics", kind: "statistics", label: "Statistics", icon: "statistics" },
         { id: "builds", kind: "builds", label: "Builds", icon: "builds", count: 2 },
     ],
+    documents: [],
     chapters,
     outline: Array.from({ length: 8 }, (_, index) => ({
         chapter: index + 1,
@@ -58,6 +59,7 @@ export const novelSnapshot: ProjectSnapshot = {
         characters: [],
         path: `outline/chapters/${String(index + 1).padStart(2, "0")}.md`,
         words: 50,
+        body: "",
         written: index < 5,
     })),
     collections: [
@@ -91,8 +93,8 @@ export const novelSnapshot: ProjectSnapshot = {
         },
     ],
     timeline: [
-        { date: "1840", description: "The ship sails", chapter: "1" },
-        { date: "1841", description: "The storm", chapter: "2" },
+        { date: "1840", description: "The ship sails", chapter: "1", position: 1, chapterNumber: 1 },
+        { date: "1841", description: "The storm", chapter: "2", position: 2, chapterNumber: 2 },
     ],
     notes: [],
     stats: {
@@ -140,6 +142,7 @@ export const emptySnapshot: ProjectSnapshot = {
         { id: "statistics", kind: "statistics", label: "Statistics", icon: "statistics" },
         { id: "builds", kind: "builds", label: "Builds", icon: "builds", count: 0 },
     ],
+    documents: [],
     chapters: [],
     outline: [],
     collections: [],
@@ -149,4 +152,110 @@ export const emptySnapshot: ProjectSnapshot = {
     check: { errors: 0, warnings: 0, issues: [] },
     builds: [],
     changes: null,
+};
+
+function planningDocument(path: string, state: PlanningDocument["state"], extra: Partial<PlanningDocument> = {}): PlanningDocument {
+    const file = path.split("/").pop() ?? path;
+    const name = file.replace(/\.[^.]+$/, "");
+    const format = path.endsWith(".yaml") ? "yaml" : "markdown";
+    const modifiedAt = state === "missing" ? null : "2026-12-02T09:00:00";
+    return { path, name: name.charAt(0).toUpperCase() + name.slice(1), format, state, words: 0, modifiedAt, data: {}, body: "", ...extra };
+}
+
+function outlineChapter(chapter: number, title: string, written: boolean, extra: Partial<SnapshotOutlineChapter> = {}): SnapshotOutlineChapter {
+    const path = `outline/chapters/${String(chapter).padStart(2, "0")}.md`;
+    return { chapter, title, characters: [], path, words: 20, body: "", written, ...extra };
+}
+
+const planningChapters = [
+    { ...chapter(1, "The Harbour", 3400, 2), pov: "Mara Voss" },
+    { ...chapter(2, "Salt and Rope", 4100), pov: "Tobias Wren" },
+    chapter(3, "Low Tide", 2900, 1),
+];
+
+const planningIssues: ProjectSnapshot["check"]["issues"] = [
+    { level: "error", code: "structure.file.missing", area: "structure", file: "backcover.md", message: "Missing required file: backcover.md" },
+    { level: "error", code: "syntax.yaml.invalid", area: "syntax", file: "bibliography.yaml", line: 2, message: "bibliography.yaml (line 2): invalid YAML — unexpected end of the stream" },
+    {
+        level: "warning", code: "timeline.order", area: "timeline", file: "timeline.yaml", entry: 3,
+        message: "timeline.yaml: event 3 (\"Tobias writes home\") points back to chapter 2 after chapter 3 — timeline chronology diverges from chapter order",
+    },
+    { level: "warning", code: "timeline.chapter.missing", area: "timeline", file: "timeline.yaml", entry: 6, message: "timeline.yaml: event 6 refers to missing chapter 9" },
+    { level: "warning", code: "references.missing", area: "references", file: "outline/chapters/04.md", message: "outline/chapters/04.md: location \"Lighthouse\" not found in world/" },
+];
+
+/** A novel being planned: documents in every state, acts, a style sheet, an outline ahead of the manuscript, a timeline with problems. */
+export const planningSnapshot: ProjectSnapshot = {
+    ...emptySnapshot,
+    project: { title: "The Salt Road", authors: ["Sample Author"], type: "novel", typeLabel: "Novel", language: "en", theme: "default", printPreset: "a5" },
+    navigation: [
+        { id: "overview", kind: "overview", label: "Overview", icon: "overview" },
+        { id: "plan", kind: "plan", label: "Plan", icon: "plan", count: 7 },
+        { id: "manuscript", kind: "manuscript", label: "Manuscript", icon: "manuscript", count: 3 },
+        { id: "outline", kind: "outline", label: "Outline", icon: "outline", count: 5 },
+        { id: "timeline", kind: "timeline", label: "Timeline", icon: "timeline", count: 6 },
+        { id: "problems", kind: "problems", label: "Problems", icon: "problems", count: planningIssues.length },
+    ],
+    documents: [
+        planningDocument("style.yaml", "ok", {
+            data: { tone: "Spare and salty", tense: "past", rules: ["No adverbs", "Short scenes"], voice: { person: "third", distance: "close" }, dialect: true },
+        }),
+        planningDocument("timeline.yaml", "ok", { data: { events: [] } }),
+        planningDocument("synopsis.md", "ok", {
+            words: 31,
+            body: "# Synopsis\n\nMara Voss comes back to **Saltmere** after ten years, looking for her _brother_.\n\n## Threads\n\n- The lost ship\n- The ferryman's debt\n\n> Nobody leaves the harbour twice.",
+        }),
+        planningDocument("backcover.md", "missing"),
+        planningDocument("outline/plot.md", "ok", {
+            words: 12,
+            data: {
+                acts: [
+                    { name: "Return", summary: "Mara lands in Saltmere." },
+                    { name: "Storm", summary: "The town turns on her." },
+                    { name: "Wreck", summary: "The ship is found." },
+                ],
+            },
+            body: "The plot turns on what the tide gives back.",
+        }),
+        planningDocument("outline/themes.md", "sample", { words: 9, body: "Write here the themes of your story." }),
+        planningDocument("bibliography.yaml", "invalid", { modifiedAt: "2026-12-01T09:00:00" }),
+    ],
+    chapters: planningChapters,
+    outline: [
+        outlineChapter(1, "The Harbour", true, {
+            pov: "Mara Voss", characters: ["Mara Voss", "Tobias Wren", "Old Ferro", "Ines Salt"], location: "Saltmere",
+            body: "Mara lands at **dawn** and finds the harbour empty.",
+        }),
+        outlineChapter(2, "Salt and Rope", true, { pov: "Mara Voss", characters: ["Tobias Wren"], location: "The docks" }),
+        outlineChapter(3, "Low Tide", true, { location: "The flats" }),
+        outlineChapter(4, "The Lighthouse", false, { pov: "Tobias Wren", location: "Lighthouse", body: "Tobias climbs the tower." }),
+        outlineChapter(5, "", false),
+    ],
+    timeline: [
+        { date: "2 March 1847", description: "Mara lands in Saltmere", chapter: "1", position: 1, chapterNumber: 1 },
+        { date: "5 March 1847", description: "The storm breaks", chapter: "3", position: 2, chapterNumber: 3 },
+        { date: "9 March 1847", description: "Tobias writes home", chapter: "2", position: 3, chapterNumber: 2 },
+        { date: "1 April 1847", description: "The lighthouse goes dark", chapter: "4", position: 4, chapterNumber: 4 },
+        { date: "", description: "A wedding in the square", chapter: "", position: 5, chapterNumber: null },
+        { date: "2 May 1847", description: "The wreck is found", chapter: "9", position: 6, chapterNumber: 9 },
+    ],
+    check: { errors: 2, warnings: 3, issues: planningIssues },
+};
+
+/** An essay: a thesis and a style sheet, no timeline and no chapter outline. */
+export const essaySnapshot: ProjectSnapshot = {
+    ...emptySnapshot,
+    project: { title: "On Tides", authors: ["Sample Author"], type: "essay", typeLabel: "Essay", language: "en", theme: "default", printPreset: "a5" },
+    navigation: [
+        { id: "overview", kind: "overview", label: "Overview", icon: "overview" },
+        { id: "plan", kind: "plan", label: "Plan", icon: "plan", count: 4 },
+        { id: "manuscript", kind: "manuscript", label: "Manuscript", icon: "manuscript", count: 0 },
+        { id: "problems", kind: "problems", label: "Problems", icon: "problems", count: 0 },
+    ],
+    documents: [
+        planningDocument("style.yaml", "ok", { data: {} }),
+        planningDocument("synopsis.md", "sample", { words: 6, body: "Summarise the essay in a page." }),
+        planningDocument("thesis.md", "ok", { words: 8, body: "Tides are the oldest clock we have." }),
+        planningDocument("backcover.md", "ok", { words: 0, body: "" }),
+    ],
 };

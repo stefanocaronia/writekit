@@ -3,16 +3,17 @@ import { Icon } from "./icon.tsx";
 
 interface CardProps
 {
+    id?: string;
     className?: string;
     label?: string;
     children: ComponentChildren;
 }
 
 /** A white panel with a border and a soft shadow. */
-export function Card({ className, label, children }: CardProps)
+export function Card({ id, className, label, children }: CardProps)
 {
     return (
-        <section aria-label={label} class={className ? `card ${className}` : "card"}>
+        <section id={id} aria-label={label} class={className ? `card ${className}` : "card"}>
             {children}
         </section>
     );

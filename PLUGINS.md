@@ -164,7 +164,7 @@ Build hooks also receive:
 ]
 ```
 
-An issue may also carry `code` (a stable id such as `"screenplay.scene.missing"`), `area` (`structure`, `syntax`, `config`, `frontmatter`, `references`, `timeline`, `drafts`, `text`, `plugins` or `other`), `file` (project-relative, forward slashes) and `line`. Issues without them get `code: "plugin.check"` and `area: "plugins"`; `wk check --json` prints them all.
+An issue may also carry `code` (a stable id such as `"screenplay.scene.missing"`), `area` (`structure`, `syntax`, `config`, `frontmatter`, `references`, `timeline`, `drafts`, `text`, `plugins` or `other`), `file` (project-relative, forward slashes), `line` and `entry` (the 1-based position, inside `file`, of the entry the issue is about, such as an event of `timeline.yaml`). Issues without them get `code: "plugin.check"` and `area: "plugins"`; `wk check --json` prints them all.
 
 ### Example
 

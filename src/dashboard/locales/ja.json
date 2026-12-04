@@ -9,7 +9,19 @@
     "wordDelta_other": "{{delta}} 語",
     "readingMinutes": "{{minutes}} 分",
     "readingHours": "{{hours}} 時間",
-    "readingHoursMinutes": "{{hours}} 時間 {{minutes}} 分"
+    "readingHoursMinutes": "{{hours}} 時間 {{minutes}} 分",
+    "summary": "概要",
+    "words_other": "{{count}} 語",
+    "chapters_other": "{{count}} 章",
+    "events_other": "{{count}} 件の出来事",
+    "edited": "{{when}}に編集",
+    "chapterNumber": "第{{number}}章",
+    "chapterChip": "第{{number}}章 · {{title}}",
+    "chapterChipUntitled": "第{{number}}章",
+    "notWrittenYet": "未執筆",
+    "nothingWritten": "まだ何も書かれていません。",
+    "needsAttention": "要確認",
+    "seeInProblems": "「問題」で見る"
   },
   "level": {
     "error": "エラー",
@@ -24,6 +36,7 @@
       "output": "出力"
     },
     "overview": "概要",
+    "plan": "構想",
     "manuscript": "原稿",
     "outline": "プロット",
     "timeline": "タイムライン",
@@ -229,5 +242,75 @@
         "unknown": "config.yaml の print_preset を、利用できるプリセットのいずれかに設定してください。"
       }
     }
+  },
+  "plan": {
+    "documentCount_other": "構想ドキュメント {{count}} 件",
+    "attention_other": "{{count}} 件が要確認",
+    "documents": "ドキュメント",
+    "chapterOutline": "章のプロット",
+    "acts_other": "{{count}} 幕",
+    "missing": "見つかりません",
+    "cannotBeRead": "読み込めません",
+    "dependsOnType": "プロジェクトのドキュメントの種類はプロジェクトの種類で決まります。",
+    "sample": "まだ writekit が作成したサンプルのままです。",
+    "act": "第{{number}}幕",
+    "empty": "このプロジェクトには構想ドキュメントがありません。"
+  },
+  "outline": {
+    "outlined": "プロット済み",
+    "written": "執筆済み",
+    "toWrite": "未執筆",
+    "progress": "進捗",
+    "progressCount": "{{total}} 章中 {{written}} 章執筆済み",
+    "progressDescription": "プロットの章のうち執筆済み：{{total}} 章中 {{written}} 章。",
+    "chapters": "章",
+    "columns": {
+      "number": "#",
+      "title": "タイトル",
+      "pov": "視点",
+      "characters": "登場人物",
+      "location": "場所",
+      "state": "状態"
+    },
+    "writtenWords": "執筆済み · {{words}}",
+    "charactersLabel": "登場人物：{{names}}",
+    "selectedChapter": "選択中の章",
+    "whatHappens": "あらすじ",
+    "writtenDraft_other": "執筆済み — {{count}} 語、第{{draft}}稿",
+    "writtenUntracked_other": "執筆済み — {{count}} 語、稿番号なし",
+    "povAgrees": "プロットと原稿の視点が一致しています",
+    "povDiffers": "視点が異なります：プロットは {{outline}}、原稿は {{manuscript}}",
+    "empty": "プロットにはまだ章がありません。"
+  },
+  "timeline": {
+    "events": "出来事",
+    "linked": "章とリンク済み",
+    "needAttention": "要確認",
+    "noChapter": "章はまだありません",
+    "chart": {
+      "title": "時系列と章の順序",
+      "chapterAxis": "章 ↑",
+      "timeAxis": "時間 →",
+      "description": "章とリンクした出来事：{{events}} 件。横軸は時間の順、縦軸は章番号です。順序のずれ：{{outOfStep}} 件。",
+      "tooFew": "このグラフを見るには、少なくとも3件の出来事を章とリンクしてください。",
+      "explanation": "物語が順番どおりに語られると、点は左から右へ上がっていきます。順序のずれた点は、起きた時点より前か後に語られています。"
+    },
+    "allowNonLinear": "意図した回想は {{file}} の {{setting}} で許可できます。",
+    "empty": "出来事はまだありません。",
+    "emptyHint": "出来事は {{file}} に書きます。"
+  },
+  "document": {
+    "synopsis": "あらすじ",
+    "backcover": "裏表紙",
+    "thesis": "主題",
+    "abstract": "要旨",
+    "outline": {
+      "plot": "筋書き",
+      "contents": "目次",
+      "structure": "構成"
+    },
+    "style": "文体",
+    "timeline": "タイムライン",
+    "bibliography": "参考文献"
   }
 }

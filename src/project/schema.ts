@@ -116,6 +116,8 @@ export interface ValidationIssue {
     /** Project-relative path with forward slashes, e.g. "manuscript/07-low-tide.md". A missing directory ends with "/". */
     file?: string;
     line?: number;
+    /** 1-based position of the entry inside `file` the issue is about, e.g. the event of timeline.yaml. */
+    entry?: number;
 }
 
 /** A ValidationIssue as returned by checkProject: code and area are always set. */

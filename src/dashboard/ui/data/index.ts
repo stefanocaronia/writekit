@@ -13,4 +13,7 @@ export type {
     IssueLevel,
     ProjectStats,
     ChapterEntry,
+    PlanningDocument,
+    OutlineEntry,
+    TimelineEntry,
 } from "./snapshot.ts";

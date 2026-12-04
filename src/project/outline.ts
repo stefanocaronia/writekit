@@ -14,6 +14,8 @@ export interface OutlineChapter {
     path: string;
     /** Words in the body, frontmatter excluded. */
     words: number;
+    /** The text under the frontmatter: what happens in the chapter. */
+    body: string;
 }
 
 /** The files of `outline/chapters/` in name order; none when the folder is missing or unreadable. */
@@ -31,6 +33,7 @@ export async function loadOutlineChapters(projectDir: string): Promise<OutlineCh
                 characters: Array.isArray(data.characters) ? data.characters as string[] : [],
                 path,
                 words: countWords(body),
+                body,
             };
 
             if (data.pov !== undefined) {

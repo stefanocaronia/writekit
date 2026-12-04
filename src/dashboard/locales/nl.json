@@ -10,7 +10,22 @@
     "wordDelta_other": "{{delta}} woorden",
     "readingMinutes": "{{minutes}} min",
     "readingHours": "{{hours}} u",
-    "readingHoursMinutes": "{{hours}} u {{minutes}} min"
+    "readingHoursMinutes": "{{hours}} u {{minutes}} min",
+    "summary": "Samenvatting",
+    "words_one": "{{count}} woord",
+    "words_other": "{{count}} woorden",
+    "chapters_one": "{{count}} hoofdstuk",
+    "chapters_other": "{{count}} hoofdstukken",
+    "events_one": "{{count}} gebeurtenis",
+    "events_other": "{{count}} gebeurtenissen",
+    "edited": "bewerkt {{when}}",
+    "chapterNumber": "Hoofdstuk {{number}}",
+    "chapterChip": "Hfst. {{number}} · {{title}}",
+    "chapterChipUntitled": "Hfst. {{number}}",
+    "notWrittenYet": "Nog niet geschreven",
+    "nothingWritten": "Nog niets geschreven.",
+    "needsAttention": "Aandacht nodig",
+    "seeInProblems": "Bekijk in Problemen"
   },
   "level": {
     "error": "FOUT",
@@ -25,6 +40,7 @@
       "output": "Uitvoer"
     },
     "overview": "Overzicht",
+    "plan": "Plan",
     "manuscript": "Manuscript",
     "outline": "Opzet",
     "timeline": "Tijdlijn",
@@ -246,5 +262,80 @@
         "unknown": "Zet print_preset in config.yaml op een van de beschikbare voorinstellingen."
       }
     }
+  },
+  "plan": {
+    "documentCount_one": "{{count}} plandocument",
+    "documentCount_other": "{{count}} plandocumenten",
+    "attention_one": "{{count}} heeft aandacht nodig",
+    "attention_other": "{{count}} hebben aandacht nodig",
+    "documents": "Documenten",
+    "chapterOutline": "Opzet per hoofdstuk",
+    "acts_one": "{{count}} bedrijf",
+    "acts_other": "{{count}} bedrijven",
+    "missing": "Ontbreekt",
+    "cannotBeRead": "Onleesbaar",
+    "dependsOnType": "Welke documenten een project heeft, hangt af van het type.",
+    "sample": "Dit is nog de voorbeeldtekst die writekit heeft gemaakt.",
+    "act": "Bedrijf {{number}}",
+    "empty": "Dit project heeft geen plandocumenten."
+  },
+  "outline": {
+    "outlined": "In de opzet",
+    "written": "Geschreven",
+    "toWrite": "Nog te schrijven",
+    "progress": "Voortgang",
+    "progressCount": "{{written}} van {{total}} geschreven",
+    "progressDescription": "Geschreven hoofdstukken uit de opzet: {{written}} van {{total}}.",
+    "chapters": "Hoofdstukken",
+    "columns": {
+      "number": "#",
+      "title": "Titel",
+      "pov": "Perspectief",
+      "characters": "Personages",
+      "location": "Locatie",
+      "state": "Status"
+    },
+    "writtenWords": "Geschreven · {{words}}",
+    "charactersLabel": "Personages: {{names}}",
+    "selectedChapter": "Gekozen hoofdstuk",
+    "whatHappens": "Wat er gebeurt",
+    "writtenDraft_one": "Geschreven — {{count}} woord, versie {{draft}}",
+    "writtenDraft_other": "Geschreven — {{count}} woorden, versie {{draft}}",
+    "writtenUntracked_one": "Geschreven — {{count}} woord, versie niet bijgehouden",
+    "writtenUntracked_other": "Geschreven — {{count}} woorden, versie niet bijgehouden",
+    "povAgrees": "Opzet en manuscript hebben hetzelfde perspectief",
+    "povDiffers": "Perspectief verschilt: opzet {{outline}}, manuscript {{manuscript}}",
+    "empty": "Nog geen hoofdstukken in de opzet."
+  },
+  "timeline": {
+    "events": "Gebeurtenissen",
+    "linked": "Gekoppeld aan een hoofdstuk",
+    "needAttention": "Aandacht nodig",
+    "noChapter": "Nog geen hoofdstuk",
+    "chart": {
+      "title": "Chronologie en volgorde van de hoofdstukken",
+      "chapterAxis": "hoofdstuk ↑",
+      "timeAxis": "tijd →",
+      "description": "Gebeurtenissen gekoppeld aan een hoofdstuk: {{events}}, horizontaal in volgorde van tijd en verticaal op hoofdstuknummer. Uit de pas: {{outOfStep}}.",
+      "tooFew": "Koppel minstens drie gebeurtenissen aan hoofdstukken om deze grafiek te zien.",
+      "explanation": "Als het verhaal op volgorde wordt verteld, stijgen de punten van links naar rechts. Een punt uit de pas wordt eerder of later verteld dan het gebeurt."
+    },
+    "allowNonLinear": "Bedoelde flashbacks sta je toe met {{setting}} in {{file}}.",
+    "empty": "Nog geen gebeurtenissen.",
+    "emptyHint": "Gebeurtenissen staan in {{file}}."
+  },
+  "document": {
+    "synopsis": "Synopsis",
+    "backcover": "Achterflap",
+    "thesis": "Stelling",
+    "abstract": "Samenvatting",
+    "outline": {
+      "plot": "Plot",
+      "contents": "Inhoud",
+      "structure": "Structuur"
+    },
+    "style": "Stijl",
+    "timeline": "Tijdlijn",
+    "bibliography": "Bibliografie"
   }
 }

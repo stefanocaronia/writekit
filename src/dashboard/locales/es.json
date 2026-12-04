@@ -11,7 +11,25 @@
     "wordDelta_other": "{{delta}} palabras",
     "readingMinutes": "{{minutes}} min",
     "readingHours": "{{hours}} h",
-    "readingHoursMinutes": "{{hours}} h {{minutes}} min"
+    "readingHoursMinutes": "{{hours}} h {{minutes}} min",
+    "summary": "Resumen",
+    "words_one": "{{count}} palabra",
+    "words_many": "{{count}} de palabras",
+    "words_other": "{{count}} palabras",
+    "chapters_one": "{{count}} capítulo",
+    "chapters_many": "{{count}} de capítulos",
+    "chapters_other": "{{count}} capítulos",
+    "events_one": "{{count}} evento",
+    "events_many": "{{count}} de eventos",
+    "events_other": "{{count}} eventos",
+    "edited": "editado {{when}}",
+    "chapterNumber": "Capítulo {{number}}",
+    "chapterChip": "Cap. {{number}} · {{title}}",
+    "chapterChipUntitled": "Cap. {{number}}",
+    "notWrittenYet": "Aún sin escribir",
+    "nothingWritten": "Aún no hay nada escrito.",
+    "needsAttention": "Por revisar",
+    "seeInProblems": "Ver en Problemas"
   },
   "level": {
     "error": "ERROR",
@@ -26,6 +44,7 @@
       "output": "Salida"
     },
     "overview": "Resumen",
+    "plan": "Plan",
     "manuscript": "Manuscrito",
     "outline": "Esquema",
     "timeline": "Cronología",
@@ -263,5 +282,85 @@
         "unknown": "Pon en print_preset de config.yaml uno de los preajustes disponibles."
       }
     }
+  },
+  "plan": {
+    "documentCount_one": "{{count}} documento de planificación",
+    "documentCount_many": "{{count}} de documentos de planificación",
+    "documentCount_other": "{{count}} documentos de planificación",
+    "attention_one": "{{count}} por revisar",
+    "attention_many": "{{count}} por revisar",
+    "attention_other": "{{count}} por revisar",
+    "documents": "Documentos",
+    "chapterOutline": "Esquema de capítulos",
+    "acts_one": "{{count}} acto",
+    "acts_many": "{{count}} de actos",
+    "acts_other": "{{count}} actos",
+    "missing": "Falta",
+    "cannotBeRead": "No se puede leer",
+    "dependsOnType": "Los documentos de un proyecto dependen de su tipo.",
+    "sample": "Todavía es el texto de ejemplo que creó writekit.",
+    "act": "Acto {{number}}",
+    "empty": "Este proyecto no tiene documentos de planificación."
+  },
+  "outline": {
+    "outlined": "En el esquema",
+    "written": "Escritos",
+    "toWrite": "Por escribir",
+    "progress": "Avance",
+    "progressCount": "{{written}} de {{total}} escritos",
+    "progressDescription": "Capítulos del esquema ya escritos: {{written}} de {{total}}.",
+    "chapters": "Capítulos",
+    "columns": {
+      "number": "#",
+      "title": "Título",
+      "pov": "Punto de vista",
+      "characters": "Personajes",
+      "location": "Lugar",
+      "state": "Estado"
+    },
+    "writtenWords": "Escrito · {{words}}",
+    "charactersLabel": "Personajes: {{names}}",
+    "selectedChapter": "Capítulo seleccionado",
+    "whatHappens": "Qué ocurre",
+    "writtenDraft_one": "Escrito — {{count}} palabra, borrador {{draft}}",
+    "writtenDraft_many": "Escrito — {{count}} de palabras, borrador {{draft}}",
+    "writtenDraft_other": "Escrito — {{count}} palabras, borrador {{draft}}",
+    "writtenUntracked_one": "Escrito — {{count}} palabra, borrador sin indicar",
+    "writtenUntracked_many": "Escrito — {{count}} de palabras, borrador sin indicar",
+    "writtenUntracked_other": "Escrito — {{count}} palabras, borrador sin indicar",
+    "povAgrees": "El esquema y el manuscrito coinciden en el punto de vista",
+    "povDiffers": "El punto de vista no coincide: esquema {{outline}}, manuscrito {{manuscript}}",
+    "empty": "Aún no hay capítulos en el esquema."
+  },
+  "timeline": {
+    "events": "Eventos",
+    "linked": "Vinculados a un capítulo",
+    "needAttention": "Por revisar",
+    "noChapter": "Aún sin capítulo",
+    "chart": {
+      "title": "Cronología y orden de los capítulos",
+      "chapterAxis": "capítulo ↑",
+      "timeAxis": "tiempo →",
+      "description": "Eventos vinculados a un capítulo: {{events}}, en orden temporal en horizontal y por número de capítulo en vertical. Fuera de orden: {{outOfStep}}.",
+      "tooFew": "Vincula al menos tres eventos a capítulos para ver este gráfico.",
+      "explanation": "Cuando la historia se cuenta en orden, los puntos suben de izquierda a derecha. Un punto fuera de orden se cuenta antes o después de cuando ocurre."
+    },
+    "allowNonLinear": "Los flashbacks intencionados se pueden permitir con {{setting}} en {{file}}.",
+    "empty": "Aún no hay eventos.",
+    "emptyHint": "Los eventos se escriben en {{file}}."
+  },
+  "document": {
+    "synopsis": "Sinopsis",
+    "backcover": "Contracubierta",
+    "thesis": "Tesis",
+    "abstract": "Resumen",
+    "outline": {
+      "plot": "Trama",
+      "contents": "Índice",
+      "structure": "Estructura"
+    },
+    "style": "Estilo",
+    "timeline": "Cronología",
+    "bibliography": "Bibliografía"
   }
 }

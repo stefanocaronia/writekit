@@ -728,7 +728,7 @@ const result = await buildFormat("html", "./my-novel", config, chapters, theme);
 const { warnings, errors } = await checkProject("./my-novel");
 ```
 
-`loadProjectSnapshot` reads a whole project into one JSON-serialisable object, without writing anything: project details, chapters, outline, the type's collections (characters, locations, arguments… with their references and where they appear), timeline, notes, statistics, `wk check` issues, build outputs and the changes since the last build. A broken project still gives a snapshot, with the problems in `check`.
+`loadProjectSnapshot` reads a whole project into one JSON-serialisable object, without writing anything: project details, the planning documents (synopsis, plot, style and the other files the type declares, each with its state: written, still the sample, missing or invalid), chapters, outline, the type's collections (characters, locations, arguments… with their references and where they appear), timeline, notes, statistics, `wk check` issues, build outputs and the changes since the last build. A broken project still gives a snapshot, with the problems in `check`.
 
 ```js
 import { loadProjectSnapshot } from "writekit";
@@ -738,7 +738,7 @@ console.log(snapshot.project.title, snapshot.check.errors);
 for (const item of snapshot.navigation) console.log(item.label, item.count ?? "");
 ```
 
-Available exports include project loading (`loadConfig`, `loadChapters`, `loadContributors`, `loadParts`), build (`buildFormat`, `hasFormat`, `allFormatNames`), validation (`checkProject`, `syncProject`), project snapshot (`loadProjectSnapshot`, `loadCollections`), typography (`loadTypography`), type system (`loadType`, `allTypeNames`), presets (`getPreset`, `resolvePrintPreset`), translation functions, and utilities (`fileExists`, `slugify`, `supportedLanguages`).
+Available exports include project loading (`loadConfig`, `loadChapters`, `loadContributors`, `loadParts`), build (`buildFormat`, `hasFormat`, `allFormatNames`), validation (`checkProject`, `syncProject`), project snapshot (`loadProjectSnapshot`, `loadCollections`, `loadPlanningDocuments`), typography (`loadTypography`), type system (`loadType`, `allTypeNames`), presets (`getPreset`, `resolvePrintPreset`), translation functions, and utilities (`fileExists`, `slugify`, `supportedLanguages`).
 
 See [src/index.ts](./src/index.ts) for the complete list.
 

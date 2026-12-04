@@ -12,13 +12,15 @@ import type { CheckIssue } from "../project/schema.js";
 import { checkProject } from "../check/index.js";
 import { markdownFiles, readMarkdown } from "../project/markdown-files.js";
 import { loadOutlineChapters, type OutlineChapter } from "../project/outline.js";
-import { loadTimeline, type TimelineEvent } from "../project/timeline.js";
+import { loadTimeline, eventChapterNumber, type TimelineEvent } from "../project/timeline.js";
+import { loadPlanningDocuments, type PlanningDocument } from "../project/planning-documents.js";
 import { loadCollections, type Collection } from "../project/collections.js";
 import { loadBuildOutputs, type BuildOutput } from "../project/build-outputs.js";
 import { buildNavigation, type NavigationItem } from "./navigation.js";
 
 export { loadOutlineChapters, type OutlineChapter } from "../project/outline.js";
 export { loadTimeline, type TimelineEvent } from "../project/timeline.js";
+export { loadPlanningDocuments, type PlanningDocument, type PlanningDocumentState } from "../project/planning-documents.js";
 export { referenceEntries, referenceValues, normalizedReference, collectKeyValues, type ReferenceEntry } from "../project/references.js";
 export {
     loadCollections,
@@ -43,6 +45,13 @@ export interface SnapshotChapter extends ChapterStats {
 export interface SnapshotOutlineChapter extends OutlineChapter {
     /** A manuscript chapter with this number exists. */
     written: boolean;
+}
+
+export interface SnapshotTimelineEvent extends TimelineEvent {
+    /** 1-based position in timeline.yaml. */
+    position: number;
+    /** The chapter the event names, parsed with the validator's rule; null when empty or not a number. */
+    chapterNumber: number | null;
 }
 
 export interface SnapshotNote {
@@ -70,10 +79,12 @@ export interface ProjectSnapshot {
     writekitVersion: string;
     project: SnapshotProject;
     navigation: NavigationItem[];
+    /** The planning documents: the type's files, then the other files of outline/. */
+    documents: PlanningDocument[];
     chapters: SnapshotChapter[];
     outline: SnapshotOutlineChapter[];
     collections: Collection[];
-    timeline: TimelineEvent[];
+    timeline: SnapshotTimelineEvent[];
     notes: SnapshotNote[];
     stats: ProjectStats | null;
     check: { errors: number; warnings: number; issues: CheckIssue[] };
@@ -106,7 +117,8 @@ export async function loadProjectSnapshot(projectDir: string): Promise<ProjectSn
     const outline = (await attempt(() => loadOutlineChapters(projectDir), []))
         .map((chapter) => ({ ...chapter, written: writtenNumbers.has(chapter.chapter) }));
     const collections = await attempt(() => loadCollections(projectDir, typeDef), []);
-    const timeline = await attempt(() => loadTimeline(projectDir), []);
+    const timeline = snapshotTimeline(await attempt(() => loadTimeline(projectDir), []));
+    const documents = await attempt(() => loadPlanningDocuments(projectDir, typeDef), []);
     const notes = await attempt(() => loadNotes(projectDir), []);
     const builds = await attempt(() => loadBuildOutputs(projectDir, chapters), []);
 
@@ -115,6 +127,7 @@ export async function loadProjectSnapshot(projectDir: string): Promise<ProjectSn
         writekitVersion,
         project: projectSummary(config, typeName, typeDef),
         navigation: buildNavigation(typeDef, {
+            documents: documents.length,
             chapters: chapters.filter((chapter) => !chapter.sectionKind).length,
             outlineChapters: outline.length,
             timelineEvents: timeline.length,
@@ -123,6 +136,7 @@ export async function loadProjectSnapshot(projectDir: string): Promise<ProjectSn
             issues: check.issues.length,
             builds: builds.length,
         }),
+        documents,
         chapters: await attempt(() => snapshotChapters(projectDir, chapters, check.issues), []),
         outline,
         collections,
@@ -211,6 +225,19 @@ function projectSummary(config: Record<string, unknown>, typeName: string, typeD
     }
 
     return project;
+}
+
+/** The events with their position in timeline.yaml; entries that are not mappings are left out but keep the numbering. */
+function snapshotTimeline(events: TimelineEvent[]): SnapshotTimelineEvent[] {
+    const snapshotEvents: SnapshotTimelineEvent[] = [];
+
+    events.forEach((event, index) => {
+        if (event !== null && typeof event === "object" && !Array.isArray(event)) {
+            snapshotEvents.push({ ...event, position: index + 1, chapterNumber: eventChapterNumber(event.chapter) });
+        }
+    });
+
+    return snapshotEvents;
 }
 
 async function snapshotChapters(projectDir: string, chapters: Chapter[], issues: CheckIssue[]): Promise<SnapshotChapter[]> {
