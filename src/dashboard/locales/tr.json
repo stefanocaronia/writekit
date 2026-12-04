@@ -25,7 +25,9 @@
     "notWrittenYet": "Henüz yazılmadı",
     "nothingWritten": "Henüz bir şey yazılmadı.",
     "needsAttention": "İlgilenilmeli",
-    "seeInProblems": "Sorunlar'da gör"
+    "seeInProblems": "Sorunlar'da gör",
+    "kilobytes": "{{size}} KB",
+    "megabytes": "{{size}} MB"
   },
   "level": {
     "error": "HATA",
@@ -92,6 +94,7 @@
     "by": "Yazan: {{authors}}",
     "buildAll": "Tümünü derle",
     "building": "Derleniyor…",
+    "openPreview": "Önizlemeyi aç",
     "keyFigures": "Temel göstergeler",
     "words": {
       "label": "Kelime",
@@ -323,6 +326,49 @@
     "allowNonLinear": "Bilinçli geriye dönüşlere {{file}} içindeki {{setting}} ile izin verilebilir.",
     "empty": "Henüz olay yok.",
     "emptyHint": "Olaylar {{file}} dosyasında yazılır."
+  },
+  "manuscript": {
+    "chapters": "Bölümler",
+    "frontMatter": "Ön sayfalar",
+    "backMatter": "Son sayfalar",
+    "part": "Kısım {{number}} · {{title}}",
+    "partUntitled": "Kısım {{number}}",
+    "issues_one": "{{count}} sorun",
+    "issues_other": "{{count}} sorun",
+    "empty": "Henüz bölüm yok.",
+    "preview": "Önizleme",
+    "views": "Biçim",
+    "book": "Kitap",
+    "bookFrame": "Kitap önizlemesi",
+    "fileFrame": "{{file}} önizlemesi",
+    "updated": "Güncellendi: {{time}}",
+    "noHtml": "Burada okumak için kitabı HTML olarak derleyin.",
+    "staleChapters_one": "Bu son derleme — o zamandan beri {{count}} bölüm değişti.",
+    "staleChapters_other": "Bu son derleme — o zamandan beri {{count}} bölüm değişti.",
+    "staleBook": "Bu son derleme — o zamandan beri kitap değişti.",
+    "built": "{{when}} derlendi",
+    "openFile": "Dosyayı aç",
+    "words": "Kelime",
+    "readingTime": "Okuma süresi",
+    "checks": "Denetimler",
+    "noProblems": "Bu bölümde sorun yok",
+    "longer_one": "{{count}} kelimelik ortalamadan {{percent}} daha uzun",
+    "longer_other": "{{count}} kelimelik ortalamadan {{percent}} daha uzun",
+    "shorter_one": "{{count}} kelimelik ortalamadan {{percent}} daha kısa",
+    "shorter_other": "{{count}} kelimelik ortalamadan {{percent}} daha kısa",
+    "openInOutline": "Planda aç",
+    "noOutlineEntry": "Bu bölüm planda yok."
+  },
+  "section": {
+    "dedication": "İthaf",
+    "epigraph": "Epigraf",
+    "preface": "Önyazı",
+    "foreword": "Takdim",
+    "prologue": "Önsöz",
+    "epilogue": "Sonsöz",
+    "afterword": "Son söz",
+    "appendix": "Ek",
+    "author_note": "Yazarın notu"
   },
   "document": {
     "synopsis": "Sinopsis",

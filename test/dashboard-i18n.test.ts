@@ -8,10 +8,11 @@ import { Placeholder } from "../src/dashboard/ui/screens/placeholder/index.ts";
 import { Plan } from "../src/dashboard/ui/screens/plan/index.ts";
 import { Outline } from "../src/dashboard/ui/screens/outline/index.ts";
 import { Timeline } from "../src/dashboard/ui/screens/timeline/index.ts";
+import { Manuscript, PreviewCard, outputFileName, outputViews } from "../src/dashboard/ui/screens/manuscript/index.ts";
 import { Sidebar } from "../src/dashboard/ui/navigation/index.ts";
 import { DisconnectedBanner } from "../src/dashboard/ui/app.tsx";
 import { initials } from "../src/dashboard/ui/format/index.ts";
-import { emptySnapshot, essaySnapshot, novelSnapshot, planningSnapshot } from "./fixtures/dashboard-snapshots";
+import { emptySnapshot, essaySnapshot, manuscriptSnapshot, novelSnapshot, planningSnapshot } from "./fixtures/dashboard-snapshots";
 import { catalogs, inLanguage, translatorFor } from "./fixtures/dashboard-translations";
 import type { ProjectSnapshot } from "../src/snapshot/index";
 
@@ -232,7 +233,7 @@ describe("dashboard text coverage", () => {
         snapshot.collections.filter((collection) => !pseudo.has(`collection.${collection.folder}`)).forEach((collection) => strings.push(collection.label, collection.label.toLowerCase()));
         snapshot.check.issues.forEach((issue) => strings.push(issueMessage(issue), issueLocation(issue), hintFor(issue, pseudo)?.command ?? ""));
         snapshot.collections.forEach((collection) => collection.entries.forEach((entry) => strings.push(initials(entry.key))));
-        snapshot.builds.forEach((build) => strings.push(build.format.toUpperCase(), "ePub"));
+        snapshot.builds.forEach((build) => strings.push(build.format.toUpperCase(), "ePub", outputFileName(build)));
 
         if (snapshot.changes) {
             changeRows(snapshot.changes, snapshot.chapters).forEach((row) => strings.push(row.title));
@@ -242,7 +243,7 @@ describe("dashboard text coverage", () => {
         snapshot.outline.forEach((entry) => [entry.pov ?? "", ...entry.characters].forEach((name) => strings.push(initials(name))));
         strings.push("outline/chapters", "timeline.yaml");
 
-        return [...strings, "wk dashboard", "wk build", "wk check", "writekit", "wk"].filter((value) => value.length > 0);
+        return [...strings, "wk dashboard", "wk build html", "wk build", "wk check", "writekit", "wk"].filter((value) => value.length > 0);
     }
 
     /** The words of the text an author wrote in Markdown or YAML, which the planning screens show reformatted: keys, values, booleans. */
@@ -250,6 +251,8 @@ describe("dashboard text coverage", () => {
         const written = [
             ...snapshot.documents.map((document) => `${document.body} ${JSON.stringify(document.data)}`),
             ...snapshot.outline.map((entry) => entry.body),
+            // The Manuscript screen shows each file's frontmatter, keys and values as written.
+            ...snapshot.chapters.map((chapter) => JSON.stringify(chapter.frontmatter)),
         ].join(" ");
 
         return [...new Set(written.match(/[A-Za-z]+/g) ?? [])];
@@ -280,7 +283,7 @@ describe("dashboard text coverage", () => {
         return renderToString(inLanguage(pseudo, node));
     }
 
-    for (const [name, snapshot] of [["novel", novelSnapshot], ["empty", emptySnapshot], ["planning", planningSnapshot], ["essay", essaySnapshot]] as const) {
+    for (const [name, snapshot] of [["novel", novelSnapshot], ["empty", emptySnapshot], ["planning", planningSnapshot], ["essay", essaySnapshot], ["manuscript", manuscriptSnapshot]] as const) {
         for (const live of [true, false]) {
             it(`leaves no English text in the ${name} project's screens (${live ? "live" : "static"})`, () => {
                 const languages = [{ code: "ja", name: "日本語" }, { code: "ko", name: "한국어" }];
@@ -296,6 +299,11 @@ describe("dashboard text coverage", () => {
                     rendered(h(Plan, { snapshot, now: NOW })),
                     rendered(h(Outline, { snapshot })),
                     rendered(h(Timeline, { snapshot })),
+                    rendered(h(Manuscript, { snapshot, live, now: NOW, building: false, onBuild: () => {}, anchor: undefined, onSelect: () => {} })),
+                    ...snapshot.chapters.map((chapter) => rendered(h(Manuscript, { snapshot, live, now: NOW, building: false, onBuild: () => {}, anchor: chapter.anchor, onSelect: () => {} }))),
+                    ...outputViews(snapshot.builds).map((output) => rendered(h(PreviewCard, {
+                        builds: snapshot.builds, live, generatedAt: snapshot.generatedAt, now: NOW, anchor: undefined, view: output.path, onViewChange: () => {},
+                    }))),
                 ].join(" ");
 
                 expect(unmarked(html, snapshot)).not.toMatch(/[A-Za-z]/);

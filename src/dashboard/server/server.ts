@@ -1,9 +1,11 @@
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
 import type { Socket } from "node:net";
 import { resolve } from "node:path";
-import { watchProject } from "../../project/watcher.js";
+import { changeAffectsBuild, watchProject } from "../../project/watcher.js";
 import { writekitVersion } from "../../support/version.js";
 import { renderDashboardPage } from "../page.js";
+import { BookPreview } from "./book-preview.js";
+import { sendBuildFile } from "./build-files.js";
 import { BuildRunner } from "./build-runner.js";
 import { SnapshotFeed } from "./snapshot-feed.js";
 
@@ -32,15 +34,26 @@ export interface DashboardPing
 const host = "127.0.0.1";
 const extraPortsToTry = 20;
 const localesFolder = "locales";
+const buildFilesPrefix = "/files/build/";
+const previewEvent = "preview";
+
+/** The book is the author's own content, but in the dashboard's origin it must never run script or load anything. */
+const bookSecurityPolicy = "sandbox; default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:";
 
 type RouteHandler = (request: IncomingMessage, response: ServerResponse) => Promise<void> | void;
 
-/** Serves the live dashboard of one project on 127.0.0.1, read-only: the page, its snapshot as JSON and as an event stream, refresh and build. */
+/**
+ * Serves the live dashboard of one project on 127.0.0.1, read-only: the page, its snapshot as JSON and as an event stream,
+ * the book's preview rendered in memory, the build outputs, refresh and build.
+ */
 export async function startDashboardServer(projectDir: string, options: DashboardServerOptions): Promise<DashboardServer>
 {
     const absoluteProjectDir = resolve(projectDir);
     const feed = new SnapshotFeed(absoluteProjectDir);
     const builds = new BuildRunner(absoluteProjectDir, () => feed.refresh());
+    const preview = new BookPreview(absoluteProjectDir, (version) => feed.publish(previewEvent, { version }));
+
+    feed.publish(previewEvent, { version: preview.version });
 
     try {
         await feed.current();
@@ -63,6 +76,18 @@ export async function startDashboardServer(projectDir: string, options: Dashboar
             GET: (_request, response) => {
                 const ping: DashboardPing = { writekit: writekitVersion, project: absoluteProjectDir, pid: process.pid };
                 sendJson(response, 200, ping);
+            },
+        },
+        "/preview/book.html": {
+            GET: async (_request, response) => sendBook(response, await preview.current()),
+        },
+        [buildFilesPrefix]: {
+            GET: async (request, response) => {
+                const name = buildFileName(request);
+
+                if (name === null || !(await sendBuildFile(absoluteProjectDir, name, response, bookSecurityPolicy))) {
+                    send(response, 404, "text/plain; charset=utf-8", "Not found.");
+                }
             },
         },
         "/api/events": {
@@ -104,6 +129,10 @@ export async function startDashboardServer(projectDir: string, options: Dashboar
         if (changedPath === localesFolder || changedPath.startsWith(`${localesFolder}/`)) {
             feed.reloadPages();
         } else {
+            if (changeAffectsBuild(changedPath)) {
+                preview.markStale();
+            }
+
             await feed.projectChanged();
         }
     }, { debounceMilliseconds: options.debounceMilliseconds, additionalFolders: [localesFolder] });
@@ -143,7 +172,7 @@ async function handle(request: IncomingMessage, response: ServerResponse, server
     }
 
     const path = new URL(request.url ?? "/", `http://${host}:${port}`).pathname;
-    const route = routes[path];
+    const route = routes[path] ?? (path.startsWith(buildFilesPrefix) ? routes[buildFilesPrefix] : undefined);
 
     if (!route) {
         send(response, 404, "text/plain; charset=utf-8", "Not found.");
@@ -191,6 +220,26 @@ function send(response: ServerResponse, status: number, contentType?: string, bo
     }
 
     response.end(body);
+}
+
+/** An HTML document of the author's, sandboxed: see `bookSecurityPolicy`. */
+function sendBook(response: ServerResponse, html: string): void
+{
+    response.setHeader("Content-Security-Policy", bookSecurityPolicy);
+    response.setHeader("X-Content-Type-Options", "nosniff");
+    send(response, 200, "text/html; charset=utf-8", html);
+}
+
+/** The file name after `/files/build/`, decoded; null when it cannot be decoded. */
+function buildFileName(request: IncomingMessage): string | null
+{
+    const path = new URL(request.url ?? "/", `http://${host}`).pathname;
+
+    try {
+        return decodeURIComponent(path.slice(buildFilesPrefix.length));
+    } catch {
+        return null;
+    }
 }
 
 function sendJson(response: ServerResponse, status: number, value: unknown): void

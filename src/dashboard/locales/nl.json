@@ -25,7 +25,9 @@
     "notWrittenYet": "Nog niet geschreven",
     "nothingWritten": "Nog niets geschreven.",
     "needsAttention": "Aandacht nodig",
-    "seeInProblems": "Bekijk in Problemen"
+    "seeInProblems": "Bekijk in Problemen",
+    "kilobytes": "{{size}} KB",
+    "megabytes": "{{size}} MB"
   },
   "level": {
     "error": "FOUT",
@@ -92,6 +94,7 @@
     "by": "door {{authors}}",
     "buildAll": "Alles bouwen",
     "building": "Bezig met bouwen…",
+    "openPreview": "Voorbeeld openen",
     "keyFigures": "Kerncijfers",
     "words": {
       "label": "Woorden",
@@ -323,6 +326,49 @@
     "allowNonLinear": "Bedoelde flashbacks sta je toe met {{setting}} in {{file}}.",
     "empty": "Nog geen gebeurtenissen.",
     "emptyHint": "Gebeurtenissen staan in {{file}}."
+  },
+  "manuscript": {
+    "chapters": "Hoofdstukken",
+    "frontMatter": "Voorwerk",
+    "backMatter": "Nawerk",
+    "part": "Deel {{number}} · {{title}}",
+    "partUntitled": "Deel {{number}}",
+    "issues_one": "{{count}} probleem",
+    "issues_other": "{{count}} problemen",
+    "empty": "Nog geen hoofdstukken.",
+    "preview": "Voorbeeld",
+    "views": "Formaat",
+    "book": "Boek",
+    "bookFrame": "Voorbeeld van het boek",
+    "fileFrame": "Voorbeeld van {{file}}",
+    "updated": "Bijgewerkt om {{time}}",
+    "noHtml": "Bouw het boek als HTML om het hier te lezen.",
+    "staleChapters_one": "Dit is de laatste build — sindsdien is {{count}} hoofdstuk gewijzigd.",
+    "staleChapters_other": "Dit is de laatste build — sindsdien zijn {{count}} hoofdstukken gewijzigd.",
+    "staleBook": "Dit is de laatste build — sindsdien is het boek gewijzigd.",
+    "built": "gebouwd {{when}}",
+    "openFile": "Bestand openen",
+    "words": "Woorden",
+    "readingTime": "Leestijd",
+    "checks": "Controles",
+    "noProblems": "Geen problemen in dit hoofdstuk",
+    "longer_one": "{{percent}} langer dan het gemiddelde van {{count}} woord",
+    "longer_other": "{{percent}} langer dan het gemiddelde van {{count}} woorden",
+    "shorter_one": "{{percent}} korter dan het gemiddelde van {{count}} woord",
+    "shorter_other": "{{percent}} korter dan het gemiddelde van {{count}} woorden",
+    "openInOutline": "Openen in de opzet",
+    "noOutlineEntry": "Dit hoofdstuk staat niet in de opzet."
+  },
+  "section": {
+    "dedication": "Opdracht",
+    "epigraph": "Epigraaf",
+    "preface": "Voorwoord",
+    "foreword": "Woord vooraf",
+    "prologue": "Proloog",
+    "epilogue": "Epiloog",
+    "afterword": "Nawoord",
+    "appendix": "Bijlage",
+    "author_note": "Woord van de auteur"
   },
   "document": {
     "synopsis": "Synopsis",

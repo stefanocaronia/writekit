@@ -25,7 +25,9 @@
     "notWrittenYet": "Not written yet",
     "nothingWritten": "Nothing written yet.",
     "needsAttention": "Needs attention",
-    "seeInProblems": "See in Problems"
+    "seeInProblems": "See in Problems",
+    "kilobytes": "{{size}} KB",
+    "megabytes": "{{size}} MB"
   },
   "level": {
     "error": "ERROR",
@@ -92,6 +94,7 @@
     "by": "by {{authors}}",
     "buildAll": "Build all",
     "building": "Building…",
+    "openPreview": "Open preview",
     "keyFigures": "Key figures",
     "words": {
       "label": "Words",
@@ -323,6 +326,49 @@
     "allowNonLinear": "Intended flashbacks can be allowed with {{setting}} in {{file}}.",
     "empty": "No events yet.",
     "emptyHint": "Events live in {{file}}."
+  },
+  "manuscript": {
+    "chapters": "Chapters",
+    "frontMatter": "Front matter",
+    "backMatter": "Back matter",
+    "part": "Part {{number}} · {{title}}",
+    "partUntitled": "Part {{number}}",
+    "issues_one": "{{count}} problem",
+    "issues_other": "{{count}} problems",
+    "empty": "No chapters yet.",
+    "preview": "Preview",
+    "views": "Output format",
+    "book": "Book",
+    "bookFrame": "Book preview",
+    "fileFrame": "Preview of {{file}}",
+    "updated": "Updated {{time}}",
+    "noHtml": "Build the book as HTML to read it here.",
+    "staleChapters_one": "This is the last build — {{count}} chapter has changed since.",
+    "staleChapters_other": "This is the last build — {{count}} chapters have changed since.",
+    "staleBook": "This is the last build — the book has changed since.",
+    "built": "built {{when}}",
+    "openFile": "Open file",
+    "words": "Words",
+    "readingTime": "Reading time",
+    "checks": "Checks",
+    "noProblems": "No problems in this chapter",
+    "longer_one": "{{percent}} longer than the average of {{count}} word",
+    "longer_other": "{{percent}} longer than the average of {{count}} words",
+    "shorter_one": "{{percent}} shorter than the average of {{count}} word",
+    "shorter_other": "{{percent}} shorter than the average of {{count}} words",
+    "openInOutline": "Open in outline",
+    "noOutlineEntry": "This chapter has no outline entry."
+  },
+  "section": {
+    "dedication": "Dedication",
+    "epigraph": "Epigraph",
+    "preface": "Preface",
+    "foreword": "Foreword",
+    "prologue": "Prologue",
+    "epilogue": "Epilogue",
+    "afterword": "Afterword",
+    "appendix": "Appendix",
+    "author_note": "Author's note"
   },
   "document": {
     "synopsis": "Synopsis",

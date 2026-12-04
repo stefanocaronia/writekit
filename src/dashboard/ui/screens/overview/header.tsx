@@ -1,7 +1,9 @@
 import type { ProjectSnapshot } from "../../data/index.ts";
-import { Button, Chip, Cover, StatusPill } from "../../components/index.ts";
+import { Chip, Cover, LinkButton, StatusPill } from "../../components/index.ts";
 import { joinNames, languageName, projectTitle, projectTypeIcon, projectTypeLabel } from "../../format/index.ts";
 import { useTranslator } from "../../i18n/index.ts";
+import { routeHref } from "../../navigation/index.ts";
+import { BuildAllButton } from "./build-button.tsx";
 
 interface OverviewHeaderProps
 {
@@ -11,7 +13,7 @@ interface OverviewHeaderProps
     onBuild: () => void;
 }
 
-/** Cover, chips, title and authors on the left; on the right whether the page is live, and "Build all" when it is. */
+/** Cover, chips, title and authors on the left; on the right whether the page is live, "Open preview", and "Build all" when live. */
 export function OverviewHeader({ snapshot, live, building, onBuild }: OverviewHeaderProps)
 {
     const translator = useTranslator();
@@ -39,11 +41,8 @@ export function OverviewHeader({ snapshot, live, building, onBuild }: OverviewHe
             </div>
             <div class="overview__actions">
                 <StatusPill live={live} generatedAt={snapshot.generatedAt} />
-                {live && (
-                    <Button variant="primary" icon="play" disabled={building} onClick={onBuild}>
-                        {translate(building ? "overview.building" : "overview.buildAll")}
-                    </Button>
-                )}
+                <LinkButton icon="preview" href={routeHref({ kind: "manuscript" })}>{translate("overview.openPreview")}</LinkButton>
+                {live && <BuildAllButton building={building} onBuild={onBuild} />}
             </div>
         </header>
     );

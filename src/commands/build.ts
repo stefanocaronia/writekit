@@ -1,13 +1,12 @@
 import { Command } from "commander";
 import { dirname, join } from "node:path";
 import { mkdir, readdir, rm, writeFile } from "node:fs/promises";
-import { loadConfig, loadChapters } from "../project/parse.js";
-import { loadTheme } from "../support/theme.js";
+import type { BookConfig } from "../project/parse.js";
 import { assertProject } from "../support/fs-utils.js";
 import { checkProject, printCheckResults } from "./check.js";
 import { syncProject } from "./sync.js";
-import { loadType, hasType } from "../project/project-type.js";
 import { loadTypePlugin, typeOptions as resolveTypeOptions } from "../project/type-plugin.js";
+import { loadBookSources } from "../formats/book-inputs.js";
 import { allFormatNames, hasFormat, resolveConfiguredFormats, buildFormat as runFormatBuild } from "../formats/format-registry.js";
 
 async function cleanBuild(projectDir: string): Promise<void> {
@@ -49,7 +48,7 @@ async function writeStaticDashboard(projectDir: string): Promise<void>
 async function resolveFormats(
     projectDir: string,
     format: string | undefined,
-    config: Awaited<ReturnType<typeof loadConfig>>,
+    config: BookConfig,
 ): Promise<string[]> {
     const available = await allFormatNames(projectDir);
 
@@ -102,19 +101,14 @@ export const buildCommand = new Command("build")
             console.log(`  ${c.green("✓")} ${c.dim("No issues")}`);
         }
 
-        const config = await loadConfig(projectDir);
-        const chapters = await loadChapters(projectDir);
+        const { config, chapters, theme, typeName, typeDef } = await loadBookSources(projectDir);
 
         if (chapters.length === 0) {
             console.log(`\n  ${icon.warn}  ${c.yellow("No chapters found in manuscript/")}\n`);
             return;
         }
 
-        const theme = await loadTheme(config.theme, projectDir);
         const formats = await resolveFormats(projectDir, format, config);
-
-        const typeName = config.type || "novel";
-        const typeDef = await hasType(typeName, projectDir) ? await loadType(typeName, projectDir) : undefined;
         const typePlugin = typeDef ? await loadTypePlugin(typeName, projectDir) : null;
 
         if (typeDef && typePlugin?.onBuild) {

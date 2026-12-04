@@ -4,6 +4,7 @@ import { mkdirSync, readFileSync, rmSync, statSync, utimesSync, writeFileSync } 
 import { dirname, join } from "node:path";
 import { loadProjectSnapshot, type ProjectSnapshot } from "../src/snapshot/index";
 import { loadChapters } from "../src/project/parse";
+import { renderProjectHtml } from "../src/formats/html";
 
 const ROOT = process.cwd();
 const CLI = `node ${join(ROOT, "dist", "cli.js")}`;
@@ -75,6 +76,7 @@ describe("loadProjectSnapshot", () => {
             "manuscript/part-01/01-one.md": markdown("chapter: 1\ntitle: One\npov: Ann", "Tide."),
             "manuscript/part-02/part.yaml": "title: Second\n",
             "manuscript/part-02/02-two.md": markdown("chapter: 2\ntitle: Two\npov: ann", "Rock."),
+            "manuscript/epilogue.md": markdown("title: Epilogue", "After."),
             "characters/ann.md": markdown("name: Ann\nrole: lead"),
         });
 
@@ -316,6 +318,25 @@ describe("loadProjectSnapshot", () => {
         ]);
         expect(snapshot.navigation.find((item) => item.id === "manuscript")?.count).toBe(2);
         expectJsonRoundTrip(snapshot);
+    });
+
+    it("gives each chapter its part number and the anchor of its section in the HTML book, in the order of loadChapters", async () => {
+        const snapshot = await loadProjectSnapshot(PARTS_DIR);
+        const chapters = await loadChapters(PARTS_DIR);
+        const html = await renderProjectHtml(PARTS_DIR);
+
+        expect(snapshot.chapters.map((chapter) => chapter.path)).toEqual(chapters.map((chapter) => chapter.path));
+        expect(snapshot.chapters.map(({ title, anchor, partNumber }) => ({ title, anchor, partNumber }))).toEqual([
+            { title: "Prologue", anchor: "chapter-1", partNumber: undefined },
+            { title: "One", anchor: "chapter-2", partNumber: 1 },
+            { title: "Two", anchor: "chapter-3", partNumber: 2 },
+            { title: "Epilogue", anchor: "chapter-4", partNumber: undefined },
+        ]);
+
+        for (const [anchor, text] of [["chapter-1", "Before."], ["chapter-2", "Tide."], ["chapter-3", "Rock."], ["chapter-4", "After."]]) {
+            const section = html.slice(html.indexOf(`id="${anchor}"`));
+            expect(section.slice(0, section.indexOf("</section>"))).toContain(text);
+        }
     });
 
     it("shows the collections of an essay, with no characters and no timeline", async () => {

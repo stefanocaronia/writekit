@@ -21,7 +21,9 @@
     "notWrittenYet": "未執筆",
     "nothingWritten": "まだ何も書かれていません。",
     "needsAttention": "要確認",
-    "seeInProblems": "「問題」で見る"
+    "seeInProblems": "「問題」で見る",
+    "kilobytes": "{{size}} KB",
+    "megabytes": "{{size}} MB"
   },
   "level": {
     "error": "エラー",
@@ -83,6 +85,7 @@
     "by": "著者: {{authors}}",
     "buildAll": "すべてビルド",
     "building": "ビルド中…",
+    "openPreview": "プレビューを開く",
     "keyFigures": "主な数値",
     "words": {
       "label": "語数",
@@ -298,6 +301,45 @@
     "allowNonLinear": "意図した回想は {{file}} の {{setting}} で許可できます。",
     "empty": "出来事はまだありません。",
     "emptyHint": "出来事は {{file}} に書きます。"
+  },
+  "manuscript": {
+    "chapters": "章",
+    "frontMatter": "前付け",
+    "backMatter": "後付け",
+    "part": "第{{number}}部 · {{title}}",
+    "partUntitled": "第{{number}}部",
+    "issues_other": "問題 {{count}} 件",
+    "empty": "まだ章がありません。",
+    "preview": "プレビュー",
+    "views": "形式",
+    "book": "本",
+    "bookFrame": "本のプレビュー",
+    "fileFrame": "{{file}} のプレビュー",
+    "updated": "{{time}} に更新",
+    "noHtml": "ここで読むには、本を HTML でビルドしてください。",
+    "staleChapters_other": "これは最後のビルドです — その後 {{count}} 章が変更されています。",
+    "staleBook": "これは最後のビルドです — その後、本が変更されています。",
+    "built": "{{when}}にビルド",
+    "openFile": "ファイルを開く",
+    "words": "語数",
+    "readingTime": "読了時間",
+    "checks": "チェック",
+    "noProblems": "この章に問題はありません",
+    "longer_other": "平均 {{count}} 語より {{percent}} 長い",
+    "shorter_other": "平均 {{count}} 語より {{percent}} 短い",
+    "openInOutline": "プロットで開く",
+    "noOutlineEntry": "この章はプロットにありません。"
+  },
+  "section": {
+    "dedication": "献辞",
+    "epigraph": "題辞",
+    "preface": "序文",
+    "foreword": "推薦文",
+    "prologue": "序章",
+    "epilogue": "終章",
+    "afterword": "あとがき",
+    "appendix": "付録",
+    "author_note": "著者ノート"
   },
   "document": {
     "synopsis": "あらすじ",

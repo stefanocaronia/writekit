@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { execSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { request } from "node:http";
 import { createServer } from "node:net";
 import { join } from "node:path";
@@ -14,6 +14,7 @@ const SANDBOX = join(ROOT, "sandbox");
 const PROJECT_NAME = "test-dashboard-server";
 const PROJECT_DIR = join(SANDBOX, PROJECT_NAME);
 const CHAPTER = join(PROJECT_DIR, "manuscript", "01-chapter-one.md");
+const BOOK_POLICY = "sandbox; default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:";
 
 interface Answer {
     status: number;
@@ -35,7 +36,11 @@ function send(port: number, method: string, path: string, headers: Record<string
 }
 
 /** Reads `data:` messages from an event stream; `next()` waits for the next one or fails after the timeout. */
-async function openEventStream(port: number): Promise<{ next: (timeout?: number) => Promise<{ event: string; data: string }>; close: () => void }> {
+async function openEventStream(port: number): Promise<{
+    next: (timeout?: number) => Promise<{ event: string; data: string }>;
+    nextOf: (event: string, timeout?: number) => Promise<{ event: string; data: string }>;
+    close: () => void;
+}> {
     const controller = new AbortController();
     const response = await fetch(`http://127.0.0.1:${port}/api/events`, { signal: controller.signal });
     expect(response.status).toBe(200);
@@ -89,7 +94,19 @@ async function openEventStream(port: number): Promise<{ next: (timeout?: number)
         }
     }
 
-    return { next, close: () => controller.abort() };
+    /** The next message of this event, skipping the others (the snapshot is the unnamed `message`; `preview` comes after it). */
+    async function nextOf(event: string, timeout = 10_000): Promise<{ event: string; data: string }> {
+        const deadline = Date.now() + timeout;
+        let message = await next(timeout);
+
+        while (message.event !== event) {
+            message = await next(Math.max(1, deadline - Date.now()));
+        }
+
+        return message;
+    }
+
+    return { next, nextOf, close: () => controller.abort() };
 }
 
 function portIsFree(port: number): Promise<boolean> {
@@ -190,7 +207,7 @@ describe("dashboard server", () => {
             let words = initial.chapters[0].words;
 
             while (words === initial.chapters[0].words) {
-                const message = await stream.next();
+                const message = await stream.nextOf("message");
                 words = (JSON.parse(message.data) as ProjectSnapshot).chapters[0].words;
             }
 
@@ -220,6 +237,51 @@ describe("dashboard server", () => {
         }
     }, 20_000);
 
+    it("serves the book's preview, sandboxed and never cached, with the chapters' anchors", async () => {
+        const buildDir = join(PROJECT_DIR, "build");
+        const buildFiles = () => existsSync(buildDir) ? readdirSync(buildDir).sort() : [];
+        const before = buildFiles();
+        const answer = await send(port, "GET", "/preview/book.html", { host: `localhost:${port}` });
+
+        expect(answer.status).toBe(200);
+        expect(answer.headers["content-type"]).toBe("text/html; charset=utf-8");
+        expect(answer.headers["cache-control"]).toBe("no-store");
+        expect(answer.headers["content-security-policy"]).toBe(BOOK_POLICY);
+        expect(answer.body).toContain("Chapter One");
+        expect(answer.body).toContain("id=\"chapter-1\"");
+        // Rendered in memory: nothing written into build/.
+        expect(buildFiles()).toEqual(before);
+        expect((await send(port, "GET", "/preview/book.html", { host: `evil.example:${port}` })).status).toBe(403);
+    });
+
+    it("tells event-stream clients the preview's version and a higher one when a chapter changes, and serves the new text", async () => {
+        const stream = await openEventStream(port);
+
+        try {
+            expect((await stream.next()).event).toBe("message");
+            const first = await stream.next();
+            expect(first.event).toBe("preview");
+            const initialVersion = (JSON.parse(first.data) as { version: number }).version;
+
+            writeFileSync(CHAPTER, readFileSync(CHAPTER, "utf-8").replace("# Chapter One", "# Chapter One\n\nThe lantern swung over the empty quay."), "utf-8");
+
+            let version = initialVersion;
+
+            while (version <= initialVersion) {
+                const message = await stream.next();
+
+                if (message.event === "preview") {
+                    version = (JSON.parse(message.data) as { version: number }).version;
+                }
+            }
+
+            expect(version).toBeGreaterThan(initialVersion);
+            expect((await send(port, "GET", "/preview/book.html", { host: `localhost:${port}` })).body).toContain("The lantern swung over the empty quay.");
+        } finally {
+            stream.close();
+        }
+    }, 20_000);
+
     it("runs one build at a time and pushes the snapshot when it ends", async () => {
         const stream = await openEventStream(port);
         const post = { host: `localhost:${port}`, origin: `http://127.0.0.1:${port}` };
@@ -235,7 +297,7 @@ describe("dashboard server", () => {
             let snapshot: ProjectSnapshot;
 
             do {
-                snapshot = JSON.parse((await stream.next(60_000)).data) as ProjectSnapshot;
+                snapshot = JSON.parse((await stream.nextOf("message", 60_000)).data) as ProjectSnapshot;
             } while (!existsSync(staticDashboard));
 
             expect(snapshot.builds.map((output) => output.format)).toEqual(["html"]);
@@ -244,6 +306,71 @@ describe("dashboard server", () => {
             stream.close();
         }
     }, 90_000);
+
+    it("serves a build output by its listed name, with its type, and nothing else from build/", async () => {
+        const host = { host: `localhost:${port}` };
+        const buildDir = join(PROJECT_DIR, "build");
+        const book = readdirSync(buildDir).find((file) => file.endsWith(".html"))!;
+        const html = await send(port, "GET", `/files/build/${encodeURIComponent(book)}`, host);
+
+        expect(html.status).toBe(200);
+        expect(html.headers["content-type"]).toBe("text/html; charset=utf-8");
+        expect(html.headers["cache-control"]).toBe("no-store");
+        expect(html.headers["x-content-type-options"]).toBe("nosniff");
+        expect(html.headers["content-security-policy"]).toBe(BOOK_POLICY);
+        expect(html.headers["content-disposition"]).toBe("inline");
+        expect(html.body).toBe(readFileSync(join(buildDir, book), "utf-8"));
+
+        writeFileSync(join(buildDir, "sample.epub"), "not really an epub", "utf-8");
+        const epub = await send(port, "GET", "/files/build/sample.epub", host);
+
+        expect(epub.status).toBe(200);
+        expect(epub.headers["content-type"]).toBe("application/epub+zip");
+        expect(epub.headers["content-disposition"]).toBe("attachment; filename=\"sample.epub\"; filename*=UTF-8''sample.epub");
+        expect(epub.body).toBe("not really an epub");
+
+        // Files that exist in build/ but are not outputs, names with .. and encoded slashes, names that are not listed.
+        expect(existsSync(join(buildDir, "reports", "status.md"))).toBe(true);
+        expect(existsSync(join(buildDir, "dashboard", "index.html"))).toBe(true);
+        for (const path of [
+            "/files/build/missing.html",
+            "/files/build/",
+            "/files/build/reports/status.md",
+            "/files/build/reports%2Fstatus.md",
+            "/files/build/dashboard%2Findex.html",
+            "/files/build/..%2Fconfig.yaml",
+            "/files/build/%2e%2e%2fconfig.yaml",
+            "/files/build/../config.yaml",
+            `/files/build/..%2Fbuild%2F${encodeURIComponent(book)}`,
+            "/files/build/%E0%A4%A",
+        ]) {
+            expect((await send(port, "GET", path, host)).status, path).toBe(404);
+        }
+    });
+
+    it("explains in the preview why the book cannot be rendered", async () => {
+        const config = join(PROJECT_DIR, "config.yaml");
+        const original = readFileSync(config, "utf-8");
+        writeFileSync(config, "title: [unclosed\n", "utf-8");
+
+        try {
+            let answer = await send(port, "GET", "/preview/book.html", { host: `localhost:${port}` });
+            const deadline = Date.now() + 10_000;
+
+            // The watcher marks the cached book stale a moment after the change.
+            while (!answer.body.includes("cannot be shown") && Date.now() < deadline) {
+                await new Promise((resolveWait) => setTimeout(resolveWait, 100));
+                answer = await send(port, "GET", "/preview/book.html", { host: `localhost:${port}` });
+            }
+
+            expect(answer.status).toBe(200);
+            expect(answer.headers["content-security-policy"]).toBe(BOOK_POLICY);
+            expect(answer.body).toContain("The book cannot be shown right now");
+            expect(answer.body).not.toContain("<script");
+        } finally {
+            writeFileSync(config, original, "utf-8");
+        }
+    }, 20_000);
 
     it("keeps the last good snapshot when the project cannot be read", async () => {
         const config = join(PROJECT_DIR, "config.yaml");
@@ -275,7 +402,7 @@ describe("dashboard server", () => {
 
     it("closes, ending the streams and freeing the port", async () => {
         const stream = await openEventStream(port);
-        await stream.next();
+        await stream.nextOf("preview");
 
         await server!.close();
         server = null;

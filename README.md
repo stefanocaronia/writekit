@@ -286,7 +286,7 @@ Each target is a full writekit project — `wk check` and `wk build` work on it 
 
 ### Dashboard
 
-`wk dashboard` opens the project dashboard in your browser: chapters with their word counts and drafts, the outline, characters, locations and the other collections of the project type, the timeline, notes, statistics, the problems `wk check` finds, and the built files with what changed since the last build. It is read-only — it never changes your files — and updates by itself while you write. Its only actions are "check again" and "build".
+`wk dashboard` opens the project dashboard in your browser: chapters with their word counts and drafts, the outline, characters, locations and the other collections of the project type, the timeline, notes, statistics, the problems `wk check` finds, and the built files with what changed since the last build. It is read-only — it never changes your files — and updates by itself while you write. Its only actions are "check again" and "build". It shows a live preview of the book as `wk build html` would make it, rendered in memory without touching `build/`.
 
 | Command | What it does |
 |---|---|

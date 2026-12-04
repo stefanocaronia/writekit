@@ -8,8 +8,9 @@ import { fontFaceCss, type Theme } from "../support/theme.js";
 import { buildColophonLines, formatAuthors } from "../support/metadata.js";
 import { getLabels } from "../support/i18n.js";
 import type { Typography, Labels as TypoLabels } from "../support/typography.js";
-import { typographyClasses, typographyCssVars, formatPartHeading, formatChapterHeading } from "../support/typography.js";
+import { typographyClasses, typographyCssVars, formatPartHeading, formatChapterHeading, loadTypography } from "../support/typography.js";
 import type { Section, TypeFeatures } from "../project/project-type.js";
+import { loadBookExtras, loadBookSources } from "./book-inputs.js";
 
 const JS = `
     // Smooth scroll for TOC links
@@ -31,8 +32,60 @@ const JS = `
     });
 `;
 
-function chapterId(index: number): string {
+/** What the HTML book is made of: the format builder's context provides all of it. */
+export interface HtmlBookInputs {
+    projectDir: string;
+    config: BookConfig;
+    chapters: Chapter[];
+    theme: Theme;
+    contributors: Contributor[];
+    backcover: string;
+    coverPath: string | null;
+    sections?: Section[];
+    features?: TypeFeatures;
+}
+
+/** The id of the section of the chapter at this position of `loadChapters()`. */
+export function chapterAnchor(index: number): string {
     return `chapter-${index + 1}`;
+}
+
+/**
+ * The whole book as one HTML document, as `wk build html` writes it; nothing is written.
+ * It reads the project as it is: unlike `wk build`, it does not sync the project first
+ * and does not call the type plugin's `onBuild` hook, which may have side effects.
+ */
+export async function renderProjectHtml(projectDir: string): Promise<string> {
+    const { config, chapters, theme, typeDef } = await loadBookSources(projectDir);
+    const extras = await loadBookExtras(projectDir, config);
+
+    return renderHtmlBook({
+        projectDir,
+        config,
+        chapters,
+        theme,
+        ...extras,
+        sections: typeDef?.sections,
+        features: typeDef?.features,
+    });
+}
+
+/** The HTML book from its inputs, with the project's typography: what the `html` format builds. */
+export async function renderHtmlBook(book: HtmlBookInputs): Promise<string> {
+    const typography = await loadTypography(book.projectDir);
+
+    return renderBook(
+        book.config,
+        book.chapters,
+        book.theme,
+        book.contributors,
+        book.backcover,
+        book.coverPath,
+        book.projectDir,
+        typography,
+        book.sections,
+        book.features,
+    );
 }
 
 export async function renderBook(
@@ -165,13 +218,13 @@ export async function renderBook(
                 // Explicitly excluded from TOC
             } else if (ch.sectionKind) {
                 const sLabel = ch.title || (labels as any)[SECTION_LABEL_KEY[ch.sectionKind]] || ch.sectionKind;
-                tocItems += `\n                <li class="toc-chapter"><a href="#${chapterId(i)}">${escapeHtml(sLabel)}</a></li>`;
+                tocItems += `\n                <li class="toc-chapter"><a href="#${chapterAnchor(i)}">${escapeHtml(sLabel)}</a></li>`;
             } else {
                 chapterNum++;
                 const formatted = formatChapterHeading(chapterFormat, chapterNum, ch.title, typoLabels, lang);
                 const tocLabel = formatted.includes("\n") ? formatted.split("\n").join(" — ") : formatted;
                 const authorSuffix = features?.show_chapter_author === true && ch.author ? ` <span class="toc-author">${escapeHtml(ch.author)}</span>` : "";
-                tocItems += `\n                <li class="toc-chapter"><a href="#${chapterId(i)}">${escapeHtml(tocLabel)}${authorSuffix}</a></li>`;
+                tocItems += `\n                <li class="toc-chapter"><a href="#${chapterAnchor(i)}">${escapeHtml(tocLabel)}${authorSuffix}</a></li>`;
             }
         }
         toc = `
@@ -191,10 +244,10 @@ export async function renderBook(
             const nav = showToc
                 ? (() => {
                     const prev = i > 0
-                        ? `<a href="#${chapterId(i - 1)}">&larr; ${escapeHtml(chapters[i - 1].title)}</a>`
+                        ? `<a href="#${chapterAnchor(i - 1)}">&larr; ${escapeHtml(chapters[i - 1].title)}</a>`
                         : "<span></span>";
                     const next = i < chapters.length - 1
-                        ? `<a href="#${chapterId(i + 1)}">${escapeHtml(chapters[i + 1].title)} &rarr;</a>`
+                        ? `<a href="#${chapterAnchor(i + 1)}">${escapeHtml(chapters[i + 1].title)} &rarr;</a>`
                         : "<span></span>";
                     const top = `<a href="#toc">${escapeHtml(labels.tableOfContents)}</a>`;
                     return `\n            <nav class="chapter-nav">\n                ${prev}\n                ${top}\n                ${next}\n            </nav>`;
@@ -205,7 +258,7 @@ export async function renderBook(
             if (chapters[i].sectionKind) {
                 const resolvedTitle = chapters[i].title || (labels as any)[SECTION_LABEL_KEY[chapters[i].sectionKind!]] || "";
                 const sectionHeading = chapters[i].showTitle !== false && resolvedTitle ? `\n            <h1>${escapeHtml(resolvedTitle)}</h1>` : "";
-                return `\n        <section class="chapter section-${chapters[i].sectionKind}" id="${chapterId(i)}">${sectionHeading}
+                return `\n        <section class="chapter section-${chapters[i].sectionKind}" id="${chapterAnchor(i)}">${sectionHeading}
             ${html}${nav}
         </section>`;
             }
@@ -240,7 +293,7 @@ export async function renderBook(
             }
 
             return `${partPage}
-        <section class="chapter" id="${chapterId(i)}">
+        <section class="chapter" id="${chapterAnchor(i)}">
             ${headingHtml}${features?.show_chapter_author === true && chapters[i].author ? `\n            <div class="chapter-author">${escapeHtml(chapters[i].author!)}</div>` : ""}
             ${html}${nav}
         </section>`;

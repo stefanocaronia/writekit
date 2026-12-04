@@ -253,6 +253,11 @@
     font-variant-numeric: tabular-nums;
 }
 
+.chapter-detail__link {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
 .chapter-detail__line--warning {
     padding: var(--space-3) var(--space-4);
     border-radius: var(--radius-medium);

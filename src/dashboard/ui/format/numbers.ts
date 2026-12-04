@@ -1,6 +1,8 @@
 import type { Translator } from "../i18n/index.ts";
 
 const MINUS_SIGN = "−";
+const BYTES_PER_KILOBYTE = 1024;
+const BYTES_PER_MEGABYTE = 1024 * 1024;
 const formats = new Map<string, Intl.NumberFormat>();
 
 /** 48210 → "48,210" in English, "48.210" in Italian. */
@@ -26,6 +28,17 @@ export function formatWordDelta(delta: number, translator: Translator): string
 {
     const sign = delta < 0 ? MINUS_SIGN : "+";
     return translator.translate("common.wordDelta", { count: Math.abs(delta), delta: `${sign}${formatNumber(Math.abs(delta), translator.language)}` });
+}
+
+/** A file's size in the language: "820 KB" under a megabyte, else "2.4 MB". */
+export function formatFileSize(bytes: number, translator: Translator): string
+{
+    if (bytes < BYTES_PER_MEGABYTE) {
+        const kilobytes = Math.max(1, Math.round(bytes / BYTES_PER_KILOBYTE));
+        return translator.translate("common.kilobytes", { size: formatNumber(kilobytes, translator.language) });
+    }
+
+    return translator.translate("common.megabytes", { size: formatDecimal(bytes / BYTES_PER_MEGABYTE, translator.language) });
 }
 
 /** An axis label in the language's short form: 500 → "500", 2000 → "2K" in English, "2000" in Italian. */

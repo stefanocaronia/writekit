@@ -25,7 +25,9 @@
     "notWrittenYet": "Inte skrivet än",
     "nothingWritten": "Inget skrivet än.",
     "needsAttention": "Behöver ses över",
-    "seeInProblems": "Visa i Problem"
+    "seeInProblems": "Visa i Problem",
+    "kilobytes": "{{size}} kB",
+    "megabytes": "{{size}} MB"
   },
   "level": {
     "error": "FEL",
@@ -92,6 +94,7 @@
     "by": "av {{authors}}",
     "buildAll": "Bygg allt",
     "building": "Bygger…",
+    "openPreview": "Öppna förhandsvisning",
     "keyFigures": "Nyckeltal",
     "words": {
       "label": "Ord",
@@ -323,6 +326,49 @@
     "allowNonLinear": "Avsiktliga tillbakablickar kan tillåtas med {{setting}} i {{file}}.",
     "empty": "Inga händelser än.",
     "emptyHint": "Händelser skrivs i {{file}}."
+  },
+  "manuscript": {
+    "chapters": "Kapitel",
+    "frontMatter": "Inledande sidor",
+    "backMatter": "Avslutande sidor",
+    "part": "Del {{number}} · {{title}}",
+    "partUntitled": "Del {{number}}",
+    "issues_one": "{{count}} problem",
+    "issues_other": "{{count}} problem",
+    "empty": "Inga kapitel än.",
+    "preview": "Förhandsvisning",
+    "views": "Format",
+    "book": "Bok",
+    "bookFrame": "Förhandsvisning av boken",
+    "fileFrame": "Förhandsvisning av {{file}}",
+    "updated": "Uppdaterad {{time}}",
+    "noHtml": "Bygg boken som HTML för att läsa den här.",
+    "staleChapters_one": "Det här är det senaste bygget — {{count}} kapitel har ändrats sedan dess.",
+    "staleChapters_other": "Det här är det senaste bygget — {{count}} kapitel har ändrats sedan dess.",
+    "staleBook": "Det här är det senaste bygget — boken har ändrats sedan dess.",
+    "built": "byggd {{when}}",
+    "openFile": "Öppna filen",
+    "words": "Ord",
+    "readingTime": "Lästid",
+    "checks": "Kontroller",
+    "noProblems": "Inga problem i det här kapitlet",
+    "longer_one": "{{percent}} längre än genomsnittet på {{count}} ord",
+    "longer_other": "{{percent}} längre än genomsnittet på {{count}} ord",
+    "shorter_one": "{{percent}} kortare än genomsnittet på {{count}} ord",
+    "shorter_other": "{{percent}} kortare än genomsnittet på {{count}} ord",
+    "openInOutline": "Öppna i dispositionen",
+    "noOutlineEntry": "Det här kapitlet finns inte i dispositionen."
+  },
+  "section": {
+    "dedication": "Dedikation",
+    "epigraph": "Epigraf",
+    "preface": "Förord",
+    "foreword": "Företal",
+    "prologue": "Prolog",
+    "epilogue": "Epilog",
+    "afterword": "Efterord",
+    "appendix": "Bilaga",
+    "author_note": "Författarens anmärkning"
   },
   "document": {
     "synopsis": "Synopsis",

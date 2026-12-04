@@ -21,7 +21,9 @@
     "notWrittenYet": "아직 쓰지 않음",
     "nothingWritten": "아직 쓴 내용이 없습니다.",
     "needsAttention": "확인 필요",
-    "seeInProblems": "문제에서 보기"
+    "seeInProblems": "문제에서 보기",
+    "kilobytes": "{{size}} KB",
+    "megabytes": "{{size}} MB"
   },
   "level": {
     "error": "오류",
@@ -83,6 +85,7 @@
     "by": "저자: {{authors}}",
     "buildAll": "모두 빌드",
     "building": "빌드 중…",
+    "openPreview": "미리보기 열기",
     "keyFigures": "주요 지표",
     "words": {
       "label": "단어 수",
@@ -298,6 +301,45 @@
     "allowNonLinear": "의도한 회상 장면은 {{file}}에서 {{setting}}으로 허용할 수 있습니다.",
     "empty": "아직 사건이 없습니다.",
     "emptyHint": "사건은 {{file}}에 적습니다."
+  },
+  "manuscript": {
+    "chapters": "장",
+    "frontMatter": "앞부분",
+    "backMatter": "뒷부분",
+    "part": "{{number}}부 · {{title}}",
+    "partUntitled": "{{number}}부",
+    "issues_other": "문제 {{count}}개",
+    "empty": "아직 장이 없습니다.",
+    "preview": "미리보기",
+    "views": "형식",
+    "book": "책",
+    "bookFrame": "책 미리보기",
+    "fileFrame": "{{file}} 미리보기",
+    "updated": "{{time}} 업데이트",
+    "noHtml": "여기서 읽으려면 책을 HTML로 빌드하세요.",
+    "staleChapters_other": "마지막 빌드입니다 — 그 뒤로 {{count}}개 장이 바뀌었습니다.",
+    "staleBook": "마지막 빌드입니다 — 그 뒤로 책이 바뀌었습니다.",
+    "built": "{{when}} 빌드",
+    "openFile": "파일 열기",
+    "words": "단어 수",
+    "readingTime": "읽는 시간",
+    "checks": "검사",
+    "noProblems": "이 장에는 문제가 없습니다",
+    "longer_other": "평균 {{count}}단어보다 {{percent}} 깁니다",
+    "shorter_other": "평균 {{count}}단어보다 {{percent}} 짧습니다",
+    "openInOutline": "아웃라인에서 열기",
+    "noOutlineEntry": "이 장은 아웃라인에 없습니다."
+  },
+  "section": {
+    "dedication": "헌사",
+    "epigraph": "제사",
+    "preface": "서문",
+    "foreword": "추천사",
+    "prologue": "프롤로그",
+    "epilogue": "에필로그",
+    "afterword": "후기",
+    "appendix": "부록",
+    "author_note": "저자의 말"
   },
   "document": {
     "synopsis": "시놉시스",

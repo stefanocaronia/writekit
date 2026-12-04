@@ -12,6 +12,8 @@
     /* The outline of an empty marker: a progress cell to write, an event with no written chapter. */
     --color-marker-empty: #9AA0AD;
     --color-gridline: #EEF0F3;
+    /* The grey well a preview page sits in. */
+    --color-well: #E9EBEF;
     --color-text: #16181D;
     --color-text-muted: #5B616E;
 

@@ -16,6 +16,7 @@ import { loadTimeline, eventChapterNumber, type TimelineEvent } from "../project
 import { loadPlanningDocuments, type PlanningDocument } from "../project/planning-documents.js";
 import { loadCollections, type Collection } from "../project/collections.js";
 import { loadBuildOutputs, type BuildOutput } from "../project/build-outputs.js";
+import { chapterAnchor } from "../formats/html.js";
 import { buildNavigation, type NavigationItem } from "./navigation.js";
 
 export { loadOutlineChapters, type OutlineChapter } from "../project/outline.js";
@@ -36,6 +37,10 @@ export { compareWithLastBuild, type BuildChanges, type ChangedChapter, type Upda
 
 export interface SnapshotChapter extends ChapterStats {
     pov?: string;
+    /** 1-based number of the chapter's part, when the manuscript has parts. */
+    partNumber?: number;
+    /** The id of the chapter's section in the HTML book, e.g. `chapter-3`. */
+    anchor: string;
     /** The chapter's frontmatter as written. */
     frontmatter: Record<string, unknown>;
     /** Issues whose `file` is this chapter. */
@@ -243,16 +248,21 @@ function snapshotTimeline(events: TimelineEvent[]): SnapshotTimelineEvent[] {
 async function snapshotChapters(projectDir: string, chapters: Chapter[], issues: CheckIssue[]): Promise<SnapshotChapter[]> {
     const snapshotChapters: SnapshotChapter[] = [];
 
-    for (const chapter of chapters) {
+    for (const [index, chapter] of chapters.entries()) {
         const { data } = await readMarkdown(projectDir, chapter.path);
         const snapshotChapter: SnapshotChapter = {
             ...chapterStats(chapter),
+            anchor: chapterAnchor(index),
             frontmatter: data,
             issues: issues.filter((issue) => issue.file === chapter.path).length,
         };
 
         if (typeof chapter.pov === "string") {
             snapshotChapter.pov = chapter.pov;
+        }
+
+        if (chapter.partNumber !== undefined) {
+            snapshotChapter.partNumber = chapter.partNumber;
         }
 
         snapshotChapters.push(snapshotChapter);

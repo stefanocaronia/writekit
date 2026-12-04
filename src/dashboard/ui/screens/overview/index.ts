@@ -1,4 +1,6 @@
 export { Overview } from "./overview.tsx";
+export { DraftLegend } from "./draft-legend.tsx";
+export { BuildAllButton } from "./build-button.tsx";
 export {
     gridlineStep,
     gridlineValues,

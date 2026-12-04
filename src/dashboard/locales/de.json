@@ -25,7 +25,9 @@
     "notWrittenYet": "Noch nicht geschrieben",
     "nothingWritten": "Noch nichts geschrieben.",
     "needsAttention": "Zu prüfen",
-    "seeInProblems": "In Probleme ansehen"
+    "seeInProblems": "In Probleme ansehen",
+    "kilobytes": "{{size}} KB",
+    "megabytes": "{{size}} MB"
   },
   "level": {
     "error": "FEHLER",
@@ -92,6 +94,7 @@
     "by": "von {{authors}}",
     "buildAll": "Alle erstellen",
     "building": "Wird erstellt …",
+    "openPreview": "Vorschau öffnen",
     "keyFigures": "Kennzahlen",
     "words": {
       "label": "Wörter",
@@ -323,6 +326,49 @@
     "allowNonLinear": "Gewollte Rückblenden lassen sich mit {{setting}} in {{file}} erlauben.",
     "empty": "Noch keine Ereignisse.",
     "emptyHint": "Ereignisse stehen in {{file}}."
+  },
+  "manuscript": {
+    "chapters": "Kapitel",
+    "frontMatter": "Vorspann",
+    "backMatter": "Nachspann",
+    "part": "Teil {{number}} · {{title}}",
+    "partUntitled": "Teil {{number}}",
+    "issues_one": "{{count}} Problem",
+    "issues_other": "{{count}} Probleme",
+    "empty": "Noch keine Kapitel.",
+    "preview": "Vorschau",
+    "views": "Format",
+    "book": "Buch",
+    "bookFrame": "Buchvorschau",
+    "fileFrame": "Vorschau von {{file}}",
+    "updated": "Aktualisiert um {{time}}",
+    "noHtml": "Erstelle das Buch als HTML, um es hier zu lesen.",
+    "staleChapters_one": "Das ist die zuletzt erstellte Ausgabe — seitdem hat sich {{count}} Kapitel geändert.",
+    "staleChapters_other": "Das ist die zuletzt erstellte Ausgabe — seitdem haben sich {{count}} Kapitel geändert.",
+    "staleBook": "Das ist die zuletzt erstellte Ausgabe — seitdem hat sich das Buch geändert.",
+    "built": "erstellt {{when}}",
+    "openFile": "Datei öffnen",
+    "words": "Wörter",
+    "readingTime": "Lesezeit",
+    "checks": "Prüfungen",
+    "noProblems": "Keine Probleme in diesem Kapitel",
+    "longer_one": "{{percent}} länger als der Durchschnitt von {{count}} Wort",
+    "longer_other": "{{percent}} länger als der Durchschnitt von {{count}} Wörtern",
+    "shorter_one": "{{percent}} kürzer als der Durchschnitt von {{count}} Wort",
+    "shorter_other": "{{percent}} kürzer als der Durchschnitt von {{count}} Wörtern",
+    "openInOutline": "In der Gliederung öffnen",
+    "noOutlineEntry": "Dieses Kapitel steht nicht in der Gliederung."
+  },
+  "section": {
+    "dedication": "Widmung",
+    "epigraph": "Epigraph",
+    "preface": "Vorwort",
+    "foreword": "Geleitwort",
+    "prologue": "Prolog",
+    "epilogue": "Epilog",
+    "afterword": "Nachwort",
+    "appendix": "Anhang",
+    "author_note": "Anmerkung des Autors"
   },
   "document": {
     "synopsis": "Exposé",

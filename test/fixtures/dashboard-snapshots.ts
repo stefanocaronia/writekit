@@ -5,7 +5,7 @@ const GENERATED_AT = "2026-12-04T14:32:00";
 function chapter(number: number, title: string, words: number, draft?: number) {
     const slug = title.toLowerCase().replace(/\s+/g, "-");
     const path = `manuscript/${String(number).padStart(2, "0")}-${slug}.md`;
-    const base = { number, title, path, words, frontmatter: { chapter: number, title }, issues: 0 };
+    const base = { number, title, path, words, anchor: `chapter-${number}`, frontmatter: { chapter: number, title }, issues: 0 };
     return draft === undefined ? base : { ...base, draft };
 }
 
@@ -257,5 +257,55 @@ export const essaySnapshot: ProjectSnapshot = {
         planningDocument("synopsis.md", "sample", { words: 6, body: "Summarise the essay in a page." }),
         planningDocument("thesis.md", "ok", { words: 8, body: "Tides are the oldest clock we have." }),
         planningDocument("backcover.md", "ok", { words: 0, body: "" }),
+    ],
+};
+
+type SnapshotChapter = ProjectSnapshot["chapters"][number];
+
+function manuscriptFile(index: number, fields: Partial<SnapshotChapter> & Pick<SnapshotChapter, "path" | "title" | "words">): SnapshotChapter {
+    return { number: 0, frontmatter: {}, issues: 0, anchor: `chapter-${index}`, ...fields };
+}
+
+const manuscriptIssues: ProjectSnapshot["check"]["issues"] = [
+    { level: "warning", code: "references.missing", area: "references", file: "manuscript/part-01/02-rope.md", message: "manuscript/part-01/02-rope.md: location \"Pier\" not found in world/" },
+    { level: "error", code: "frontmatter.field.missing", area: "frontmatter", file: "manuscript/part-01/02-rope.md", message: "manuscript/part-01/02-rope.md: missing required field title" },
+    { level: "error", code: "structure.file.missing", area: "structure", file: "backcover.md", message: "Missing required file: backcover.md" },
+];
+
+/** A manuscript in two parts with front and back matter, a chapter outside the parts, drafts, issues, an outline and every build. */
+export const manuscriptSnapshot: ProjectSnapshot = {
+    ...novelSnapshot,
+    chapters: [
+        manuscriptFile(1, { path: "manuscript/dedication.md", title: "", words: 12, sectionKind: "dedication" }),
+        manuscriptFile(2, { path: "manuscript/prologue.md", title: "The Night Before", words: 600, sectionKind: "prologue", frontmatter: { title: "The Night Before" } }),
+        manuscriptFile(3, {
+            number: 1, path: "manuscript/part-01/01-arrival.md", title: "Arrival", words: 3000, draft: 2, pov: "Mara Voss", part: "The Harbour", partNumber: 1,
+            frontmatter: { title: "Arrival", pov: "Mara Voss", characters: ["mara voss", "Tobias Wren", "Nobody"], location: "Harbour", draft: 2 },
+        }),
+        manuscriptFile(4, {
+            number: 2, path: "manuscript/part-01/02-rope.md", title: "Rope", words: 3200, draft: 2, part: "The Harbour", partNumber: 1, issues: 2,
+            frontmatter: { draft: 2 },
+        }),
+        manuscriptFile(5, {
+            number: 3, path: "manuscript/part-02/03-storm.md", title: "Storm", words: 9000, draft: 1, pov: "Mara Voss", part: "The Storm", partNumber: 2,
+            frontmatter: { title: "Storm", pov: "Mara Voss", draft: 1 },
+        }),
+        manuscriptFile(6, { number: 4, path: "manuscript/part-02/04-calm.md", title: "Calm", words: 1000, part: "The Storm", partNumber: 2, frontmatter: { title: "Calm" } }),
+        manuscriptFile(7, { number: 5, path: "manuscript/05-loose.md", title: "Loose", words: 4000, draft: 2, frontmatter: { title: "Loose" } }),
+        manuscriptFile(8, { path: "manuscript/epilogue.md", title: "", words: 400, sectionKind: "epilogue" }),
+    ],
+    outline: [
+        {
+            chapter: 1, title: "Arrival", characters: [], path: "outline/chapters/01.md", words: 10, written: true, pov: "Mara Voss",
+            body: "# Chapter 1 — Arrival\n\nMara **arrives** at the harbour.",
+        },
+        { chapter: 3, title: "Storm", characters: [], path: "outline/chapters/03.md", words: 4, written: true, pov: "Tobias Wren", body: "The storm breaks." },
+    ],
+    check: { errors: 2, warnings: 1, issues: manuscriptIssues },
+    builds: [
+        { format: "docx", path: "build/salt-road.docx", builtAt: "2026-12-04T10:05:00", sizeBytes: 2_500_000, chaptersBehind: 0, stale: false },
+        { format: "epub", path: "build/salt-road.epub", builtAt: "2026-12-03T09:00:00", sizeBytes: 840_000, chaptersBehind: 2, stale: true },
+        { format: "html", path: "build/salt road.html", builtAt: "2026-12-03T09:00:00", sizeBytes: 120_000, chaptersBehind: 2, stale: true },
+        { format: "pdf", path: "build/salt-road.pdf", builtAt: "2026-11-20T09:00:00", sizeBytes: 3_000_000, chaptersBehind: 0, stale: true },
     ],
 };

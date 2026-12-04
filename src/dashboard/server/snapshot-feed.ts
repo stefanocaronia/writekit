@@ -14,6 +14,8 @@ export class SnapshotFeed
     private stale = true;
     private loading: Promise<void> = Promise.resolve();
     private readonly clients = new Set<ServerResponse>();
+    /** The last message of each named event, sent to a new client after the snapshot. */
+    private readonly lastEvents = new Map<string, string>();
     private readonly keepAlive: ReturnType<typeof setInterval>;
 
     constructor(private readonly projectDir: string)
@@ -60,7 +62,15 @@ export class SnapshotFeed
         this.writeToClients("event: reload\ndata: \n\n");
     }
 
-    /** Turns `response` into an event stream: the current snapshot at once, then every new one. */
+    /** Sends a named event to every client and to every client that connects later, until the next one with the same name. */
+    publish(event: string, data: unknown): void
+    {
+        const message = `event: ${event}\ndata: ${JSON.stringify(data)}\n\n`;
+        this.lastEvents.set(event, message);
+        this.writeToClients(message);
+    }
+
+    /** Turns `response` into an event stream: the current snapshot and the last named events at once, then every new one. */
     async addClient(response: ServerResponse): Promise<void>
     {
         const snapshot = await this.current();
@@ -71,6 +81,11 @@ export class SnapshotFeed
             "Connection": "keep-alive",
         });
         response.write(snapshotMessage(snapshot));
+
+        for (const message of this.lastEvents.values()) {
+            response.write(message);
+        }
+
         this.clients.add(response);
         response.on("close", () => this.clients.delete(response));
     }

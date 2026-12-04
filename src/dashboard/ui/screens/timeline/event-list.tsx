@@ -1,6 +1,8 @@
 import type { ChapterEntry, Issue, OutlineEntry, TimelineEntry } from "../../data/index.ts";
 import { Card, CardTitle, ChapterChip, Chip, IssueLine } from "../../components/index.ts";
 import { useTranslator } from "../../i18n/index.ts";
+import { manuscriptHref } from "../../navigation/index.ts";
+import { manuscriptChapter } from "../outline/index.ts";
 import { issueMessage } from "../problems/index.ts";
 import { dotState, eventChapter, eventIssues, eventText } from "./events.ts";
 
@@ -13,6 +15,7 @@ interface EventListProps
 }
 
 const EMPTY_DATE = "—";
+const OUTLINE_HREF = "#/outline";
 
 /** The events in file order on a vertical rail: date, dot, description, chapter and issues. */
 export function EventList({ events, chapters, outline, issues }: EventListProps)
@@ -35,7 +38,7 @@ export function EventList({ events, chapters, outline, issues }: EventListProps)
                             </span>
                             <div class="event-list__body">
                                 <span class="event-list__description" dir="auto">{eventText(event.description)}</span>
-                                {chapter.kind === "known" && <ChapterChip number={chapter.number} title={chapter.title} href="#/outline" />}
+                                {chapter.kind === "known" && <ChapterChip number={chapter.number} title={chapter.title} href={chapterHref(chapters, chapter.number)} />}
                                 {chapter.kind === "unknown" && <Chip>{translate("common.chapterNumber", { number: chapter.number })}</Chip>}
                                 {chapter.kind === "none" && <Chip>{translate("timeline.noChapter")}</Chip>}
                                 {ownIssues.map((issue, index) => <IssueLine key={index} level={issue.level} message={issueMessage(issue)} />)}
@@ -46,4 +49,11 @@ export function EventList({ events, chapters, outline, issues }: EventListProps)
             </ol>
         </Card>
     );
+}
+
+/** A written chapter opens in the manuscript; one only outlined, in the outline. */
+function chapterHref(chapters: ChapterEntry[], number: number): string
+{
+    const written = manuscriptChapter(chapters, number);
+    return written ? manuscriptHref(written.anchor) : OUTLINE_HREF;
 }

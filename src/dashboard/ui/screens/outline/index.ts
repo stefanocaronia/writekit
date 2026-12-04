@@ -1,5 +1,6 @@
 export { Outline } from "./outline.tsx";
 export { ChapterDetail } from "./chapter-detail.tsx";
+export { PovLine } from "./pov-line.tsx";
 export {
     outlineRows,
     outlineColumns,

@@ -1,5 +1,5 @@
 export { readEmbeddedSnapshot, isLive } from "./embedded.ts";
-export { subscribeToSnapshots, requestBuild, requestRefresh } from "./live.ts";
+export { subscribeToSnapshots, subscribeToPreview, requestBuild, requestRefresh } from "./live.ts";
 export type {
     ProjectSnapshot,
     NavigationItem,

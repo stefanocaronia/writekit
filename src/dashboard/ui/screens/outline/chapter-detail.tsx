@@ -1,8 +1,10 @@
 import type { ChapterEntry, Issue } from "../../data/index.ts";
 import { Avatar, Card, Chip, Icon, IssueLine, Markdown } from "../../components/index.ts";
 import { useTranslator } from "../../i18n/index.ts";
+import { manuscriptHref } from "../../navigation/index.ts";
 import { issueMessage } from "../problems/index.ts";
-import { comparePov, fileIssues, manuscriptChapter, type OutlineRow } from "./chapters.ts";
+import { fileIssues, manuscriptChapter, type OutlineRow } from "./chapters.ts";
+import { PovLine } from "./pov-line.tsx";
 
 interface ChapterDetailProps
 {
@@ -88,26 +90,15 @@ function ManuscriptState({ row, manuscript }: { row: OutlineRow; manuscript: Cha
 
     const words = manuscript?.words ?? 0;
     const draft = manuscript?.draft;
-    const pov = comparePov(row.pov, manuscript?.pov);
+    const written = draft !== undefined ? translate("outline.writtenDraft", { count: words, draft }) : translate("outline.writtenUntracked", { count: words });
 
     return (
         <div class="chapter-detail__manuscript">
             <p class="chapter-detail__line chapter-detail__line--written">
                 <Icon name="ok" size={16} />
-                {draft !== undefined ? translate("outline.writtenDraft", { count: words, draft }) : translate("outline.writtenUntracked", { count: words })}
+                {manuscript ? <a class="chapter-detail__link" href={manuscriptHref(manuscript.anchor)}>{written}</a> : written}
             </p>
-            {pov === "agree" && (
-                <p class="chapter-detail__line">
-                    <Icon name="ok" size={16} className="tone-text--ok" />
-                    {translate("outline.povAgrees")}
-                </p>
-            )}
-            {pov === "differ" && (
-                <p class="chapter-detail__line chapter-detail__line--warning">
-                    <Icon name="problems" size={16} />
-                    <span dir="auto">{translate("outline.povDiffers", { outline: row.pov, manuscript: manuscript?.pov ?? "" })}</span>
-                </p>
-            )}
+            <PovLine outline={row.pov} manuscript={manuscript?.pov} />
         </div>
     );
 }

@@ -7,13 +7,13 @@ import {
     averageWords,
     balanceLabel,
     chartDescription,
-    draftLegend,
     draftShade,
     gridlineValues,
     longestChapter,
     numberedChapters,
     presentDrafts,
 } from "./chart.ts";
+import { DraftLegend } from "./draft-legend.tsx";
 
 type ChapterStats = ProjectStats["chapters"][number];
 
@@ -40,27 +40,11 @@ export function ChapterChart({ stats, chapters }: ChapterChartProps)
 
     return (
         <Card className="overview__chart">
-            <CardTitle icon="statistics" action={bars.length > 0 ? <ChartLegend drafts={drafts} hasUntracked={hasUntracked} /> : undefined}>
+            <CardTitle icon="statistics" action={bars.length > 0 ? <DraftLegend drafts={drafts} hasUntracked={hasUntracked} /> : undefined}>
                 {translate("overview.chart.title")}
             </CardTitle>
             {bars.length > 0 ? <ChartBody bars={bars} drafts={drafts} stats={stats} /> : <p class="card__empty">{translate("overview.chart.empty")}</p>}
         </Card>
-    );
-}
-
-function ChartLegend({ drafts, hasUntracked }: { drafts: number[]; hasUntracked: boolean })
-{
-    const translator = useTranslator();
-
-    return (
-        <div class="chart-legend">
-            {draftLegend(drafts, hasUntracked, translator).map((entry) => (
-                <span class="chart-legend__entry" key={entry.shade}>
-                    <span aria-hidden="true" class={`chart-legend__swatch chart-shade--${entry.shade}`} />
-                    {entry.label}
-                </span>
-            ))}
-        </div>
     );
 }
 

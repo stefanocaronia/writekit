@@ -21,7 +21,9 @@
     "notWrittenYet": "尚未写作",
     "nothingWritten": "还没有写任何内容。",
     "needsAttention": "需要处理",
-    "seeInProblems": "在“问题”中查看"
+    "seeInProblems": "在“问题”中查看",
+    "kilobytes": "{{size}} KB",
+    "megabytes": "{{size}} MB"
   },
   "level": {
     "error": "错误",
@@ -83,6 +85,7 @@
     "by": "作者：{{authors}}",
     "buildAll": "全部构建",
     "building": "正在构建…",
+    "openPreview": "打开预览",
     "keyFigures": "关键数据",
     "words": {
       "label": "字数",
@@ -298,6 +301,45 @@
     "allowNonLinear": "有意的倒叙可以在 {{file}} 中用 {{setting}} 允许。",
     "empty": "还没有事件。",
     "emptyHint": "事件写在 {{file}} 中。"
+  },
+  "manuscript": {
+    "chapters": "章节",
+    "frontMatter": "前置部分",
+    "backMatter": "后置部分",
+    "part": "第 {{number}} 部 · {{title}}",
+    "partUntitled": "第 {{number}} 部",
+    "issues_other": "{{count}} 个问题",
+    "empty": "还没有章节。",
+    "preview": "预览",
+    "views": "格式",
+    "book": "图书",
+    "bookFrame": "图书预览",
+    "fileFrame": "{{file}} 的预览",
+    "updated": "更新于 {{time}}",
+    "noHtml": "将图书构建为 HTML，即可在此阅读。",
+    "staleChapters_other": "这是最近一次构建 — 此后有 {{count}} 章发生了变化。",
+    "staleBook": "这是最近一次构建 — 此后图书已有变化。",
+    "built": "构建于 {{when}}",
+    "openFile": "打开文件",
+    "words": "字数",
+    "readingTime": "阅读时间",
+    "checks": "检查",
+    "noProblems": "本章没有问题",
+    "longer_other": "比平均 {{count}} 字长 {{percent}}",
+    "shorter_other": "比平均 {{count}} 字短 {{percent}}",
+    "openInOutline": "在大纲中打开",
+    "noOutlineEntry": "本章没有大纲条目。"
+  },
+  "section": {
+    "dedication": "献词",
+    "epigraph": "题词",
+    "preface": "前言",
+    "foreword": "序",
+    "prologue": "序章",
+    "epilogue": "尾声",
+    "afterword": "后记",
+    "appendix": "附录",
+    "author_note": "作者的话"
   },
   "document": {
     "synopsis": "梗概",

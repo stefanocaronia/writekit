@@ -25,7 +25,9 @@
     "notWrittenYet": "Δεν έχει γραφτεί ακόμη",
     "nothingWritten": "Δεν έχει γραφτεί τίποτα ακόμη.",
     "needsAttention": "Θέλει προσοχή",
-    "seeInProblems": "Δείτε στα Προβλήματα"
+    "seeInProblems": "Δείτε στα Προβλήματα",
+    "kilobytes": "{{size}} KB",
+    "megabytes": "{{size}} MB"
   },
   "level": {
     "error": "ΣΦΑΛΜΑ",
@@ -92,6 +94,7 @@
     "by": "από {{authors}}",
     "buildAll": "Δόμηση όλων",
     "building": "Δόμηση…",
+    "openPreview": "Άνοιγμα προεπισκόπησης",
     "keyFigures": "Βασικά μεγέθη",
     "words": {
       "label": "Λέξεις",
@@ -323,6 +326,49 @@
     "allowNonLinear": "Τα σκόπιμα φλασμπάκ επιτρέπονται με {{setting}} στο {{file}}.",
     "empty": "Δεν υπάρχουν ακόμη γεγονότα.",
     "emptyHint": "Τα γεγονότα γράφονται στο {{file}}."
+  },
+  "manuscript": {
+    "chapters": "Κεφάλαια",
+    "frontMatter": "Εισαγωγικές σελίδες",
+    "backMatter": "Τελικές σελίδες",
+    "part": "Μέρος {{number}} · {{title}}",
+    "partUntitled": "Μέρος {{number}}",
+    "issues_one": "{{count}} πρόβλημα",
+    "issues_other": "{{count}} προβλήματα",
+    "empty": "Δεν υπάρχουν ακόμη κεφάλαια.",
+    "preview": "Προεπισκόπηση",
+    "views": "Μορφή",
+    "book": "Βιβλίο",
+    "bookFrame": "Προεπισκόπηση του βιβλίου",
+    "fileFrame": "Προεπισκόπηση του {{file}}",
+    "updated": "Ενημερώθηκε στις {{time}}",
+    "noHtml": "Δομήστε το βιβλίο σε HTML για να το διαβάσετε εδώ.",
+    "staleChapters_one": "Αυτή είναι η τελευταία δόμηση — από τότε άλλαξε {{count}} κεφάλαιο.",
+    "staleChapters_other": "Αυτή είναι η τελευταία δόμηση — από τότε άλλαξαν {{count}} κεφάλαια.",
+    "staleBook": "Αυτή είναι η τελευταία δόμηση — από τότε άλλαξε το βιβλίο.",
+    "built": "δομήθηκε {{when}}",
+    "openFile": "Άνοιγμα αρχείου",
+    "words": "Λέξεις",
+    "readingTime": "Χρόνος ανάγνωσης",
+    "checks": "Έλεγχοι",
+    "noProblems": "Κανένα πρόβλημα σε αυτό το κεφάλαιο",
+    "longer_one": "{{percent}} μεγαλύτερο από τον μέσο όρο της {{count}} λέξης",
+    "longer_other": "{{percent}} μεγαλύτερο από τον μέσο όρο των {{count}} λέξεων",
+    "shorter_one": "{{percent}} μικρότερο από τον μέσο όρο της {{count}} λέξης",
+    "shorter_other": "{{percent}} μικρότερο από τον μέσο όρο των {{count}} λέξεων",
+    "openInOutline": "Άνοιγμα στο σχεδιάγραμμα",
+    "noOutlineEntry": "Αυτό το κεφάλαιο δεν έχει καταχώριση στο σχεδιάγραμμα."
+  },
+  "section": {
+    "dedication": "Αφιέρωση",
+    "epigraph": "Επιγραφή",
+    "preface": "Πρόλογος συγγραφέα",
+    "foreword": "Εισαγωγικό σημείωμα",
+    "prologue": "Πρόλογος",
+    "epilogue": "Επίλογος",
+    "afterword": "Μετάλογος",
+    "appendix": "Παράρτημα",
+    "author_note": "Σημείωμα συγγραφέα"
   },
   "document": {
     "synopsis": "Σύνοψη",

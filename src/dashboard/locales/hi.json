@@ -25,7 +25,9 @@
     "notWrittenYet": "अभी लिखा नहीं गया",
     "nothingWritten": "अभी कुछ लिखा नहीं गया।",
     "needsAttention": "ध्यान देना है",
-    "seeInProblems": "समस्याएँ में देखें"
+    "seeInProblems": "समस्याएँ में देखें",
+    "kilobytes": "{{size}} KB",
+    "megabytes": "{{size}} MB"
   },
   "level": {
     "error": "त्रुटि",
@@ -92,6 +94,7 @@
     "by": "लेखक: {{authors}}",
     "buildAll": "सब बिल्ड करें",
     "building": "बिल्ड हो रहा है…",
+    "openPreview": "पूर्वावलोकन खोलें",
     "keyFigures": "मुख्य आँकड़े",
     "words": {
       "label": "शब्द",
@@ -323,6 +326,49 @@
     "allowNonLinear": "जानबूझकर रखे गए फ़्लैशबैक की अनुमति {{file}} में {{setting}} से दी जा सकती है।",
     "empty": "अभी कोई घटना नहीं।",
     "emptyHint": "घटनाएँ {{file}} में लिखी जाती हैं।"
+  },
+  "manuscript": {
+    "chapters": "अध्याय",
+    "frontMatter": "प्रारंभिक पृष्ठ",
+    "backMatter": "अंतिम पृष्ठ",
+    "part": "भाग {{number}} · {{title}}",
+    "partUntitled": "भाग {{number}}",
+    "issues_one": "{{count}} समस्या",
+    "issues_other": "{{count}} समस्याएँ",
+    "empty": "अभी कोई अध्याय नहीं।",
+    "preview": "पूर्वावलोकन",
+    "views": "प्रारूप",
+    "book": "पुस्तक",
+    "bookFrame": "पुस्तक का पूर्वावलोकन",
+    "fileFrame": "{{file}} का पूर्वावलोकन",
+    "updated": "{{time}} पर अपडेट हुआ",
+    "noHtml": "इसे यहाँ पढ़ने के लिए पुस्तक को HTML में बिल्ड करें।",
+    "staleChapters_one": "यह आख़िरी बिल्ड है — तब से {{count}} अध्याय बदला है।",
+    "staleChapters_other": "यह आख़िरी बिल्ड है — तब से {{count}} अध्याय बदले हैं।",
+    "staleBook": "यह आख़िरी बिल्ड है — तब से पुस्तक बदल गई है।",
+    "built": "{{when}} बिल्ड हुआ",
+    "openFile": "फ़ाइल खोलें",
+    "words": "शब्द",
+    "readingTime": "पढ़ने का समय",
+    "checks": "जाँच",
+    "noProblems": "इस अध्याय में कोई समस्या नहीं",
+    "longer_one": "{{count}} शब्द के औसत से {{percent}} लंबा",
+    "longer_other": "{{count}} शब्दों के औसत से {{percent}} लंबा",
+    "shorter_one": "{{count}} शब्द के औसत से {{percent}} छोटा",
+    "shorter_other": "{{count}} शब्दों के औसत से {{percent}} छोटा",
+    "openInOutline": "रूपरेखा में खोलें",
+    "noOutlineEntry": "यह अध्याय रूपरेखा में नहीं है।"
+  },
+  "section": {
+    "dedication": "समर्पण",
+    "epigraph": "अधिवचन",
+    "preface": "भूमिका",
+    "foreword": "प्राक्कथन",
+    "prologue": "प्रस्तावना",
+    "epilogue": "उपसंहार",
+    "afterword": "परिशिष्ट लेख",
+    "appendix": "परिशिष्ट",
+    "author_note": "लेखक की टिप्पणी"
   },
   "document": {
     "synopsis": "सारांश",

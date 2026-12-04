@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useState } from "preact/hooks";
 import { requestBuild, requestRefresh, subscribeToSnapshots, type ProjectSnapshot } from "./data/index.ts";
 import { TranslatorContext, applyDocumentLanguage, createTranslator, storeLanguage, useTranslator, type EmbeddedLocales } from "./i18n/index.ts";
-import { Sidebar, parseRoute, routeItem, type Route } from "./navigation/index.ts";
+import { Sidebar, manuscriptHref, parseRoute, routeItem, type Route } from "./navigation/index.ts";
 import { Overview } from "./screens/overview/index.ts";
 import { Problems } from "./screens/problems/index.ts";
 import { Plan } from "./screens/plan/index.ts";
 import { Outline } from "./screens/outline/index.ts";
 import { Timeline } from "./screens/timeline/index.ts";
+import { Manuscript } from "./screens/manuscript/index.ts";
 import { Placeholder } from "./screens/placeholder/index.ts";
 import { projectTitle } from "./format/index.ts";
 
@@ -68,13 +69,19 @@ export function App({ initialSnapshot, live, locales, initialLanguage }: AppProp
         storeLanguage(() => window.localStorage, next);
     };
 
+    // The address follows the selected chapter so it can be linked, without a history entry per arrow key.
+    const selectChapter = (anchor: string) => {
+        window.history.replaceState(null, "", manuscriptHref(anchor));
+        setRoute({ kind: "manuscript", anchor });
+    };
+
     return (
         <TranslatorContext.Provider value={translator}>
             <div class="app">
                 <Sidebar snapshot={snapshot} route={route} live={live} languages={locales.languages} onLanguageChange={changeLanguage} />
                 <main class="app__main">
                     {live && !connected && <DisconnectedBanner />}
-                    <Screen snapshot={snapshot} route={route} live={live} building={building} onBuild={build} />
+                    <Screen snapshot={snapshot} route={route} live={live} building={building} onBuild={build} onSelectChapter={selectChapter} />
                 </main>
             </div>
         </TranslatorContext.Provider>
@@ -88,9 +95,10 @@ interface ScreenProps
     live: boolean;
     building: boolean;
     onBuild: () => void;
+    onSelectChapter: (anchor: string) => void;
 }
 
-function Screen({ snapshot, route, live, building, onBuild }: ScreenProps)
+function Screen({ snapshot, route, live, building, onBuild, onSelectChapter }: ScreenProps)
 {
     const now = new Date();
 
@@ -104,6 +112,10 @@ function Screen({ snapshot, route, live, building, onBuild }: ScreenProps)
 
     if (route.kind === "plan") {
         return <Plan snapshot={snapshot} now={now} />;
+    }
+
+    if (route.kind === "manuscript") {
+        return <Manuscript snapshot={snapshot} live={live} now={now} building={building} onBuild={onBuild} anchor={route.anchor} onSelect={onSelectChapter} />;
     }
 
     if (route.kind === "outline") {

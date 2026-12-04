@@ -11,6 +11,7 @@ import { execSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync, mkdirSync, readdirSync, copyFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import JSZip from "jszip";
+import { renderProjectHtml } from "../src/formats/html";
 
 const ROOT = process.cwd();
 const CLI = `node ${join(ROOT, "dist", "cli.js")}`;
@@ -51,6 +52,14 @@ const LOREM = [
 
 function writeContent(projectDir: string, path: string, content: string): void {
     writeFileSync(join(projectDir, path), content);
+}
+
+/** The preview renders in memory exactly the book `wk build html` wrote, byte for byte. */
+async function expectPreviewMatchesBuild(projectDir: string): Promise<void> {
+    const files = readdirSync(join(projectDir, "build")).filter((f) => f.endsWith(".html"));
+    expect(files).toHaveLength(1);
+    const written = readFileSync(join(projectDir, "build", files[0]));
+    expect(Buffer.from(await renderProjectHtml(projectDir), "utf-8").equals(written)).toBe(true);
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -561,6 +570,10 @@ Water in Italian culture carries deep symbolic weight: purification, memory, the
         expect(html).toContain("2026");
     });
 
+    it("renders in memory the html that build html wrote", async () => {
+        await expectPreviewMatchesBuild(DIR);
+    });
+
     it("build epub works", () => {
         run(`${CLI} build epub`, DIR);
         const files = readdirSync(join(DIR, "build")).filter((f) => f.endsWith(".epub"));
@@ -1041,6 +1054,10 @@ Anna Verdi is an Italian urbanist and essayist based in Milan. She holds a PhD i
         }
     });
 
+    it("renders in memory the html that build wrote", async () => {
+        await expectPreviewMatchesBuild(DIR);
+    });
+
     it("stats works", () => {
         const out = run(`${CLI} stats`, DIR);
         expect(out).toContain("The Architecture of Silence");
@@ -1239,6 +1256,10 @@ Luca Conti is Professor of Public Health at the University of Bologna. His resea
             const files = readdirSync(join(DIR, "build")).filter((f) => f.endsWith(`.${fmt}`));
             expect(files.length, `expected ${fmt} file`).toBeGreaterThan(0);
         }
+    });
+
+    it("renders in memory the html that build wrote", async () => {
+        await expectPreviewMatchesBuild(DIR);
     });
 
     it("build docx does not encode mirror margins for a4 preset", async () => {
@@ -1462,6 +1483,10 @@ Yuki Tanaka is a poet and short story writer from Kyoto, now living in New York.
             const files = readdirSync(join(DIR, "build")).filter((f) => f.endsWith(`.${fmt}`));
             expect(files.length, `expected ${fmt} file`).toBeGreaterThan(0);
         }
+    });
+
+    it("renders in memory the html that build wrote", async () => {
+        await expectPreviewMatchesBuild(DIR);
     });
 
     it("html contains all authors", () => {
