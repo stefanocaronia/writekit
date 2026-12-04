@@ -230,17 +230,17 @@ describe("dashboard manuscript details", () => {
         expect(page).toContain("Words 3,000");
         expect(page).toContain("Reading time 12 min");
         expect(chipLinks(html)).toEqual([
-            ["#/collection/characters", "Mara Voss"],
-            ["#/collection/characters", "mara voss"],
-            ["#/collection/characters", "Tobias Wren"],
-            ["#/collection/world", "Harbour"],
+            ["#/collection/characters/mara-voss", "Mara Voss"],
+            ["#/collection/characters/mara-voss", "mara voss"],
+            ["#/collection/characters/tobias-wren", "Tobias Wren"],
+            ["#/collection/world/harbour", "Harbour"],
         ]);
         expect(page).toContain("Nobody");
         expect(page).toContain("No problems in this chapter");
     });
 
     it("links a frontmatter value to its collection ignoring case, and nothing else", () => {
-        expect(collectionLink(" MARA VOSS ", manuscriptSnapshot.collections)).toEqual({ href: "#/collection/characters", icon: "characters" });
+        expect(collectionLink(" MARA VOSS ", manuscriptSnapshot.collections)).toEqual({ href: "#/collection/characters/mara-voss", icon: "characters" });
         expect(collectionLink("Nobody", manuscriptSnapshot.collections)).toBeUndefined();
         expect(collectionLink("", manuscriptSnapshot.collections)).toBeUndefined();
     });

@@ -30,6 +30,13 @@
     white-space: nowrap;
 }
 
+.chip--warning {
+    border-color: var(--color-warning-soft);
+    background: var(--color-warning-soft);
+    color: var(--color-warning);
+    font-weight: 600;
+}
+
 .chip--error {
     border-color: var(--color-error-border);
     background: var(--color-error-soft);

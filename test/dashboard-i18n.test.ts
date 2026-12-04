@@ -9,10 +9,11 @@ import { Plan } from "../src/dashboard/ui/screens/plan/index.ts";
 import { Outline } from "../src/dashboard/ui/screens/outline/index.ts";
 import { Timeline } from "../src/dashboard/ui/screens/timeline/index.ts";
 import { Manuscript, PreviewCard, outputFileName, outputViews } from "../src/dashboard/ui/screens/manuscript/index.ts";
-import { Sidebar } from "../src/dashboard/ui/navigation/index.ts";
+import { CollectionScreen } from "../src/dashboard/ui/screens/collection/index.ts";
+import { Sidebar, entryName } from "../src/dashboard/ui/navigation/index.ts";
 import { DisconnectedBanner } from "../src/dashboard/ui/app.tsx";
 import { initials } from "../src/dashboard/ui/format/index.ts";
-import { emptySnapshot, essaySnapshot, manuscriptSnapshot, novelSnapshot, planningSnapshot } from "./fixtures/dashboard-snapshots";
+import { argumentSnapshot, collectionSnapshot, emptySnapshot, essaySnapshot, manuscriptSnapshot, novelSnapshot, planningSnapshot } from "./fixtures/dashboard-snapshots";
 import { catalogs, inLanguage, translatorFor } from "./fixtures/dashboard-translations";
 import type { ProjectSnapshot } from "../src/snapshot/index";
 
@@ -233,6 +234,8 @@ describe("dashboard text coverage", () => {
         snapshot.collections.filter((collection) => !pseudo.has(`collection.${collection.folder}`)).forEach((collection) => strings.push(collection.label, collection.label.toLowerCase()));
         snapshot.check.issues.forEach((issue) => strings.push(issueMessage(issue), issueLocation(issue), hintFor(issue, pseudo)?.command ?? ""));
         snapshot.collections.forEach((collection) => collection.entries.forEach((entry) => strings.push(initials(entry.key))));
+        // The collection screens show each reference's own label, as the type definition writes it.
+        snapshot.collections.forEach((collection) => collection.entries.forEach((entry) => entry.references.forEach((reference) => strings.push(reference.label))));
         snapshot.builds.forEach((build) => strings.push(build.format.toUpperCase(), "ePub", outputFileName(build)));
 
         if (snapshot.changes) {
@@ -253,6 +256,8 @@ describe("dashboard text coverage", () => {
             ...snapshot.outline.map((entry) => entry.body),
             // The Manuscript screen shows each file's frontmatter, keys and values as written.
             ...snapshot.chapters.map((chapter) => JSON.stringify(chapter.frontmatter)),
+            // The collection screens show each entry's frontmatter and its Markdown.
+            ...snapshot.collections.flatMap((collection) => collection.entries.map((entry) => `${entry.body} ${JSON.stringify(entry.data)}`)),
         ].join(" ");
 
         return [...new Set(written.match(/[A-Za-z]+/g) ?? [])];
@@ -283,7 +288,7 @@ describe("dashboard text coverage", () => {
         return renderToString(inLanguage(pseudo, node));
     }
 
-    for (const [name, snapshot] of [["novel", novelSnapshot], ["empty", emptySnapshot], ["planning", planningSnapshot], ["essay", essaySnapshot], ["manuscript", manuscriptSnapshot]] as const) {
+    for (const [name, snapshot] of [["novel", novelSnapshot], ["empty", emptySnapshot], ["planning", planningSnapshot], ["essay", essaySnapshot], ["manuscript", manuscriptSnapshot], ["collection", collectionSnapshot], ["argument", argumentSnapshot]] as const) {
         for (const live of [true, false]) {
             it(`leaves no English text in the ${name} project's screens (${live ? "live" : "static"})`, () => {
                 const languages = [{ code: "ja", name: "日本語" }, { code: "ko", name: "한국어" }];
@@ -304,6 +309,9 @@ describe("dashboard text coverage", () => {
                     ...outputViews(snapshot.builds).map((output) => rendered(h(PreviewCard, {
                         builds: snapshot.builds, live, generatedAt: snapshot.generatedAt, now: NOW, anchor: undefined, view: output.path, onViewChange: () => {},
                     }))),
+                    ...snapshot.collections.flatMap((collection) => [undefined, ...collection.entries.map((entry) => entryName(entry.path))].map((entry) => rendered(h(CollectionScreen, {
+                        snapshot, collection, entry, onSelect: () => {}, onOpen: () => {},
+                    })))),
                 ].join(" ");
 
                 expect(unmarked(html, snapshot)).not.toMatch(/[A-Za-z]/);

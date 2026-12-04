@@ -6,8 +6,8 @@ interface ChipProps
     icon?: string;
     /** "small" is the grey tag of an issue's area. */
     size?: "regular" | "small";
-    /** "ok" and "error" tint a regular chip with the state's colours. */
-    tone?: "neutral" | "ok" | "error";
+    /** "ok", "warning" and "error" tint a regular chip with the state's colours. */
+    tone?: "neutral" | "ok" | "warning" | "error";
     children: ComponentChildren;
 }
 

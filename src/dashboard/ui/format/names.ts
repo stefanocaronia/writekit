@@ -43,3 +43,20 @@ export function joinNames(names: string[], language: string): string
         return names.join(", ");
     }
 }
+
+/** One piece of a list as the language writes it: an item, or the words and commas between items. */
+export interface ListPart
+{
+    value: string;
+    item: boolean;
+}
+
+/** A list in pieces, so the items can be marked up: ["a/", " or ", "b/"] for alternatives in English. */
+export function listParts(items: string[], language: string, type: "conjunction" | "disjunction"): ListPart[]
+{
+    try {
+        return new Intl.ListFormat(language, { type }).formatToParts(items).map((part) => ({ value: part.value, item: part.type === "element" }));
+    } catch {
+        return items.flatMap((value, index) => (index === 0 ? [{ value, item: true }] : [{ value: ", ", item: false }, { value, item: true }]));
+    }
+}

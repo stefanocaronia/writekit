@@ -173,6 +173,17 @@ describe("loadProjectSnapshot", () => {
         expect(port.appearsIn).toEqual([{ path: "outline/chapters/01.md", chapter: 1, field: "location" }]);
     });
 
+    it("keeps each collection entry's Markdown under the frontmatter as its body", async () => {
+        const snapshot = await loadProjectSnapshot(NOVEL_DIR);
+        const [ann, bob] = snapshot.collections.find((collection) => collection.folder === "characters")!.entries;
+        const port = snapshot.collections.find((collection) => collection.folder === "world")!.entries[0];
+
+        expect(ann.body.trim()).toBe("# Ann\n\nIntro words.\n\n## Past\n\none two three\n\n### Detail\n\n## Goals\n\nfour five");
+        expect(ann.body).not.toContain("relationships:");
+        expect(bob.body.trim()).toBe("");
+        expect(port.body.trim()).toBe("A harbour town.");
+    });
+
     it("reports issues, chapters, outline, timeline and notes", async () => {
         const snapshot = await loadProjectSnapshot(NOVEL_DIR);
 

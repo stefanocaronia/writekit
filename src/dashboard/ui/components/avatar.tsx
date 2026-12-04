@@ -6,11 +6,14 @@ interface AvatarProps
     name: string;
     /** The first of a list stands out in the accent colour. */
     emphasis?: boolean;
+    /** "large" is the 44px mark at the head of a card. */
+    size?: "regular" | "large";
 }
 
-export function Avatar({ name, emphasis = false }: AvatarProps)
+export function Avatar({ name, emphasis = false, size = "regular" }: AvatarProps)
 {
-    return <span aria-hidden="true" class={`avatar${emphasis ? " avatar--emphasis" : ""}`}>{initials(name)}</span>;
+    const classes = `avatar${emphasis ? " avatar--emphasis" : ""}${size === "large" ? " avatar--large" : ""}`;
+    return <span aria-hidden="true" class={classes}>{initials(name)}</span>;
 }
 
 interface AvatarGroupProps

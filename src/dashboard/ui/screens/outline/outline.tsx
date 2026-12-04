@@ -47,7 +47,7 @@ export function Outline({ snapshot }: { snapshot: ProjectSnapshot })
                                 selected={selected.entry.path}
                                 onSelect={setChosen}
                             />
-                            <ChapterDetail row={selected} chapters={snapshot.chapters} issues={snapshot.check.issues} />
+                            <ChapterDetail row={selected} chapters={snapshot.chapters} issues={snapshot.check.issues} collections={snapshot.collections} />
                         </div>
                     </>
                 )}

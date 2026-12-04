@@ -1,7 +1,7 @@
-import type { ChapterEntry, Issue } from "../../data/index.ts";
+import type { ChapterEntry, Collection, Issue } from "../../data/index.ts";
 import { Avatar, Card, Chip, Icon, IssueLine, Markdown } from "../../components/index.ts";
 import { useTranslator } from "../../i18n/index.ts";
-import { manuscriptHref } from "../../navigation/index.ts";
+import { entryLink, manuscriptHref } from "../../navigation/index.ts";
 import { issueMessage } from "../problems/index.ts";
 import { fileIssues, manuscriptChapter, type OutlineRow } from "./chapters.ts";
 import { PovLine } from "./pov-line.tsx";
@@ -11,10 +11,12 @@ interface ChapterDetailProps
     row: OutlineRow;
     chapters: ChapterEntry[];
     issues: Issue[];
+    /** The project's collections: a character or location that names an entry links to it. */
+    collections?: Collection[];
 }
 
 /** The selected chapter: what happens, who and where, how it stands in the manuscript, and its issues. */
-export function ChapterDetail({ row, chapters, issues }: ChapterDetailProps)
+export function ChapterDetail({ row, chapters, issues, collections = [] }: ChapterDetailProps)
 {
     const { translate } = useTranslator();
     const { entry } = row;
@@ -27,7 +29,7 @@ export function ChapterDetail({ row, chapters, issues }: ChapterDetailProps)
             </div>
             <h3 class="chapter-detail__section">{translate("outline.whatHappens")}</h3>
             <Markdown source={entry.body ?? ""} skipLeadingTitle empty={translate("common.nothingWritten")} />
-            <Facts row={row} />
+            <Facts row={row} collections={collections} />
             <h3 class="chapter-detail__section">
                 <Icon name="manuscript" size={16} className="card__title-icon" />
                 {translate("navigation.manuscript")}
@@ -38,7 +40,7 @@ export function ChapterDetail({ row, chapters, issues }: ChapterDetailProps)
     );
 }
 
-function Facts({ row }: { row: OutlineRow })
+function Facts({ row, collections }: { row: OutlineRow; collections: Collection[] })
 {
     const { translate } = useTranslator();
 
@@ -61,17 +63,38 @@ function Facts({ row }: { row: OutlineRow })
                 <>
                     <dt class="chapter-facts__term"><Icon name="characters" size={16} />{translate("outline.columns.characters")}</dt>
                     <dd class="chapter-facts__value chapter-facts__value--chips">
-                        {row.characters.map((name, index) => <Chip key={index}><span dir="auto">{name}</span></Chip>)}
+                        {row.characters.map((name, index) => <NameChip key={index} name={name} collections={collections} />)}
                     </dd>
                 </>
             )}
             {row.location && (
                 <>
                     <dt class="chapter-facts__term"><Icon name="locations" size={16} />{translate("outline.columns.location")}</dt>
-                    <dd class="chapter-facts__value"><span dir="auto">{row.location}</span></dd>
+                    <dd class="chapter-facts__value">
+                        {entryLink(row.location, collections)
+                            ? <NameChip name={row.location} collections={collections} />
+                            : <span dir="auto">{row.location}</span>}
+                    </dd>
                 </>
             )}
         </dl>
+    );
+}
+
+/** A name as a chip: a link to the collection entry that has that name, else a plain chip. */
+function NameChip({ name, collections }: { name: string; collections: Collection[] })
+{
+    const link = entryLink(name, collections);
+
+    if (!link) {
+        return <Chip><span dir="auto">{name}</span></Chip>;
+    }
+
+    return (
+        <a class="chip chip--regular chip--link" href={link.href}>
+            {link.icon && <Icon name={link.icon} size={12} />}
+            <span dir="auto">{name}</span>
+        </a>
     );
 }
 

@@ -1,24 +1,36 @@
 import type { NavigationItem, NavigationKind } from "../data/index.ts";
 
-/** A screen of the dashboard: a navigation kind, the folder for a collection, the chapter's anchor for the manuscript. */
+/** A screen of the dashboard: a navigation kind, the folder and entry for a collection, the chapter's anchor for the manuscript. */
 export interface Route
 {
     kind: NavigationKind;
     folder?: string;
+    /** A collection entry's file name without extension, `mara-voss`. */
+    entry?: string;
     anchor?: string;
 }
 
 const DEFAULT_ROUTE: Route = { kind: "overview" };
 const KINDS: NavigationKind[] = ["overview", "plan", "manuscript", "outline", "timeline", "collection", "notes", "problems", "statistics", "builds"];
 
-/** The route of a location hash: `#/problems`, `#/collection/characters`, `#/manuscript/chapter-3`; anything else is the overview. */
+/**
+ * The route of a location hash: `#/problems`, `#/collection/characters`, `#/collection/characters/mara-voss`,
+ * `#/manuscript/chapter-3`; anything else is the overview.
+ */
 export function parseRoute(hash: string): Route
 {
     const [kind, ...rest] = hash.replace(/^#\/?/, "").split("/");
 
     if (kind === "collection") {
-        const folder = safeDecode(rest.join("/"));
-        return folder ? { kind, folder } : DEFAULT_ROUTE;
+        // The folder is one encoded segment, as `collectionHref` writes it; what follows names the entry.
+        const folder = safeDecode(rest[0] ?? "");
+        const entry = safeDecode(rest.slice(1).join("/"));
+
+        if (!folder) {
+            return DEFAULT_ROUTE;
+        }
+
+        return entry ? { kind, folder, entry } : { kind, folder };
     }
 
     if (kind === "manuscript") {
@@ -37,10 +49,24 @@ export function parseRoute(hash: string): Route
 export function routeHref(item: Pick<NavigationItem, "kind" | "folder">): string
 {
     if (item.kind === "collection") {
-        return `#/collection/${encodeURIComponent(item.folder ?? "")}`;
+        return collectionHref(item.folder ?? "");
     }
 
     return `#/${item.kind}`;
+}
+
+/** The link to a collection's screen, or to one of its entries by file name without extension. */
+export function collectionHref(folder: string, entry?: string): string
+{
+    const base = `#/collection/${encodeURIComponent(folder)}`;
+    return entry ? `${base}/${encodeURIComponent(entry)}` : base;
+}
+
+/** The name an entry has in the address: its file name without extension, "characters/mara-voss.md" → "mara-voss". */
+export function entryName(path: string): string
+{
+    const file = path.slice(path.lastIndexOf("/") + 1);
+    return file.replace(/\.md$/i, "");
 }
 
 /** The link to one chapter in the Manuscript screen, by its anchor in the book. */

@@ -32,6 +32,8 @@ export interface CollectionEntry {
     /** Value of the folder's key field, or the file name without extension. */
     key: string;
     data: Record<string, unknown>;
+    /** The Markdown under the frontmatter, as written. */
+    body: string;
     words: number;
     sections: CollectionSection[];
     references: CollectionReference[];
@@ -130,6 +132,7 @@ async function collectionEntry(
         path,
         key: entryKey(path, data, schema.key),
         data,
+        body,
         words: countWords(body),
         sections: bodySections(body),
         references,

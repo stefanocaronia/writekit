@@ -70,7 +70,7 @@ export const novelSnapshot: ProjectSnapshot = {
             keyField: "name",
             entries: [
                 {
-                    path: "characters/mara-voss.md", key: "Mara Voss", data: { name: "Mara Voss" }, words: 120, sections: [], references: [],
+                    path: "characters/mara-voss.md", key: "Mara Voss", data: { name: "Mara Voss" }, body: "", words: 120, sections: [], references: [],
                     appearsIn: [
                         { path: "manuscript/01-the-harbour.md", chapter: 1, field: "pov" },
                         { path: "manuscript/02-salt-and-rope.md", chapter: 2, field: "pov" },
@@ -79,7 +79,7 @@ export const novelSnapshot: ProjectSnapshot = {
                     ],
                 },
                 {
-                    path: "characters/tobias-wren.md", key: "Tobias Wren", data: { name: "Tobias Wren" }, words: 80, sections: [], references: [],
+                    path: "characters/tobias-wren.md", key: "Tobias Wren", data: { name: "Tobias Wren" }, body: "", words: 80, sections: [], references: [],
                     appearsIn: [{ path: "manuscript/03-low-tide.md", chapter: 3, field: "pov" }],
                 },
             ],
@@ -89,7 +89,7 @@ export const novelSnapshot: ProjectSnapshot = {
             label: "Locations",
             icon: "locations",
             keyField: "name",
-            entries: [{ path: "world/harbour.md", key: "Harbour", data: {}, words: 40, sections: [], references: [], appearsIn: [] }],
+            entries: [{ path: "world/harbour.md", key: "Harbour", data: {}, body: "", words: 40, sections: [], references: [], appearsIn: [] }],
         },
     ],
     timeline: [
@@ -308,4 +308,198 @@ export const manuscriptSnapshot: ProjectSnapshot = {
         { format: "html", path: "build/salt road.html", builtAt: "2026-12-03T09:00:00", sizeBytes: 120_000, chaptersBehind: 2, stale: true },
         { format: "pdf", path: "build/salt-road.pdf", builtAt: "2026-11-20T09:00:00", sizeBytes: 3_000_000, chaptersBehind: 0, stale: true },
     ],
+};
+
+type Collection = ProjectSnapshot["collections"][number];
+type CollectionEntry = Collection["entries"][number];
+type Reference = CollectionEntry["references"][number];
+
+function entry(path: string, key: string, fields: Partial<CollectionEntry> = {}): CollectionEntry {
+    return { path, key, data: {}, body: "", words: 0, sections: [], references: [], appearsIn: [], ...fields };
+}
+
+function relationship(target: string, resolved: boolean, kind?: string): Reference {
+    const reference: Reference = { field: "relationships", label: "relationship target", target, resolved };
+    return kind === undefined ? reference : { ...reference, kind };
+}
+
+function inManuscript(number: number, field = "pov"): CollectionEntry["appearsIn"][number] {
+    const slug = collectionChapters[number - 1].path;
+    return { path: slug, chapter: number, field };
+}
+
+const collectionChapters = [
+    chapter(1, "The Harbour", 3400, 2),
+    chapter(2, "Salt and Rope", 4100, 2),
+    chapter(3, "Low Tide", 2900, 1),
+    chapter(4, "The Ferryman", 6120, 1),
+    chapter(5, "Ashes at Dawn", 880, 1),
+    chapter(6, "The Wreck", 2000, 1),
+];
+
+const sailorNames = Array.from({ length: 28 }, (_, index) => `Sailor ${String(index + 1).padStart(2, "0")}`);
+
+/** A novel's collections: people with roles, relationships both ways and an unresolved one, places, a crowd of 30 and an empty folder. */
+export const collectionSnapshot: ProjectSnapshot = {
+    ...emptySnapshot,
+    project: { title: "The Salt Road", authors: ["Sample Author"], type: "novel", typeLabel: "Novel", language: "en", theme: "default", printPreset: "a5" },
+    navigation: [
+        { id: "overview", kind: "overview", label: "Overview", icon: "overview" },
+        { id: "manuscript", kind: "manuscript", label: "Manuscript", icon: "manuscript", count: 6 },
+        { id: "outline", kind: "outline", label: "Outline", icon: "outline", count: 2 },
+        { id: "characters", kind: "collection", label: "Characters", icon: "characters", folder: "characters", count: 4 },
+        { id: "world", kind: "collection", label: "Locations", icon: "locations", folder: "world", count: 2 },
+        { id: "crew", kind: "collection", label: "Crew", icon: null, folder: "crew", count: 30 },
+        { id: "objects", kind: "collection", label: "Objects", icon: "collection", folder: "objects", count: 0 },
+    ],
+    chapters: [
+        { number: 0, title: "Before", path: "manuscript/prologue.md", words: 300, anchor: "chapter-0", frontmatter: { title: "Before" }, issues: 0, sectionKind: "prologue" },
+        ...collectionChapters,
+    ],
+    outline: [
+        outlineChapter(2, "Salt and Rope", true, { characters: ["Tobias Wren", "Mara Voss"] }),
+        outlineChapter(7, "The Lighthouse", false, { pov: "Mara Voss" }),
+    ],
+    collections: [
+        {
+            folder: "characters",
+            label: "Characters",
+            icon: "characters",
+            keyField: "name",
+            entries: [
+                entry("characters/agnes-voss.md", "Agnes Voss", {
+                    data: { name: "Agnes Voss", role: "Mara's mother" },
+                    appearsIn: [inManuscript(1, "characters")],
+                }),
+                entry("characters/elodie-brune.md", "Élodie Brune", { data: { name: "Élodie Brune", role: "smuggler" } }),
+                entry("characters/mara-voss.md", "Mara Voss", {
+                    data: {
+                        name: "Mara Voss",
+                        age: 27,
+                        biography: "Born in Saltmere, raised by the keeper of the light",
+                        role: "protagonist",
+                        aliases: ["the keeper's girl"],
+                        relationships: [{ character: "Tobias Wren", type: "ally" }, "Agnes Voss", { character: "Ghost", type: "rival" }],
+                    },
+                    body: "# Mara Voss\n\n## Appearance\n\nTall, with salt in her **hair**.\n\n## Backstory\n\nShe left Saltmere at seventeen.\n\n## Arc\n",
+                    words: 14,
+                    sections: [{ heading: "Appearance", words: 6 }, { heading: "Backstory", words: 5 }, { heading: "Arc", words: 0 }],
+                    references: [relationship("Tobias Wren", true, "ally"), relationship("Agnes Voss", true), relationship("Ghost", false, "rival")],
+                    appearsIn: [
+                        inManuscript(1),
+                        inManuscript(2),
+                        inManuscript(2, "characters"),
+                        inManuscript(3),
+                        inManuscript(4),
+                        inManuscript(6),
+                        { path: "outline/chapters/02.md", chapter: 2, field: "characters" },
+                        { path: "outline/chapters/07.md", chapter: 7, field: "pov" },
+                    ],
+                }),
+                entry("characters/tobias-wren.md", "Tobias Wren", {
+                    data: { name: "Tobias Wren", role: "ally", relationships: [{ character: "mara voss", type: "friend" }] },
+                    references: [relationship("mara voss", true, "friend")],
+                    appearsIn: [inManuscript(2), inManuscript(4), { path: "outline/chapters/02.md", chapter: 2, field: "characters" }],
+                }),
+            ],
+        },
+        {
+            folder: "world",
+            label: "Locations",
+            icon: "locations",
+            keyField: "name",
+            entries: [
+                entry("world/lighthouse.md", "Lighthouse", { data: { name: "Lighthouse", type: "building" } }),
+                entry("world/harbour.md", "Harbour", { data: { name: "Harbour", type: "town", population: 300 }, appearsIn: [inManuscript(1, "location")] }),
+            ],
+        },
+        {
+            folder: "crew",
+            label: "Crew",
+            icon: null,
+            keyField: "name",
+            entries: [
+                ...sailorNames.map((name, index) => entry(`crew/sailor-${String(index + 1).padStart(2, "0")}.md`, name, {
+                    data: { name, duty: index % 2 === 0 ? "deckhand" : "cook" },
+                    references: index === 0
+                        ? sailorNames.slice(1, 15).map((target) => ({ field: "crewmates", label: "crewmate", target, resolved: true }))
+                        : [],
+                    appearsIn: index < 3 ? [inManuscript(index + 1, "characters")] : [],
+                })),
+                entry("crew/emile-dorn.md", "Émile Dorn", { data: { name: "Émile Dorn", duty: "bosun" }, appearsIn: [inManuscript(5, "characters"), inManuscript(6, "characters")] }),
+                entry("crew/zoe-fisher.md", "Zoe Fisher", { data: { name: "Zoe Fisher", duty: "Cook's mate" } }),
+            ],
+        },
+        { folder: "objects", label: "Objects", icon: "collection", keyField: "name", entries: [] },
+    ],
+    check: {
+        errors: 0,
+        warnings: 1,
+        issues: [
+            {
+                level: "warning", code: "references.missing", area: "references", file: "characters/mara-voss.md",
+                message: "characters/mara-voss.md: relationship target \"Ghost\" not found in characters/",
+            },
+        ],
+    },
+};
+
+/** An essay's arguments and concepts that reference each other, one name missing, and contributors without a key field. */
+export const argumentSnapshot: ProjectSnapshot = {
+    ...essaySnapshot,
+    navigation: [
+        { id: "overview", kind: "overview", label: "Overview", icon: "overview" },
+        { id: "arguments", kind: "collection", label: "Arguments", icon: "arguments", folder: "arguments", count: 2 },
+        { id: "concepts", kind: "collection", label: "Concepts", icon: "concepts", folder: "concepts", count: 1 },
+        { id: "contributors", kind: "collection", label: "Contributors", icon: "character", folder: "contributors", count: 1 },
+    ],
+    collections: [
+        {
+            folder: "arguments",
+            label: "Arguments",
+            icon: "arguments",
+            keyField: "title",
+            entries: [
+                entry("arguments/cities-grow.md", "Cities grow", {
+                    data: { title: "Cities grow", claim: "Density follows trade", related: ["Density", "Sprawl"] },
+                    body: "Cities grow where roads meet.",
+                    words: 5,
+                    references: [
+                        { field: "related", label: "related reference", target: "Density", resolved: true },
+                        { field: "related", label: "related reference", target: "Sprawl", resolved: false },
+                    ],
+                }),
+                entry("arguments/ports-decline.md", "Ports decline", { data: { title: "Ports decline" } }),
+            ],
+        },
+        {
+            folder: "concepts",
+            label: "Concepts",
+            icon: "concepts",
+            keyField: "term",
+            entries: [
+                entry("concepts/density.md", "Density", {
+                    data: { term: "Density", related: ["Cities grow"] },
+                    references: [{ field: "related", label: "related reference", target: "Cities grow", resolved: true }],
+                }),
+            ],
+        },
+        {
+            folder: "contributors",
+            label: "Contributors",
+            icon: "character",
+            keyField: null,
+            entries: [entry("contributors/jane.md", "jane", { data: { name: "Jane Doe", roles: ["editor"] } })],
+        },
+    ],
+    check: {
+        errors: 0,
+        warnings: 1,
+        issues: [
+            {
+                level: "warning", code: "references.missing", area: "references", file: "arguments/cities-grow.md",
+                message: "arguments/cities-grow.md: related reference \"Sprawl\" not found in concepts/ or arguments/",
+            },
+        ],
+    },
 };

@@ -1,13 +1,14 @@
 import { useEffect, useMemo, useState } from "preact/hooks";
 import { requestBuild, requestRefresh, subscribeToSnapshots, type ProjectSnapshot } from "./data/index.ts";
 import { TranslatorContext, applyDocumentLanguage, createTranslator, storeLanguage, useTranslator, type EmbeddedLocales } from "./i18n/index.ts";
-import { Sidebar, manuscriptHref, parseRoute, routeItem, type Route } from "./navigation/index.ts";
+import { Sidebar, collectionHref, entryHref, manuscriptHref, parseRoute, routeItem, type EntryInCollection, type Route } from "./navigation/index.ts";
 import { Overview } from "./screens/overview/index.ts";
 import { Problems } from "./screens/problems/index.ts";
 import { Plan } from "./screens/plan/index.ts";
 import { Outline } from "./screens/outline/index.ts";
 import { Timeline } from "./screens/timeline/index.ts";
 import { Manuscript } from "./screens/manuscript/index.ts";
+import { CollectionScreen } from "./screens/collection/index.ts";
 import { Placeholder } from "./screens/placeholder/index.ts";
 import { projectTitle } from "./format/index.ts";
 
@@ -75,13 +76,32 @@ export function App({ initialSnapshot, live, locales, initialLanguage }: AppProp
         setRoute({ kind: "manuscript", anchor });
     };
 
+    // Likewise the selected entry of a collection; opening a related entry is a new place, with its own history entry.
+    const selectEntry = (folder: string, entry: string) => {
+        window.history.replaceState(null, "", collectionHref(folder, entry));
+        setRoute({ kind: "collection", folder, entry });
+    };
+
+    const openEntry = (target: EntryInCollection) => {
+        window.location.hash = entryHref(target);
+    };
+
     return (
         <TranslatorContext.Provider value={translator}>
             <div class="app">
                 <Sidebar snapshot={snapshot} route={route} live={live} languages={locales.languages} onLanguageChange={changeLanguage} />
                 <main class="app__main">
                     {live && !connected && <DisconnectedBanner />}
-                    <Screen snapshot={snapshot} route={route} live={live} building={building} onBuild={build} onSelectChapter={selectChapter} />
+                    <Screen
+                        snapshot={snapshot}
+                        route={route}
+                        live={live}
+                        building={building}
+                        onBuild={build}
+                        onSelectChapter={selectChapter}
+                        onSelectEntry={selectEntry}
+                        onOpenEntry={openEntry}
+                    />
                 </main>
             </div>
         </TranslatorContext.Provider>
@@ -96,9 +116,11 @@ interface ScreenProps
     building: boolean;
     onBuild: () => void;
     onSelectChapter: (anchor: string) => void;
+    onSelectEntry: (folder: string, entry: string) => void;
+    onOpenEntry: (target: EntryInCollection) => void;
 }
 
-function Screen({ snapshot, route, live, building, onBuild, onSelectChapter }: ScreenProps)
+function Screen({ snapshot, route, live, building, onBuild, onSelectChapter, onSelectEntry, onOpenEntry }: ScreenProps)
 {
     const now = new Date();
 
@@ -124,6 +146,22 @@ function Screen({ snapshot, route, live, building, onBuild, onSelectChapter }: S
 
     if (route.kind === "timeline") {
         return <Timeline snapshot={snapshot} />;
+    }
+
+    const collection = route.kind === "collection" ? snapshot.collections.find((candidate) => candidate.folder === route.folder) : undefined;
+
+    if (collection) {
+        // Keyed by folder: the filter and the order belong to one collection.
+        return (
+            <CollectionScreen
+                key={collection.folder}
+                snapshot={snapshot}
+                collection={collection}
+                entry={route.entry}
+                onSelect={(entry) => onSelectEntry(collection.folder, entry)}
+                onOpen={onOpenEntry}
+            />
+        );
     }
 
     return <Placeholder item={routeItem(snapshot.navigation, route)} />;

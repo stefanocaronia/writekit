@@ -1,7 +1,7 @@
 import type { ChapterEntry, Collection, OutlineEntry } from "../../data/index.ts";
 import type { DataLink } from "../../components/index.ts";
 import type { Translator } from "../../i18n/index.ts";
-import { routeHref } from "../../navigation/index.ts";
+import { entryLink } from "../../navigation/index.ts";
 import { averageWords, numberedChapters } from "../overview/index.ts";
 
 /** A run of rows in the chapter list: front matter, the chapters outside any part, one part, back matter. */
@@ -122,17 +122,10 @@ export function lengthNote(chapter: ChapterEntry, chapters: ChapterEntry[]): Len
     return null;
 }
 
-/** The link of a frontmatter value that names an entry of a collection, ignoring case: the collection's screen. */
+/** The link of a frontmatter value that names an entry of a collection, ignoring case: that entry in its collection's screen. */
 export function collectionLink(text: string, collections: Collection[]): DataLink | undefined
 {
-    const wanted = text.trim().toLocaleLowerCase();
-
-    if (!wanted) {
-        return undefined;
-    }
-
-    const collection = collections.find((candidate) => candidate.entries.some((entry) => entry.key.trim().toLocaleLowerCase() === wanted));
-    return collection ? { href: routeHref({ kind: "collection", folder: collection.folder }), icon: collection.icon ?? undefined } : undefined;
+    return entryLink(text, collections);
 }
 
 /** The outline chapter with a numbered chapter's number; none for section files. */
