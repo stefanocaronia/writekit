@@ -60,6 +60,8 @@ schemas:
         required: [title]
         optional: [chapter, narrator, pov, author, draft]
     contributors:
+        label: Contributors
+        icon: character
         required: [name]
         optional: [roles]
 sample_files:

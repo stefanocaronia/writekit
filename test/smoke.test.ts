@@ -85,6 +85,19 @@ describe("writekit smoke tests", () => {
         expect(out).toContain("All good");
     });
 
+    it("check --json prints only the structured result", () => {
+        const out = run(`${CLI} check --json`, TEST_DIR);
+        const report = JSON.parse(out);
+        expect(report.ok).toBe(true);
+        expect(report.errors).toBe(0);
+        expect(Array.isArray(report.issues)).toBe(true);
+        expect(report.warnings).toBe(report.issues.filter((i: { level: string }) => i.level === "warning").length);
+        for (const item of report.issues) {
+            expect(typeof item.code).toBe("string");
+            expect(typeof item.area).toBe("string");
+        }
+    });
+
     it("add chapter works", () => {
         run(`${CLI} add chapter "La Tempesta"`, TEST_DIR);
         expect(existsSync(join(TEST_DIR, "manuscript", "02-la-tempesta.md"))).toBe(true);
@@ -263,6 +276,14 @@ The storm is louder now.
         const out = run(`${CLI} stats`, TEST_DIR);
         expect(out).toContain("Chapters");
         expect(out).toContain("Total words");
+    });
+
+    it("stats --json prints the statistics as JSON", () => {
+        const out = run(`${CLI} stats --json`, TEST_DIR);
+        const stats = JSON.parse(out);
+
+        expect(typeof stats.totalWords).toBe("number");
+        expect(Array.isArray(stats.chapters)).toBe(true);
     });
 
     it("build clean works", () => {

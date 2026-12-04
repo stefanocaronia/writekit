@@ -282,7 +282,7 @@ Each target is a full writekit project — `wk check` and `wk build` work on it 
 | `wk check` | Validate your project — checks missing files, broken YAML, naming issues, and explicit cross-references |
 | `wk watch` | Watch for changes and rebuild all formats from `build_formats` in config. Reloads config on every change. |
 | `wk sync` | Synchronize derived fields — contributor roles, AGENTS.md, reports |
-| `wk stats` | Show detailed statistics — word count, reading time, chapter balance, word frequency |
+| `wk stats` | Show detailed statistics — word count, reading time, chapter balance, word frequency (`--json` for machine-readable output) |
 
 ### Themes
 
@@ -708,7 +708,17 @@ const result = await buildFormat("html", "./my-novel", config, chapters, theme);
 const { warnings, errors } = await checkProject("./my-novel");
 ```
 
-Available exports include project loading (`loadConfig`, `loadChapters`, `loadContributors`, `loadParts`), build (`buildFormat`, `hasFormat`, `allFormatNames`), validation (`checkProject`, `syncProject`), typography (`loadTypography`), type system (`loadType`, `allTypeNames`), presets (`getPreset`, `resolvePrintPreset`), translation functions, and utilities (`fileExists`, `slugify`, `supportedLanguages`).
+`loadProjectSnapshot` reads a whole project into one JSON-serialisable object, without writing anything: project details, chapters, outline, the type's collections (characters, locations, arguments… with their references and where they appear), timeline, notes, statistics, `wk check` issues, build outputs and the changes since the last build. A broken project still gives a snapshot, with the problems in `check`.
+
+```js
+import { loadProjectSnapshot } from "writekit";
+
+const snapshot = await loadProjectSnapshot("./my-novel");
+console.log(snapshot.project.title, snapshot.check.errors);
+for (const item of snapshot.navigation) console.log(item.label, item.count ?? "");
+```
+
+Available exports include project loading (`loadConfig`, `loadChapters`, `loadContributors`, `loadParts`), build (`buildFormat`, `hasFormat`, `allFormatNames`), validation (`checkProject`, `syncProject`), project snapshot (`loadProjectSnapshot`, `loadCollections`), typography (`loadTypography`), type system (`loadType`, `allTypeNames`), presets (`getPreset`, `resolvePrintPreset`), translation functions, and utilities (`fileExists`, `slugify`, `supportedLanguages`).
 
 See [src/index.ts](./src/index.ts) for the complete list.
 

@@ -4,6 +4,7 @@ The code follows Stefano's shared guidelines in `F:\sviluppo\shared\coding`: `RE
 
 - **Structure**: [docs/structure.md](docs/structure.md) says what each folder holds and where new code goes.
 - **Plugins**: [PLUGINS.md](PLUGINS.md) is the contract for type, format and preset plugins; change it in the same change as the API.
+- **Layers**: `support` ← `project` ← `formats` ← `check`, `snapshot` ← `commands`. A lower layer never imports a higher one.
 - **Core stays type-agnostic**: no `config.type === "…"` in the core. Type-specific behaviour lives in `src/types/<type>/type.yaml` (data) or in a `TypePlugin` hook.
 - **Released software**: `main` is what the next npm release ships. Every fix gets a test; `npm run build` and `npm test` must pass.
 - **Release**: bump `version` in `package.json` (the CLI reads it from there), commit, tag `vX.Y.Z` and push the tag. The `Publish to npm` workflow builds, tests and publishes with npm's Trusted Publisher, no token.
@@ -14,6 +15,6 @@ The code follows Stefano's shared guidelines in `F:\sviluppo\shared\coding`: `RE
 
 The code predates the guidelines. Until a refactoring is decided, new code follows the existing layout:
 
-- Modules are folders under `src/` without an `index.ts` each; `src/index.ts` is the public Node API.
+- The older modules (`commands/`, `project/`, `formats/`, `support/`) are folders without an `index.ts`; new modules have one (`check/`, `snapshot/`). `src/index.ts` is the public Node API.
 - No formatter or linter is configured yet; keep the existing style (4 spaces, double quotes, semicolons).
 - `PLAN.md` (roadmap, Italian) and `MANUAL-TEST-CHECKLIST.md` are local-only and gitignored.

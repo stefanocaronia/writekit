@@ -78,16 +78,32 @@ schemas:
     manuscript:
         required: [chapter, title]
         optional: [narrator, pov, characters, location, draft, author]
+        references:
+            pov: characters
     outline/chapters:
         required: [chapter, title]
         optional: [narrator, pov, characters, location]
+        references:
+            pov: characters
+            characters: { to: characters, label: character }
+            location: world
     characters:
+        label: Characters
+        icon: characters
         required: [name, role]
         optional: [aliases, age, relationships]
+        key: name
+        references:
+            relationships: { to: characters, label: relationship target }
     world:
+        label: Locations
+        icon: locations
         required: [name, type]
         optional: []
+        key: name
     contributors:
+        label: Contributors
+        icon: character
         required: [name]
         optional: [roles]
 sample_files:

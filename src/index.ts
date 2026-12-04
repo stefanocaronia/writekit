@@ -15,7 +15,7 @@ export type { Typography } from "./support/typography.js";
 
 // Type system
 export { loadType, allTypeNames, hasType, resolveTypeFile } from "./project/project-type.js";
-export type { ProjectType, TypeFeatures, Section, SampleFile, FrontmatterSchema } from "./project/project-type.js";
+export type { ProjectType, TypeFeatures, Section, SampleFile, FrontmatterSchema, ReferenceTarget } from "./project/project-type.js";
 
 // Build (registry-based — specify format by name)
 export { buildFormat, hasFormat, allFormatNames, builtinFormatNames } from "./formats/format-registry.js";
@@ -26,8 +26,36 @@ export { getPreset, presetNames, resolvePrintPreset } from "./formats/print-pres
 export type { PrintPreset } from "./formats/print-presets.js";
 
 // Check & sync
-export { checkProject, type CheckResult } from "./commands/check.js";
+export { checkProject, type CheckResult } from "./check/index.js";
+export type { CheckIssue, ValidationIssue, IssueArea } from "./project/schema.js";
 export { syncProject } from "./commands/sync.js";
+
+// Statistics
+export { computeStats } from "./project/stats.js";
+export type { ProjectStats, ChapterStats, DraftStats } from "./project/stats.js";
+
+// Project snapshot (read-only view of a whole project)
+export { loadProjectSnapshot, loadCollections } from "./snapshot/index.js";
+export type {
+    ProjectSnapshot,
+    SnapshotProject,
+    SnapshotChapter,
+    SnapshotOutlineChapter,
+    SnapshotNote,
+    OutlineChapter,
+    TimelineEvent,
+    Collection,
+    CollectionEntry,
+    CollectionSection,
+    CollectionReference,
+    CollectionAppearance,
+    BuildOutput,
+    BuildChanges,
+    ChangedChapter,
+    UpdatedChapter,
+    NavigationItem,
+    NavigationKind,
+} from "./snapshot/index.js";
 
 // Translation
 export {
@@ -56,3 +84,4 @@ export { fileExists, dirExists, assertProject, frontmatter, bookFilename } from 
 export { supportedLanguages, getLabels } from "./support/i18n.js";
 export type { Labels } from "./support/i18n.js";
 export { slugify, padNumber } from "./support/slug.js";
+export { countWords } from "./support/words.js";

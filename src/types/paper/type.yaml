@@ -53,9 +53,16 @@ schemas:
         required: [title]
         optional: [narrator, pov, draft, author]
     concepts:
+        label: Concepts
+        icon: concepts
         required: [term]
         optional: [related]
+        key: term
+        references:
+            related: { to: [concepts, arguments], label: related reference }
     contributors:
+        label: Contributors
+        icon: character
         required: [name]
         optional: [roles]
 sample_files:

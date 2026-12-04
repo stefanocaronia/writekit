@@ -90,6 +90,8 @@ export interface Chapter {
     showTitle?: boolean;
     body: string;
     filename: string;
+    /** Project-relative path with forward slashes, e.g. `manuscript/part-01/04-x.md`. */
+    path: string;
 }
 
 export function parseFrontmatter(content: string): {
@@ -205,6 +207,7 @@ function parseMdFile(content: string, file: string, chapterNum: number, isSectio
         showTitle: data.show_title === false ? false : isSilent ? false : undefined,
         body: cleanBody,
         filename: file,
+        path: `manuscript/${file}`,
     };
 }
 
