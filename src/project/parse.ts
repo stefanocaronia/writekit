@@ -40,6 +40,23 @@ export interface BookConfig {
     format_options?: Record<string, Record<string, unknown>>;
     abstract?: string;
     keywords?: string[];
+    dashboard?: DashboardSettings;
+}
+
+export interface DashboardSettings {
+    /** The editor the live dashboard's "open in editor" links use. */
+    editor?: string;
+}
+
+/** The values `dashboard.editor` accepts; the first is the default. */
+export const DASHBOARD_EDITORS = ["vscode", "cursor", "none"] as const;
+export type DashboardEditor = (typeof DASHBOARD_EDITORS)[number];
+
+/** The editor a config.yaml mapping chooses: `dashboard.editor` when it is one of `DASHBOARD_EDITORS`, else the default. */
+export function dashboardEditor(config: Record<string, unknown> | null | undefined): DashboardEditor {
+    const dashboard = config?.dashboard;
+    const editor = dashboard !== null && typeof dashboard === "object" ? (dashboard as Record<string, unknown>).editor : undefined;
+    return (DASHBOARD_EDITORS as readonly unknown[]).includes(editor) ? editor as DashboardEditor : DASHBOARD_EDITORS[0];
 }
 
 export type SectionKind = "dedication" | "epigraph" | "preface" | "foreword" | "prologue" | "epilogue" | "afterword" | "appendix" | "author_note";

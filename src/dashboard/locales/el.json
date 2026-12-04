@@ -43,12 +43,14 @@
     },
     "overview": "Επισκόπηση",
     "plan": "Σχεδιασμός",
+    "book": "Βιβλίο",
     "manuscript": "Χειρόγραφο",
     "outline": "Σχεδιάγραμμα",
     "timeline": "Χρονολόγιο",
     "notes": "Σημειώσεις",
     "problems": "Προβλήματα",
     "statistics": "Στατιστικά",
+    "translations": "Μεταφράσεις",
     "builds": "Δομήσεις"
   },
   "projectType": {

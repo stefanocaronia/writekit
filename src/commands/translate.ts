@@ -18,6 +18,8 @@ import {
     resolveSourceDir,
     loadGlossary,
     getTranslationStatus,
+    countTranslationStatuses,
+    glossaryProgress,
     verifyTranslation,
     syncTranslation,
 } from "../project/translation.js";
@@ -197,8 +199,7 @@ const translateGlossary = new Command("glossary")
             ["Titles", glossary.titles],
         ];
 
-        let total = 0;
-        let translated = 0;
+        const { total, translated } = glossaryProgress(glossary);
 
         console.log(`\n${icon.translate} ${c.bold("Translation Glossary")}\n`);
 
@@ -206,11 +207,9 @@ const translateGlossary = new Command("glossary")
             if (entries.length === 0) continue;
             console.log(`  ${c.bold(label)}`);
             for (const entry of entries) {
-                total++;
                 const src = entry.source;
                 const tgt = entry.translation;
                 if (tgt) {
-                    translated++;
                     console.log(`    ${c.green("✓")} ${src} → ${c.cyan(tgt)}`);
                 } else {
                     console.log(`    ${c.yellow("○")} ${src} → ${c.dim("(untranslated)")}`);
@@ -251,9 +250,8 @@ const translateStatus = new Command("status")
 
         console.log(`\n${icon.translate} ${c.bold("Translation Status")} (${tc.source_language} → ${tc.target_language})\n`);
 
-        const counts = { translated: 0, untranslated: 0, outdated: 0, source_missing: 0 };
+        const counts = countTranslationStatuses(statuses);
         for (const fs of statuses) {
-            counts[fs.status]++;
             const statusIcon = fs.status === "translated" ? c.green("✓")
                 : fs.status === "outdated" ? c.yellow("△")
                 : fs.status === "source_missing" ? c.red("✗")

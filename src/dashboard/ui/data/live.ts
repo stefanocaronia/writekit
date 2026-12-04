@@ -5,6 +5,18 @@ const EVENTS_URL = "/api/events";
 const BUILD_URL = "/api/build";
 const REFRESH_URL = "/api/refresh";
 const PREVIEW_EVENT = "preview";
+const BUILD_EVENT = "build";
+
+/** The server's `build` event: the last build it ran since it started. */
+export interface BuildStatus
+{
+    state: "running" | "succeeded" | "failed";
+    startedAt: string;
+    finishedAt?: string;
+    exitCode?: number;
+    /** The last 4,000 characters of the build's output, without colour codes. */
+    output?: string;
+}
 
 /** One event stream shared by every subscriber; it closes when the last one stops listening. */
 interface SharedStream
@@ -13,6 +25,8 @@ interface SharedStream
     subscribers: number;
     /** The last preview version the server sent, for a subscriber that arrives later. */
     previewVersion: number | null;
+    /** Likewise the last build status. */
+    buildStatus: BuildStatus | null;
 }
 
 let shared: SharedStream | null = null;
@@ -86,6 +100,35 @@ export function subscribeToPreview(onVersion: (version: number) => void): () => 
     };
 }
 
+/**
+ * Calls `onStatus` with the status of the build the server runs: the last one at once when known, then each change
+ * (running, then succeeded or failed). Nothing arrives when no build ran since the server started. Inert on a static page.
+ * Returns the function that stops listening.
+ */
+export function subscribeToBuild(onStatus: (status: BuildStatus) => void): () => void
+{
+    const stream = openStream();
+
+    if (!stream) {
+        return () => {};
+    }
+
+    const onBuild = (event: MessageEvent<string>) => {
+        onStatus(JSON.parse(event.data) as BuildStatus);
+    };
+
+    stream.events.addEventListener(BUILD_EVENT, onBuild as EventListener);
+
+    if (stream.buildStatus !== null) {
+        onStatus(stream.buildStatus);
+    }
+
+    return () => {
+        stream.events.removeEventListener(BUILD_EVENT, onBuild as EventListener);
+        releaseStream(stream);
+    };
+}
+
 /** Asks the server to build every format; false on a static page or when the server cannot be reached. */
 export function requestBuild(): Promise<boolean>
 {
@@ -106,10 +149,13 @@ function openStream(): SharedStream | null
     }
 
     if (!shared) {
-        const stream: SharedStream = { events: new EventSource(EVENTS_URL), subscribers: 0, previewVersion: null };
+        const stream: SharedStream = { events: new EventSource(EVENTS_URL), subscribers: 0, previewVersion: null, buildStatus: null };
 
         stream.events.addEventListener(PREVIEW_EVENT, ((event: MessageEvent<string>) => {
             stream.previewVersion = (JSON.parse(event.data) as { version: number }).version;
+        }) as EventListener);
+        stream.events.addEventListener(BUILD_EVENT, ((event: MessageEvent<string>) => {
+            stream.buildStatus = JSON.parse(event.data) as BuildStatus;
         }) as EventListener);
         shared = stream;
     }

@@ -39,12 +39,14 @@
     },
     "overview": "概览",
     "plan": "规划",
+    "book": "书籍",
     "manuscript": "正文",
     "outline": "大纲",
     "timeline": "时间线",
     "notes": "笔记",
     "problems": "问题",
     "statistics": "统计",
+    "translations": "翻译",
     "builds": "构建"
   },
   "projectType": {

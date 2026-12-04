@@ -1,8 +1,9 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { execSync } from "node:child_process";
-import { mkdirSync, readFileSync, rmSync, statSync, utimesSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, readFileSync, rmSync, statSync, utimesSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { loadProjectSnapshot, type ProjectSnapshot } from "../src/snapshot/index";
+import { buildNavigation, loadProjectSnapshot, type NavigationCounts, type ProjectSnapshot } from "../src/snapshot/index";
+import { loadType } from "../src/project/project-type";
 import { loadChapters } from "../src/project/parse";
 import { renderProjectHtml } from "../src/formats/html";
 
@@ -19,7 +20,12 @@ const BUILT_NAME = "test-snapshot-built";
 const BUILT_DIR = join(SANDBOX, BUILT_NAME);
 const PLAN_NAME = "test-snapshot-plan";
 const PLAN_DIR = join(SANDBOX, PLAN_NAME);
-const ALL_DIRS = [NOVEL_DIR, PARTS_DIR, ESSAY_DIR, BROKEN_DIR, FRESH_DIR, BUILT_DIR, PLAN_DIR];
+const BOOK_NAME = "test-snapshot-book";
+const BOOK_DIR = join(SANDBOX, BOOK_NAME);
+const LOCAL_DIR = join(SANDBOX, "test-snapshot-local-plugins");
+const TRANSLATED_NAME = "test-snapshot-translated";
+const TRANSLATED_DIR = join(SANDBOX, TRANSLATED_NAME);
+const ALL_DIRS = [NOVEL_DIR, PARTS_DIR, ESSAY_DIR, BROKEN_DIR, FRESH_DIR, BUILT_DIR, PLAN_DIR, BOOK_DIR, LOCAL_DIR, TRANSLATED_DIR];
 
 function run(cmd: string, cwd: string): string {
     return execSync(cmd, { cwd, encoding: "utf-8", timeout: 60_000 });
@@ -85,6 +91,9 @@ describe("loadProjectSnapshot", () => {
             "manuscript/01-thesis.md": markdown("title: Thesis", "A short claim."),
             "arguments/first.md": markdown("claim: Cities grow\nrelated: [Density, Sprawl]"),
             "concepts/density.md": markdown("term: Density"),
+            "reference/sources.txt": "Jacobs, 1961.\n",
+            "reference/maps.pdf": "%PDF-1.4 not really",
+            "reference/old/draft.md": "# Draft\n",
         });
 
         writeFiles(BROKEN_DIR, {
@@ -95,7 +104,9 @@ describe("loadProjectSnapshot", () => {
         run(`${CLI} init ${FRESH_NAME} --yes`, SANDBOX);
         run(`${CLI} init ${BUILT_NAME} --yes`, SANDBOX);
         run(`${CLI} init ${PLAN_NAME} --yes`, SANDBOX);
-    }, 60_000);
+        run(`${CLI} init ${BOOK_NAME} --yes --type novel`, SANDBOX);
+        run(`${CLI} init ${TRANSLATED_NAME} --yes --type novel`, SANDBOX);
+    }, 90_000);
 
     afterAll(() => {
         for (const dir of ALL_DIRS) {
@@ -107,8 +118,9 @@ describe("loadProjectSnapshot", () => {
         const snapshot = await loadProjectSnapshot(NOVEL_DIR);
 
         expect(snapshot.navigation.map((item) => item.id)).toEqual([
-            "overview", "plan", "manuscript", "outline", "timeline", "characters", "world", "contributors", "notes", "problems", "statistics", "builds",
+            "overview", "plan", "book", "manuscript", "outline", "timeline", "characters", "world", "contributors", "notes", "problems", "statistics", "builds",
         ]);
+        expect(snapshot.navigation[2]).toEqual({ id: "book", kind: "book", label: "Book", icon: "novel" });
         const counts = Object.fromEntries(snapshot.navigation.map((item) => [item.id, item.count]));
         expect(counts).toMatchObject({
             plan: 5,
@@ -203,9 +215,11 @@ describe("loadProjectSnapshot", () => {
         ]);
         expect(snapshot.timeline.map((event) => event.description)).toEqual(["Arrival", "Storm"]);
         expect(snapshot.notes).toEqual([
-            { path: "notes/idea.md", title: "Big idea", words: 6 },
-            { path: "notes/raw.md", title: "raw", words: 2 },
+            { path: "notes/idea.md", title: "Big idea", words: 6, body: "# Big idea\n\nThe sea remembers.\n", modifiedAt: expect.any(String) },
+            { path: "notes/raw.md", title: "raw", words: 2, body: "just words\n", modifiedAt: expect.any(String) },
         ]);
+        expect(snapshot.notes[0].modifiedAt).toBe(statSync(join(NOVEL_DIR, "notes", "idea.md")).mtime.toISOString());
+        expect(snapshot.reference).toEqual([]);
         expect(snapshot.stats?.totalWords).toBe(5);
         expect(snapshot.builds).toEqual([]);
         expect(snapshot.changes).toBeNull();
@@ -359,9 +373,13 @@ describe("loadProjectSnapshot", () => {
             { folder: "contributors", label: "Contributors", icon: "character" },
         ]);
         expect(snapshot.navigation.map((item) => item.id)).toEqual([
-            "overview", "plan", "manuscript", "arguments", "concepts", "contributors", "notes", "problems", "statistics", "builds",
+            "overview", "plan", "book", "manuscript", "arguments", "concepts", "contributors", "notes", "problems", "statistics", "builds",
         ]);
         expect(snapshot.project.typeLabel).toBe("Essay");
+        expect(snapshot.reference).toEqual([
+            { path: "reference/maps.pdf", name: "maps.pdf", sizeBytes: 19, modifiedAt: statSync(join(ESSAY_DIR, "reference", "maps.pdf")).mtime.toISOString() },
+            { path: "reference/sources.txt", name: "sources.txt", sizeBytes: 14, modifiedAt: statSync(join(ESSAY_DIR, "reference", "sources.txt")).mtime.toISOString() },
+        ]);
 
         const argument = snapshot.collections[0].entries[0];
         expect(argument.key).toBe("Cities grow");
@@ -381,7 +399,122 @@ describe("loadProjectSnapshot", () => {
         expect(typeof snapshot.project.title).toBe("string");
         expect(snapshot.chapters.map((chapter) => chapter.frontmatter)).toEqual([{}]);
         expect(snapshot.navigation[0].id).toBe("overview");
+        expect(snapshot.book).toBeNull();
+        expect(snapshot.navigation.map((item) => item.kind)).not.toContain("book");
         expectJsonRoundTrip(snapshot);
+    });
+
+    it("describes the book of a fresh novel: config, typography with style.yaml applied, builtin theme and preset, formats and extensions", async () => {
+        const stylePath = join(BOOK_DIR, "style.yaml");
+        writeFileSync(stylePath, `${readFileSync(stylePath, "utf-8")}\ntypography:\n  text_align: left\n  scene_break: "~"\n`, "utf-8");
+
+        const snapshot = await loadProjectSnapshot(BOOK_DIR);
+        const book = snapshot.book!;
+
+        expect(book).not.toBeNull();
+        expect(book.config).toMatchObject({ type: "novel", title: BOOK_NAME, build_formats: ["html"], theme: "default" });
+        expect(book.cover).toBeNull();
+        expect(book.typography).toMatchObject({ textAlign: "left", sceneBreak: "~", paragraphIndent: "1.5rem", hyphenation: true });
+        expect(book.theme).toEqual({ name: "default", source: "builtin" });
+        expect(book.printPreset).toMatchObject({ name: "screen", source: "builtin", settings: { width: 210, height: 297, pageNumbers: false } });
+        expect(book.buildFormats).toEqual(["html"]);
+
+        const kinds = new Set(book.plugins.map((plugin) => plugin.kind));
+        expect([...kinds]).toEqual(["type", "format", "preset", "theme"]);
+        expect(book.plugins.filter((plugin) => plugin.kind === "type").map((plugin) => plugin.name)).toEqual(["collection", "essay", "novel", "paper"]);
+        expect(book.plugins.every((plugin) => plugin.source === "builtin")).toBe(true);
+        expect(book.plugins.filter((plugin) => plugin.active)).toEqual([
+            { kind: "type", name: "novel", source: "builtin", active: true },
+            { kind: "format", name: "html", source: "builtin", active: true },
+            { kind: "preset", name: "screen", source: "builtin", active: true },
+            { kind: "theme", name: "default", source: "builtin", active: true },
+        ]);
+        expectJsonRoundTrip(snapshot);
+    });
+
+    it("tells a project's own type, theme, preset and format apart from the builtin ones, and finds the cover", async () => {
+        writeFiles(LOCAL_DIR, {
+            "config.yaml": "type: saga\ntitle: Local\nauthor: Jane Doe\nlanguage: en\ntheme: ink\nprint_preset: tiny\nbuild_formats: [html, zine]\n",
+            "manuscript/01-one.md": markdown("chapter: 1\ntitle: One", "Words."),
+            "presets/tiny.mjs": "export default { description: \"Tiny\", width: 100, height: 150, margin: { top: 10, bottom: 10, inner: 12, outer: 10 }, bleed: 0, mirrorMargins: false, pageNumbers: true, runningHeader: false, rectoStart: false };\n",
+            "formats/zine.mjs": "export default { extension: \"txt\", build: async () => \"zine\" };\n",
+            "assets/cover.png": "not really a png",
+        });
+        cpSync(join(ROOT, "src", "types", "novel", "type.yaml"), join(LOCAL_DIR, "types", "saga", "type.yaml"));
+        cpSync(join(ROOT, "src", "themes", "default"), join(LOCAL_DIR, "themes", "ink"), { recursive: true });
+
+        const snapshot = await loadProjectSnapshot(LOCAL_DIR);
+        const book = snapshot.book!;
+
+        expect(book.cover).toBe("assets/cover.png");
+        expect(book.theme).toEqual({ name: "ink", source: "project" });
+        expect(book.printPreset).toMatchObject({ name: "tiny", source: "project", settings: { name: "tiny", width: 100, pageNumbers: true } });
+        expect(book.buildFormats).toEqual(["html", "zine"]);
+        expect(book.plugins.filter((plugin) => plugin.source === "project")).toEqual([
+            { kind: "type", name: "saga", source: "project", active: true },
+            { kind: "format", name: "zine", source: "project", active: true },
+            { kind: "preset", name: "tiny", source: "project", active: true },
+            { kind: "theme", name: "ink", source: "project", active: true },
+        ]);
+        expect(book.plugins.filter((plugin) => plugin.active).map((plugin) => plugin.name)).toEqual(["saga", "html", "zine", "tiny", "ink"]);
+
+        writeFileSync(join(LOCAL_DIR, "config.yaml"), `${readFileSync(join(LOCAL_DIR, "config.yaml"), "utf-8")}cover: art/front.svg\n`, "utf-8");
+        writeFiles(LOCAL_DIR, { "art/front.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\"/>" });
+        expect((await loadProjectSnapshot(LOCAL_DIR)).book?.cover).toBe("art/front.svg");
+        expectJsonRoundTrip(snapshot);
+    });
+
+    it("lists the translations of a project and, inside one, the project it translates", { timeout: 120_000 }, async () => {
+        const before = await loadProjectSnapshot(TRANSLATED_DIR);
+        const sourceLanguage = before.project.language;
+        const target = sourceLanguage === "en" ? "it" : "en";
+
+        expect(before.translations).toEqual([]);
+        expect(before.translationOf).toBeNull();
+        expect(before.navigation.map((item) => item.kind)).not.toContain("translations");
+
+        run(`${CLI} translate init --to ${target}`, TRANSLATED_DIR);
+        const chapter = before.chapters.find((item) => item.number > 0)!;
+        writeFileSync(join(TRANSLATED_DIR, chapter.path), `${readFileSync(join(TRANSLATED_DIR, chapter.path), "utf-8")}\nA new line.\n`, "utf-8");
+
+        const snapshot = await loadProjectSnapshot(TRANSLATED_DIR);
+        const files = before.chapters.length;
+
+        expect(snapshot.translations).toEqual([{
+            directory: `translations/${target}`,
+            language: target,
+            files: { total: files, translated: 0, untranslated: files - 1, outdated: 1, missingSource: 0 },
+            items: before.chapters.map((item) => ({
+                path: item.path,
+                status: item.path === chapter.path ? "outdated" : "untranslated",
+                title: item.title || item.path.slice(item.path.lastIndexOf("/") + 1, -3),
+            })),
+            glossary: { total: expect.any(Number), translated: 0 },
+        }]);
+        expect(snapshot.translations[0].glossary!.total).toBeGreaterThan(0);
+        expect(snapshot.navigation.map((item) => item.id).slice(-3)).toEqual(["statistics", "translations", "builds"]);
+        expect(snapshot.navigation.find((item) => item.kind === "translations")).toEqual({
+            id: "translations", kind: "translations", label: "Translations", icon: "language", count: 1,
+        });
+        expectJsonRoundTrip(snapshot);
+
+        const translation = await loadProjectSnapshot(join(TRANSLATED_DIR, "translations", target));
+        expect(translation.translationOf).toEqual({ sourceProject: "../../", sourceLanguage, targetLanguage: target });
+        expect(translation.translations).toEqual([]);
+        expect(translation.navigation.find((item) => item.kind === "translations")?.count).toBe(0);
+        expectJsonRoundTrip(translation);
+    });
+
+    it("places the book right after the overview when there is no plan", async () => {
+        const counts: NavigationCounts = {
+            documents: 0, chapters: 1, outlineChapters: 0, timelineEvents: 0, collections: [], notes: 0, issues: 0, builds: 0,
+            book: true, translations: 2, isTranslation: false,
+        };
+        const navigation = buildNavigation(await loadType("essay"), counts);
+
+        expect(navigation.map((item) => item.id)).toEqual(["overview", "book", "manuscript", "notes", "problems", "statistics", "translations", "builds"]);
+        expect(buildNavigation(await loadType("essay"), { ...counts, book: false, translations: 0 }).map((item) => item.id))
+            .toEqual(["overview", "manuscript", "notes", "problems", "statistics", "builds"]);
     });
 
     it("throws only when there is no config.yaml", async () => {

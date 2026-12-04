@@ -47,12 +47,14 @@
     },
     "overview": "Panoramica",
     "plan": "Piano",
+    "book": "Libro",
     "manuscript": "Manoscritto",
     "outline": "Scaletta",
     "timeline": "Cronologia",
     "notes": "Note",
     "problems": "Problemi",
     "statistics": "Statistiche",
+    "translations": "Traduzioni",
     "builds": "Generazioni"
   },
   "projectType": {

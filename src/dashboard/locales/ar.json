@@ -59,12 +59,14 @@
     },
     "overview": "نظرة عامة",
     "plan": "الخطة",
+    "book": "الكتاب",
     "manuscript": "المخطوطة",
     "outline": "المخطط",
     "timeline": "الخط الزمني",
     "notes": "الملاحظات",
     "problems": "المشكلات",
     "statistics": "الإحصاءات",
+    "translations": "الترجمات",
     "builds": "عمليات البناء"
   },
   "projectType": {

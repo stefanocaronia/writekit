@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
+import { dashboardEditor } from "../project/parse.js";
 import type { ProjectSnapshot } from "../snapshot/index.js";
 import { loadDashboardTranslations } from "./translations.js";
 
@@ -7,7 +8,10 @@ export interface DashboardPageOptions
 {
     /** True when a server will push updates; false for the static copy written by `wk build`. */
     live: boolean;
-    /** The project folder: its `locales/dashboard.<code>.json` files improve or add translations. */
+    /**
+     * The project folder: its `locales/dashboard.<code>.json` files improve or add translations. On a live page it is also written
+     * on `<html>`, with the editor of `dashboard.editor`, for the "open in editor" links; the static copy never carries it.
+     */
     projectDir?: string;
 }
 
@@ -24,7 +28,7 @@ export async function renderDashboardPage(snapshot: ProjectSnapshot, options: Da
 
     return [
         "<!doctype html>",
-        `<html lang="en" data-live="${options.live ? "true" : "false"}">`,
+        `<html lang="en" data-live="${options.live ? "true" : "false"}"${editorAttributes(snapshot, options)}>`,
         "<head>",
         "<meta charset=\"utf-8\">",
         "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
@@ -40,6 +44,16 @@ export async function renderDashboardPage(snapshot: ProjectSnapshot, options: Da
         "</html>",
         "",
     ].join("\n");
+}
+
+/** `data-project-dir` and `data-editor` on a live page with a project folder; nothing on the static copy, which may be shared. */
+function editorAttributes(snapshot: ProjectSnapshot, options: DashboardPageOptions): string
+{
+    if (!options.live || !options.projectDir) {
+        return "";
+    }
+
+    return ` data-project-dir="${escapeHtml(options.projectDir)}" data-editor="${dashboardEditor(snapshot.book?.config)}"`;
 }
 
 /** The built UI next to this compiled file: dist/dashboard/ui/app.js and app.css. */

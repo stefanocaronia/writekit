@@ -39,6 +39,7 @@ export const configSchema: Schema = {
     license: { type: "string" },
     license_url: { type: "string" },
     copyright: { type: "string" },
+    dashboard: { type: "object" },
 };
 
 export const styleSchema: Schema = {

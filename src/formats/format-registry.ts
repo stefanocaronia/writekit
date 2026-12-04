@@ -294,10 +294,15 @@ export async function resolveConfiguredFormats(projectDir: string, configured: u
 }
 
 export async function hasFormat(name: string, projectDir?: string): Promise<boolean> {
-    if (name in builtinPlugins) return true;
-    if (!projectDir) return false;
-    if ((await resolveLocalFormatFile(projectDir, name)) !== null) return true;
-    return (await findInstalledPluginPackage("format", name, projectDir)) !== null;
+    return (await formatSource(name, projectDir)) !== null;
+}
+
+/** Where the format `name` comes from, in the order `resolveFormatPlugin` looks; null when it is unknown. */
+export async function formatSource(name: string, projectDir?: string): Promise<"builtin" | "local" | "package" | null> {
+    if (name in builtinPlugins) return "builtin";
+    if (!projectDir) return null;
+    if ((await resolveLocalFormatFile(projectDir, name)) !== null) return "local";
+    return (await findInstalledPluginPackage("format", name, projectDir)) !== null ? "package" : null;
 }
 
 export async function resolveFormatPlugin(name: string, projectDir?: string): Promise<FormatPlugin | null> {

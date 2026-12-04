@@ -7,6 +7,7 @@ import { renderDashboardPage } from "../page.js";
 import { BookPreview } from "./book-preview.js";
 import { sendBuildFile } from "./build-files.js";
 import { BuildRunner } from "./build-runner.js";
+import { sendCoverFile } from "./cover-file.js";
 import { SnapshotFeed } from "./snapshot-feed.js";
 
 export interface DashboardServer
@@ -36,6 +37,7 @@ const extraPortsToTry = 20;
 const localesFolder = "locales";
 const buildFilesPrefix = "/files/build/";
 const previewEvent = "preview";
+const buildEvent = "build";
 
 /** The book is the author's own content, but in the dashboard's origin it must never run script or load anything. */
 const bookSecurityPolicy = "sandbox; default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:";
@@ -44,13 +46,13 @@ type RouteHandler = (request: IncomingMessage, response: ServerResponse) => Prom
 
 /**
  * Serves the live dashboard of one project on 127.0.0.1, read-only: the page, its snapshot as JSON and as an event stream,
- * the book's preview rendered in memory, the build outputs, refresh and build.
+ * the book's preview rendered in memory, the build outputs, the cover image, refresh and build.
  */
 export async function startDashboardServer(projectDir: string, options: DashboardServerOptions): Promise<DashboardServer>
 {
     const absoluteProjectDir = resolve(projectDir);
     const feed = new SnapshotFeed(absoluteProjectDir);
-    const builds = new BuildRunner(absoluteProjectDir, () => feed.refresh());
+    const builds = new BuildRunner(absoluteProjectDir, () => feed.refresh(), (status) => feed.publish(buildEvent, status));
     const preview = new BookPreview(absoluteProjectDir, (version) => feed.publish(previewEvent, { version }));
 
     feed.publish(previewEvent, { version: preview.version });
@@ -86,6 +88,13 @@ export async function startDashboardServer(projectDir: string, options: Dashboar
                 const name = buildFileName(request);
 
                 if (name === null || !(await sendBuildFile(absoluteProjectDir, name, response, bookSecurityPolicy))) {
+                    send(response, 404, "text/plain; charset=utf-8", "Not found.");
+                }
+            },
+        },
+        "/files/cover": {
+            GET: async (_request, response) => {
+                if (!(await sendCoverFile(absoluteProjectDir, (await feed.current()).book?.cover, response))) {
                     send(response, 404, "text/plain; charset=utf-8", "Not found.");
                 }
             },

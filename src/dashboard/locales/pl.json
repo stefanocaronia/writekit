@@ -51,12 +51,14 @@
     },
     "overview": "Przegląd",
     "plan": "Plan",
+    "book": "Książka",
     "manuscript": "Rękopis",
     "outline": "Konspekt",
     "timeline": "Oś czasu",
     "notes": "Notatki",
     "problems": "Problemy",
     "statistics": "Statystyki",
+    "translations": "Tłumaczenia",
     "builds": "Kompilacje"
   },
   "projectType": {

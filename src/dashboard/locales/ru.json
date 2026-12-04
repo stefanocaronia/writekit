@@ -51,12 +51,14 @@
     },
     "overview": "Обзор",
     "plan": "План",
+    "book": "Книга",
     "manuscript": "Рукопись",
     "outline": "План",
     "timeline": "Хронология",
     "notes": "Заметки",
     "problems": "Проблемы",
     "statistics": "Статистика",
+    "translations": "Переводы",
     "builds": "Сборки"
   },
   "projectType": {

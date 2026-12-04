@@ -1,4 +1,4 @@
-import { readFile } from "node:fs/promises";
+import { readFile, stat } from "node:fs/promises";
 import { basename, join } from "node:path";
 import { parseDocument } from "yaml";
 import { fileExists } from "../support/fs-utils.js";
@@ -16,7 +16,10 @@ import { loadTimeline, eventChapterNumber, type TimelineEvent } from "../project
 import { loadPlanningDocuments, type PlanningDocument } from "../project/planning-documents.js";
 import { loadCollections, type Collection } from "../project/collections.js";
 import { loadBuildOutputs, type BuildOutput } from "../project/build-outputs.js";
+import { loadReferenceMaterial, type ProjectFile } from "../project/reference-material.js";
+import { loadTranslations, loadTranslationSource, type TranslationProgress, type TranslationSource } from "../project/translation-progress.js";
 import { chapterAnchor } from "../formats/html.js";
+import { loadBookDetails, type BookDetails, type BookExtension } from "../formats/book-details.js";
 import { buildNavigation, type NavigationItem } from "./navigation.js";
 
 export { loadOutlineChapters, type OutlineChapter } from "../project/outline.js";
@@ -34,6 +37,20 @@ export {
 export { loadBuildOutputs, type BuildOutput } from "../project/build-outputs.js";
 export { buildNavigation, type NavigationItem, type NavigationKind, type NavigationCounts } from "./navigation.js";
 export { compareWithLastBuild, type BuildChanges, type ChangedChapter, type UpdatedChapter } from "../project/changelog.js";
+export { loadReferenceMaterial } from "../project/reference-material.js";
+export { loadTranslations, loadTranslationSource } from "../project/translation-progress.js";
+export { loadBookDetails } from "../formats/book-details.js";
+
+/** A file listed by the snapshot but not read, such as the reference material. */
+export type SnapshotFile = ProjectFile;
+/** How the book is set up: config, cover, typography, theme, print preset, formats and the extensions available. */
+export type SnapshotBook = BookDetails;
+/** A type, format, preset or theme available to the project. */
+export type SnapshotPlugin = BookExtension;
+/** A translation project inside `translations/` and its progress. */
+export type SnapshotTranslation = TranslationProgress;
+/** The project this one translates, when it is a translation. */
+export type SnapshotTranslationSource = TranslationSource;
 
 export interface SnapshotChapter extends ChapterStats {
     pov?: string;
@@ -63,6 +80,9 @@ export interface SnapshotNote {
     path: string;
     title: string;
     words: number;
+    /** The Markdown under any frontmatter. */
+    body: string;
+    modifiedAt: string;
 }
 
 export interface SnapshotProject {
@@ -91,6 +111,14 @@ export interface ProjectSnapshot {
     collections: Collection[];
     timeline: SnapshotTimelineEvent[];
     notes: SnapshotNote[];
+    /** The files directly inside reference/, listed only; empty when the type has no such folder. */
+    reference: SnapshotFile[];
+    /** Null when config.yaml cannot be read. */
+    book: SnapshotBook | null;
+    /** The translation projects inside translations/. */
+    translations: SnapshotTranslation[];
+    /** Set when this project is itself a translation (it has translation.yaml). */
+    translationOf: SnapshotTranslationSource | null;
     stats: ProjectStats | null;
     check: { errors: number; warnings: number; issues: CheckIssue[] };
     builds: BuildOutput[];
@@ -126,6 +154,9 @@ export async function loadProjectSnapshot(projectDir: string): Promise<ProjectSn
     const documents = await attempt(() => loadPlanningDocuments(projectDir, typeDef), []);
     const notes = await attempt(() => loadNotes(projectDir), []);
     const builds = await attempt(() => loadBuildOutputs(projectDir, chapters), []);
+    const book = await attempt(() => loadBookDetails(projectDir), null);
+    const translations = await attempt(() => loadTranslations(projectDir), []);
+    const translationOf = await attempt(() => loadTranslationSource(projectDir), null);
 
     return {
         generatedAt: new Date().toISOString(),
@@ -140,6 +171,9 @@ export async function loadProjectSnapshot(projectDir: string): Promise<ProjectSn
             notes: notes.length,
             issues: check.issues.length,
             builds: builds.length,
+            book: book !== null,
+            translations: translations.length,
+            isTranslation: translationOf !== null,
         }),
         documents,
         chapters: await attempt(() => snapshotChapters(projectDir, chapters, check.issues), []),
@@ -147,6 +181,10 @@ export async function loadProjectSnapshot(projectDir: string): Promise<ProjectSn
         collections,
         timeline,
         notes,
+        reference: await attempt(() => loadReferenceMaterial(projectDir, typeDef), []),
+        book,
+        translations,
+        translationOf,
         stats: await attempt(() => computeStats(projectDir), null),
         check,
         builds,
@@ -271,7 +309,7 @@ async function snapshotChapters(projectDir: string, chapters: Chapter[], issues:
     return snapshotChapters;
 }
 
-/** The `.md` files of `notes/`, titled by their first `# ` heading or their file name. */
+/** The `.md` files of `notes/` with their Markdown, titled by their first `# ` heading or their file name. */
 async function loadNotes(projectDir: string): Promise<SnapshotNote[]> {
     const notes: SnapshotNote[] = [];
 
@@ -283,6 +321,8 @@ async function loadNotes(projectDir: string): Promise<SnapshotNote[]> {
             path,
             title: heading ? heading[1].trim() : basename(file, ".md"),
             words: countWords(body),
+            body,
+            modifiedAt: (await stat(join(projectDir, path))).mtime.toISOString(),
         });
     }
 

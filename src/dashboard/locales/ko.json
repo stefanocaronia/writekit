@@ -39,12 +39,14 @@
     },
     "overview": "개요",
     "plan": "계획",
+    "book": "책",
     "manuscript": "원고",
     "outline": "아웃라인",
     "timeline": "타임라인",
     "notes": "메모",
     "problems": "문제",
     "statistics": "통계",
+    "translations": "번역",
     "builds": "빌드"
   },
   "projectType": {

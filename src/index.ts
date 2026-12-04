@@ -35,7 +35,15 @@ export { computeStats } from "./project/stats.js";
 export type { ProjectStats, ChapterStats, DraftStats } from "./project/stats.js";
 
 // Project snapshot (read-only view of a whole project)
-export { loadProjectSnapshot, loadCollections, loadPlanningDocuments } from "./snapshot/index.js";
+export {
+    loadProjectSnapshot,
+    loadCollections,
+    loadPlanningDocuments,
+    loadReferenceMaterial,
+    loadBookDetails,
+    loadTranslations,
+    loadTranslationSource,
+} from "./snapshot/index.js";
 export type {
     ProjectSnapshot,
     SnapshotProject,
@@ -43,6 +51,11 @@ export type {
     SnapshotOutlineChapter,
     SnapshotNote,
     SnapshotTimelineEvent,
+    SnapshotFile,
+    SnapshotBook,
+    SnapshotPlugin,
+    SnapshotTranslation,
+    SnapshotTranslationSource,
     OutlineChapter,
     TimelineEvent,
     PlanningDocument,
@@ -67,6 +80,8 @@ export {
     loadGlossary,
     extractGlossary,
     getTranslationStatus,
+    countTranslationStatuses,
+    glossaryProgress,
     verifyTranslation,
     syncTranslation,
     scaffoldManuscript,
@@ -78,6 +93,7 @@ export type {
     TranslationGlossary,
     GlossaryEntry,
     FileStatus,
+    GlossaryProgress,
     VerifyIssue,
     SyncResult,
 } from "./project/translation.js";

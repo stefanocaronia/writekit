@@ -526,6 +526,13 @@ Other fields (subtitle, genre, ISBN, publisher, etc.) are optional and used in t
 
 If you place a `cover.jpg` or `cover.png` in the `assets/` folder, it will automatically appear in all output formats. You can also set `cover: path/to/image` in config.yaml.
 
+The live dashboard (`wk dashboard`) links each file to your editor. Choose which one with `dashboard.editor`: `vscode` (the default), `cursor`, or `none` for no links. `wk check` warns about any other value.
+
+```yaml
+dashboard:
+  editor: cursor
+```
+
 ### Print presets
 
 The optional `print_preset` field in config.yaml controls page size, margins, and print layout features:
@@ -729,6 +736,8 @@ const { warnings, errors } = await checkProject("./my-novel");
 ```
 
 `loadProjectSnapshot` reads a whole project into one JSON-serialisable object, without writing anything: project details, the planning documents (synopsis, plot, style and the other files the type declares, each with its state: written, still the sample, missing or invalid), chapters, outline, the type's collections (characters, locations, arguments… with their references and where they appear), timeline, notes, statistics, `wk check` issues, build outputs and the changes since the last build. A broken project still gives a snapshot, with the problems in `check`.
+
+The snapshot also carries each note's Markdown, the files of `reference/` (listed, not read), the book's setup (`book`: config, cover, typography, theme, print preset, build formats and every type, format, preset and theme available, the active ones marked) and the translations (`translations` inside `translations/`, `translationOf` when the project is itself one). Their loaders are exported too: `loadBookDetails`, `loadReferenceMaterial`, `loadTranslations`, `loadTranslationSource`.
 
 ```js
 import { loadProjectSnapshot } from "writekit";

@@ -1,7 +1,7 @@
 import { readdir, readFile, stat } from "node:fs/promises";
 import { join, extname } from "node:path";
 import { fileExists, dirExists } from "../support/fs-utils.js";
-import { SECTION_FILE_MAP, loadChapters, parseFrontmatter, type BookConfig } from "../project/parse.js";
+import { DASHBOARD_EDITORS, SECTION_FILE_MAP, loadChapters, parseFrontmatter, type BookConfig } from "../project/parse.js";
 import { parse as parseYaml, YAMLParseError } from "yaml";
 import { listThemes } from "../support/theme.js";
 import { supportedLanguages } from "../support/i18n.js";
@@ -343,6 +343,27 @@ function validateFormatOptions(data: unknown): ValidationIssue[] {
     return issues;
 }
 
+/** `dashboard:` in config.yaml: only `editor`, one of `DASHBOARD_EDITORS`. Its type as a whole is checked by the config schema. */
+function validateDashboardSettings(data: unknown): ValidationIssue[] {
+    if (!isPlainObject(data)) return [];
+
+    const issues: ValidationIssue[] = [];
+    for (const key of Object.keys(data)) {
+        if (key !== "editor") {
+            issues.push(issue("warning", "config.dashboard.unknown", "config", "config.yaml",
+                `config.yaml: dashboard.${key} is unknown — the only dashboard setting is editor`));
+        }
+    }
+
+    const editor = data.editor;
+    if (editor !== undefined && !(DASHBOARD_EDITORS as readonly unknown[]).includes(editor)) {
+        issues.push(issue("warning", "config.dashboard.editor", "config", "config.yaml",
+            `config.yaml: dashboard.editor "${String(editor)}" is not supported — use one of: ${DASHBOARD_EDITORS.join(", ")}. The dashboard uses ${DASHBOARD_EDITORS[0]} meanwhile.`));
+    }
+
+    return issues;
+}
+
 export async function checkProject(projectDir: string): Promise<CheckResult> {
     const issues: ValidationIssue[] = [];
 
@@ -421,6 +442,7 @@ export async function checkProject(projectDir: string): Promise<CheckResult> {
             issues.push(...validateLayoutOverrides(data.layout));
             issues.push(...validateTypeOptions(data.type_options));
             issues.push(...validateFormatOptions(data.format_options));
+            issues.push(...validateDashboardSettings(data.dashboard));
             resolvedTypeOptions = resolveTypeOptions(data as unknown as BookConfig);
 
             if (typePlugin?.configSchema && isPlainObject(data.type_options)) {

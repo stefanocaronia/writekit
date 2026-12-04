@@ -43,12 +43,14 @@
     },
     "overview": "Genel bakış",
     "plan": "Plan",
+    "book": "Kitap",
     "manuscript": "Metin",
     "outline": "Plan",
     "timeline": "Zaman çizelgesi",
     "notes": "Notlar",
     "problems": "Sorunlar",
     "statistics": "İstatistikler",
+    "translations": "Çeviriler",
     "builds": "Derlemeler"
   },
   "projectType": {

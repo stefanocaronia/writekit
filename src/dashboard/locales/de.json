@@ -43,12 +43,14 @@
     },
     "overview": "Übersicht",
     "plan": "Planung",
+    "book": "Buch",
     "manuscript": "Manuskript",
     "outline": "Gliederung",
     "timeline": "Zeitleiste",
     "notes": "Notizen",
     "problems": "Probleme",
     "statistics": "Statistik",
+    "translations": "Übersetzungen",
     "builds": "Builds"
   },
   "projectType": {

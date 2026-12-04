@@ -9,6 +9,7 @@ import { Placeholder } from "../src/dashboard/ui/screens/placeholder/index.ts";
 import { Sidebar, navigationGroups, parseRoute, routeHref } from "../src/dashboard/ui/navigation/index.ts";
 import { formatReadingTime, formatRelativeTime, initials, formatWordDelta, formatAxisValue, languageName, projectTitle } from "../src/dashboard/ui/format/index.ts";
 import { iconName } from "../src/dashboard/ui/components/index.ts";
+import { editorLinkFor } from "../src/dashboard/ui/data/index.ts";
 import { emptySnapshot, novelSnapshot } from "./fixtures/dashboard-snapshots";
 import { english, inLanguage } from "./fixtures/dashboard-translations";
 
@@ -367,5 +368,47 @@ describe("dashboard pure functions", () => {
         expect(languageName("en", "it")).toBe("inglese");
         expect(languageName("", "en")).toBe("");
         expect(projectTitle(emptySnapshot.project, english)).toBe("Untitled project");
+    });
+});
+
+describe("dashboard links to the editor", () => {
+    const windows = { live: true, projectDir: "C:\\Users\\Ann Lee\\My Novel", editor: "vscode" };
+    const posix = { live: true, projectDir: "/home/ann/my novel/", editor: "cursor" };
+
+    it("opens a file of a Windows project in VS Code, keeping the drive letter and encoding each segment", () => {
+        expect(editorLinkFor(windows, "manuscript/01-arrival.md", 12)).toBe("vscode://file/C:/Users/Ann%20Lee/My%20Novel/manuscript/01-arrival.md:12");
+        expect(editorLinkFor(windows, "notes/idée #1.md")).toBe("vscode://file/C:/Users/Ann%20Lee/My%20Novel/notes/id%C3%A9e%20%231.md");
+    });
+
+    it("opens a file of a POSIX project in Cursor", () => {
+        expect(editorLinkFor(posix, "characters/mara.md", 3)).toBe("cursor://file/home/ann/my%20novel/characters/mara.md:3");
+        expect(editorLinkFor(posix, "characters/mara.md", 0)).toBe("cursor://file/home/ann/my%20novel/characters/mara.md");
+    });
+
+    it("gives no link on the static copy, with the editor none or without the project folder", () => {
+        expect(editorLinkFor({ ...windows, live: false }, "config.yaml")).toBeNull();
+        expect(editorLinkFor({ ...windows, editor: "none" }, "config.yaml")).toBeNull();
+        expect(editorLinkFor({ ...windows, editor: "notepad" }, "config.yaml")).toBeNull();
+        expect(editorLinkFor({ ...windows, projectDir: undefined }, "config.yaml")).toBeNull();
+    });
+});
+
+describe("dashboard book and translations routes", () => {
+    it("routes the book and the translations to their own kinds, in the project and output groups", () => {
+        expect(parseRoute("#/book")).toEqual({ kind: "book" });
+        expect(parseRoute("#/translations")).toEqual({ kind: "translations" });
+
+        const navigation = [
+            { id: "overview", kind: "overview", label: "Overview", icon: "overview" },
+            { id: "book", kind: "book", label: "Book", icon: "novel" },
+            { id: "statistics", kind: "statistics", label: "Statistics", icon: "statistics" },
+            { id: "translations", kind: "translations", label: "Translations", icon: "language", count: 1 },
+            { id: "builds", kind: "builds", label: "Builds", icon: "builds", count: 0 },
+        ] as const;
+        expect(navigationGroups([...navigation]).map((group) => [group.id, group.items.map((item) => item.id)])).toEqual([
+            ["project", ["overview", "book"]],
+            ["quality", ["statistics"]],
+            ["output", ["translations", "builds"]],
+        ]);
     });
 });

@@ -11,7 +11,7 @@ export interface Route
 }
 
 const DEFAULT_ROUTE: Route = { kind: "overview" };
-const KINDS: NavigationKind[] = ["overview", "plan", "manuscript", "outline", "timeline", "collection", "notes", "problems", "statistics", "builds"];
+const KINDS: NavigationKind[] = ["overview", "plan", "book", "manuscript", "outline", "timeline", "collection", "notes", "problems", "statistics", "translations", "builds"];
 
 /**
  * The route of a location hash: `#/problems`, `#/collection/characters`, `#/collection/characters/mara-voss`,

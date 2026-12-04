@@ -1,12 +1,13 @@
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { execSync } from "node:child_process";
-import { mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { ProjectSnapshot } from "../src/snapshot/index";
 // The built package: the page inlines dist/dashboard/ui/app.js and app.css, found next to the compiled page.
 import { renderDashboardPage } from "../dist/dashboard/index.js";
 import { loadProjectSnapshot } from "../dist/snapshot/index.js";
 import { supportedLanguages } from "../dist/support/i18n.js";
+import { checkProject } from "../dist/check/index.js";
 
 const ROOT = process.cwd();
 const CLI = `node ${join(ROOT, "dist", "cli.js")}`;
@@ -95,6 +96,50 @@ describe("renderDashboardPage", () => {
         expect(html).not.toContain(String.fromCharCode(0x2028));
         expect(html).toContain("\\u2028");
         expect(embeddedSnapshot(html).project.subtitle).toBe(separators);
+    });
+
+    it("carries the project folder and the editor on a live page, for the open-in-editor links", async () => {
+        const html = await renderDashboardPage(snapshot, { live: true, projectDir: PROJECT_DIR });
+
+        expect(html).toContain(`<html lang="en" data-live="true" data-project-dir="${PROJECT_DIR}" data-editor="vscode">`);
+    });
+
+    it("never puts the project folder in the static copy, which may be shared", async () => {
+        const html = await renderDashboardPage(snapshot, { live: false, projectDir: PROJECT_DIR });
+
+        expect(html).toContain("<html lang=\"en\" data-live=\"false\">");
+        expect(html).not.toContain("data-project-dir");
+        expect(html).not.toContain("data-editor");
+
+        for (const folder of [PROJECT_DIR, PROJECT_DIR.replace(/\\/g, "/"), JSON.stringify(PROJECT_DIR).slice(1, -1), SANDBOX, SANDBOX.replace(/\\/g, "/")]) {
+            expect(html).not.toContain(folder);
+        }
+    });
+
+    it("takes the editor from dashboard.editor and warns about one it does not know", async () => {
+        const config = join(PROJECT_DIR, "config.yaml");
+        const original = readFileSync(config, "utf-8");
+
+        try {
+            writeFileSync(config, `${original}\ndashboard:\n  editor: cursor\n`, "utf-8");
+            const cursor = await renderDashboardPage(await loadProjectSnapshot(PROJECT_DIR), { live: true, projectDir: PROJECT_DIR });
+            expect(cursor).toContain("data-editor=\"cursor\"");
+            expect((await checkProject(PROJECT_DIR)).issues.filter((issue) => issue.code.startsWith("config.dashboard"))).toEqual([]);
+
+            writeFileSync(config, `${original}\ndashboard:\n  editor: notepad\n  theme: dark\n`, "utf-8");
+            const unknown = await renderDashboardPage(await loadProjectSnapshot(PROJECT_DIR), { live: true, projectDir: PROJECT_DIR });
+            expect(unknown).toContain("data-editor=\"vscode\"");
+
+            const issues = (await checkProject(PROJECT_DIR)).issues.filter((issue) => issue.code.startsWith("config.dashboard"));
+            expect(issues).toEqual([
+                expect.objectContaining({ level: "warning", code: "config.dashboard.unknown", file: "config.yaml" }),
+                expect.objectContaining({ level: "warning", code: "config.dashboard.editor", file: "config.yaml" }),
+            ]);
+            expect(issues[1].message).toContain("\"notepad\"");
+            expect(issues[1].message).toContain("vscode, cursor, none");
+        } finally {
+            writeFileSync(config, original, "utf-8");
+        }
     });
 
     it("embeds every language writekit ships, named in itself", async () => {

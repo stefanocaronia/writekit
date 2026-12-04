@@ -39,12 +39,14 @@
     },
     "overview": "概要",
     "plan": "構想",
+    "book": "本",
     "manuscript": "原稿",
     "outline": "プロット",
     "timeline": "タイムライン",
     "notes": "メモ",
     "problems": "問題",
     "statistics": "統計",
+    "translations": "翻訳",
     "builds": "ビルド"
   },
   "projectType": {

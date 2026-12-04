@@ -282,6 +282,17 @@ describe("dashboard server", () => {
         }
     }, 20_000);
 
+    it("sends a new client no build status before any build ran", async () => {
+        const stream = await openEventStream(port);
+
+        try {
+            expect((await stream.next()).event).toBe("message");
+            await expect(stream.nextOf("build", 1_500)).rejects.toThrow("in time");
+        } finally {
+            stream.close();
+        }
+    });
+
     it("runs one build at a time and pushes the snapshot when it ends", async () => {
         const stream = await openEventStream(port);
         const post = { host: `localhost:${port}`, origin: `http://127.0.0.1:${port}` };
@@ -306,6 +317,76 @@ describe("dashboard server", () => {
             stream.close();
         }
     }, 90_000);
+
+    it("publishes the build's status around POST /api/build and gives a new client the last one after the snapshot", async () => {
+        const stream = await openEventStream(port);
+        const post = { host: `localhost:${port}`, origin: `http://localhost:${port}` };
+
+        try {
+            expect((await stream.next()).event).toBe("message");
+            const previous = JSON.parse((await stream.nextOf("build")).data) as Record<string, unknown>;
+            expect(previous).toMatchObject({ state: "succeeded", exitCode: 0 });
+
+            expect((await send(port, "POST", "/api/build", post)).status).toBe(202);
+            const running = JSON.parse((await stream.nextOf("build")).data) as Record<string, unknown>;
+            expect(running).toEqual({ state: "running", startedAt: expect.any(String) });
+
+            const finished = JSON.parse((await stream.nextOf("build", 60_000)).data) as { state: string; startedAt: string; finishedAt: string; exitCode: number; output: string };
+            expect(finished).toMatchObject({ state: "succeeded", startedAt: running.startedAt, exitCode: 0 });
+            expect(Date.parse(finished.finishedAt)).toBeGreaterThanOrEqual(Date.parse(finished.startedAt));
+            expect(finished.output).toContain("Done!");
+            expect(finished.output).not.toContain("\x1b");
+            expect(finished.output.length).toBeLessThanOrEqual(4_000);
+        } finally {
+            stream.close();
+        }
+    }, 90_000);
+
+    it("serves the cover image the snapshot names, and 404 without one", async () => {
+        const host = { host: `localhost:${port}` };
+        const post = { host: `localhost:${port}`, origin: `http://localhost:${port}` };
+        const config = join(PROJECT_DIR, "config.yaml");
+        const original = readFileSync(config, "utf-8");
+        const png = join(PROJECT_DIR, "assets", "cover.png");
+        const svg = join(PROJECT_DIR, "assets", "front.svg");
+
+        expect((await send(port, "GET", "/files/cover", host)).status).toBe(404);
+
+        try {
+            mkdirSync(join(PROJECT_DIR, "assets"), { recursive: true });
+            writeFileSync(png, "png bytes", "utf-8");
+            expect((await send(port, "POST", "/api/refresh", post)).status).toBe(204);
+
+            const image = await send(port, "GET", "/files/cover", host);
+            expect(image.status).toBe(200);
+            expect(image.headers["content-type"]).toBe("image/png");
+            expect(image.headers["cache-control"]).toBe("no-store");
+            expect(image.headers["x-content-type-options"]).toBe("nosniff");
+            expect(image.headers["content-security-policy"]).toBeUndefined();
+            expect(image.body).toBe("png bytes");
+            expect((await send(port, "GET", "/files/cover?path=config.yaml", host)).body).toBe("png bytes");
+
+            writeFileSync(svg, "<svg xmlns=\"http://www.w3.org/2000/svg\"/>", "utf-8");
+            writeFileSync(config, original.replace(/^cover:.*$/m, "cover: assets/front.svg"), "utf-8");
+            expect((await send(port, "POST", "/api/refresh", post)).status).toBe(204);
+
+            const drawing = await send(port, "GET", "/files/cover", host);
+            expect(drawing.status).toBe(200);
+            expect(drawing.headers["content-type"]).toBe("image/svg+xml");
+            expect(drawing.headers["content-security-policy"]).toBe("sandbox; default-src 'none'; style-src 'unsafe-inline'");
+
+            writeFileSync(config, original.replace(/^cover:.*$/m, "cover: config.yaml"), "utf-8");
+            expect((await send(port, "POST", "/api/refresh", post)).status).toBe(204);
+            expect((await send(port, "GET", "/files/cover", host)).status).toBe(404);
+        } finally {
+            writeFileSync(config, original, "utf-8");
+            rmSync(png, { force: true });
+            rmSync(svg, { force: true });
+            await send(port, "POST", "/api/refresh", post);
+        }
+
+        expect((await send(port, "GET", "/files/cover", host)).status).toBe(404);
+    });
 
     it("serves a build output by its listed name, with its type, and nothing else from build/", async () => {
         const host = { host: `localhost:${port}` };
@@ -402,7 +483,8 @@ describe("dashboard server", () => {
 
     it("closes, ending the streams and freeing the port", async () => {
         const stream = await openEventStream(port);
-        await stream.nextOf("preview");
+        // The last named events follow the snapshot: the preview's version, then the build's status.
+        await stream.nextOf("build");
 
         await server!.close();
         server = null;
