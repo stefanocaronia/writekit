@@ -1,0 +1,233 @@
+{
+  "common": {
+    "untitledProject": "無題のプロジェクト",
+    "language": "言語",
+    "live": "ライブ · {{time}} に更新",
+    "snapshot": "スナップショット · {{date}}",
+    "disconnected": "ダッシュボードは停止しています。プロジェクトフォルダーで {{command}} を実行すると再開します。",
+    "notFound": "見つかりません",
+    "wordDelta_other": "{{delta}} 語",
+    "readingMinutes": "{{minutes}} 分",
+    "readingHours": "{{hours}} 時間",
+    "readingHoursMinutes": "{{hours}} 時間 {{minutes}} 分"
+  },
+  "level": {
+    "error": "エラー",
+    "warning": "警告"
+  },
+  "navigation": {
+    "label": "プロジェクト",
+    "groups": {
+      "project": "プロジェクト",
+      "world": "世界観",
+      "quality": "品質",
+      "output": "出力"
+    },
+    "overview": "概要",
+    "manuscript": "原稿",
+    "outline": "プロット",
+    "timeline": "タイムライン",
+    "notes": "メモ",
+    "problems": "問題",
+    "statistics": "統計",
+    "builds": "ビルド"
+  },
+  "projectType": {
+    "novel": "小説",
+    "essay": "エッセイ",
+    "paper": "論文",
+    "collection": "作品集"
+  },
+  "collection": {
+    "characters": "登場人物",
+    "world": "場所",
+    "arguments": "論点",
+    "concepts": "概念",
+    "contributors": "寄稿者"
+  },
+  "collectionUnit": {
+    "characters_other": "人の登場人物",
+    "world_other": "か所",
+    "arguments_other": "件の論点",
+    "concepts_other": "件の概念",
+    "contributors_other": "人の寄稿者"
+  },
+  "area": {
+    "structure": "構成",
+    "syntax": "構文",
+    "config": "設定",
+    "frontmatter": "フロントマター",
+    "references": "参照",
+    "timeline": "タイムライン",
+    "drafts": "稿",
+    "text": "テキスト",
+    "plugins": "プラグイン",
+    "other": "その他"
+  },
+  "overview": {
+    "theme": "テーマ {{theme}}",
+    "preset": "プリセット {{preset}}",
+    "by": "著者: {{authors}}",
+    "buildAll": "すべてビルド",
+    "building": "ビルド中…",
+    "keyFigures": "主な数値",
+    "words": {
+      "label": "語数",
+      "readingTime": "読了時間 {{time}}",
+      "unavailable": "統計を取得できません"
+    },
+    "chapters": {
+      "label": "執筆済みの章",
+      "ofOutlined_other": "/ プロット {{count}} 章",
+      "unit_other": "章"
+    },
+    "drafts": {
+      "label": "稿の管理",
+      "notUsed": "未使用",
+      "noDraftNumbers": "稿番号のある章はありません",
+      "ofChapters_other": "/ 全 {{count}} 章",
+      "latest": "最新は第{{draft}}稿",
+      "average": "平均 {{average}}"
+    },
+    "world": {
+      "label": "世界観",
+      "entries": "{{count}} {{collection}}",
+      "timelineEvents_other": "タイムラインの出来事 {{count}} 件"
+    },
+    "problems": {
+      "none": "問題なし",
+      "nothingFound": "wk check で修正が必要な点は見つかりませんでした",
+      "errors_other": "件のエラー",
+      "warnings_other": "警告 {{count}} 件 · すべて表示",
+      "viewAll": "すべて表示（{{count}}）",
+      "nothingToFix": "修正が必要な点はありません"
+    },
+    "chart": {
+      "title": "章の長さ",
+      "empty": "まだ章がありません",
+      "average": "平均 {{words}}",
+      "draft": "第{{draft}}稿",
+      "draftRange": "第{{from}}–{{to}}稿",
+      "notTracked": "稿番号なし",
+      "description": "章ごとの語数（第{{first}}章〜第{{last}}章）。最長は第{{longest}}章で {{longestWords}} 語、最短は第{{shortest}}章で {{shortestWords}} 語。平均 {{average}} 語。",
+      "wellBalanced": "バランス良好",
+      "somewhatUneven": "ややばらつきあり",
+      "veryUneven": "ばらつきが大きい",
+      "balance": "{{verdict}} — ばらつき {{variation}}。",
+      "longest_other": "最長は第{{chapter}}章です（{{count}} 語）。"
+    },
+    "changes": {
+      "title": "前回のビルド以降",
+      "noBuild": "まだビルドしていません",
+      "nothingChanged": "前回のビルドから変更はありません",
+      "added": "追加",
+      "removed": "削除",
+      "modified": "変更",
+      "more_other": "ほか {{count}} 件",
+      "comparedWith": "{{date}} のビルドとの比較"
+    },
+    "mostPresent": {
+      "title": "登場が多い順 · {{collection}}",
+      "chapters": "{{count}}章"
+    },
+    "output": {
+      "title": "出力",
+      "nothingBuilt": "まだ何もビルドしていません — {{command}} を実行",
+      "upToDate": "最新",
+      "outOfDate": "古い",
+      "behind_other": "{{count}}章遅れ"
+    }
+  },
+  "problems": {
+    "kicker": "品質 · wk check · 最終実行 {{when}}",
+    "copy": "テキストとしてコピー",
+    "copied": "コピーしました",
+    "copyFailed": "コピーできませんでした",
+    "checkAgain": "再チェック",
+    "issues": "問題",
+    "showing": "{{total}} 件中 {{shown}} 件を表示",
+    "noMatch": "この条件に一致する問題はありません。",
+    "summary": "概要",
+    "errors": "エラー",
+    "errorsNote": "正常なビルドを妨げます",
+    "warnings": "警告",
+    "warningsNote": "ビルドは実行できます",
+    "filesAffected": "影響のあるファイル",
+    "filesNote": "問題が 1 件以上あるファイル",
+    "filesClean": "すべてのファイルに問題なし",
+    "cleanAreas": "問題のない領域",
+    "ofAreas": "/ {{total}}",
+    "areasReporting_other": "{{count}} 領域で問題あり",
+    "allClean": "すべての領域で問題なし",
+    "all": "すべて",
+    "filterByLevel": "レベルで絞り込み",
+    "filterByArea": "領域で絞り込み",
+    "byArea": "領域別",
+    "byAreaDescription": "領域別の問題: {{list}}。",
+    "areaIssues_other": "{{area}} {{count}} 件",
+    "everyAreaReports": "すべての領域で問題が報告されています。",
+    "footnote": "警告ではビルドは止まりませんが、エラーでは止まります。",
+    "noProblems": "問題はありません。{{command}} で修正が必要な点は見つかりませんでした。",
+    "run": "{{command}} を実行",
+    "theFile": "このファイル",
+    "theField": "このフィールド"
+  },
+  "placeholder": {
+    "later": "この画面はダッシュボードの今後のバージョンで追加されます。",
+    "noSuchScreen": "このプロジェクトにはこの画面がありません。"
+  },
+  "hints": {
+    "structure": {
+      "file": {
+        "missing": "プロジェクトフォルダーに {{file}} を作成してください。このプロジェクトタイプに必要です。"
+      },
+      "directory": {
+        "missing": "プロジェクトフォルダーにフォルダー {{folder}} を作成してください。このプロジェクトタイプはそこにファイルを置きます。"
+      },
+      "naming": {
+        "manuscript": "章のファイル名は NN-slug.md の形式です。番号を振り直すと順番どおりに名前が変わります。",
+        "outline": "プロットのファイル名は NN.md の形式です。番号を振り直すと順番どおりに名前が変わります。"
+      }
+    },
+    "syntax": {
+      "yaml": {
+        "invalid": "{{line}} 行目の YAML を修正してください。正しく読み込めるまで {{file}} は無視されます。",
+        "invalidNoLine": "YAML を修正してください。正しく読み込めるまで {{file}} は無視されます。"
+      }
+    },
+    "frontmatter": {
+      "missing": "ファイルの先頭に、2 行の --- で囲んだフロントマターを追加してください。",
+      "field": {
+        "missing": "フロントマターに {{field}} を追加してください。",
+        "unknown": "{{field}} を確認してください。入力ミスか、このプロジェクトタイプにないフィールドです。"
+      }
+    },
+    "references": {
+      "missing": "項目を追加するか、既存の項目の正確な名前を使ってください。",
+      "contributor": {
+        "no-sheet": "contributors/ に、この寄稿者のシートを config.yaml と同じ名前で追加してください。"
+      }
+    },
+    "drafts": {
+      "missing": "フロントマターに draft: 1 を追加してください。",
+      "invalid": "draft には整数を指定してください。初稿は 1、第二稿は 2 のようにします。"
+    },
+    "timeline": {
+      "chapter": {
+        "missing": "この出来事はまだ書かれていない章を指しています。そのままでも、別の章を指すように変えてもかまいません。"
+      },
+      "order": "意図どおりなら問題ありません。config.yaml で type_options.timeline.allow_non_linear: true を設定してください。"
+    },
+    "config": {
+      "theme": {
+        "unknown": "config.yaml の theme を、利用できるテーマのいずれかに設定してください。"
+      },
+      "format": {
+        "unknown": "利用できる形式のいずれかを使うか、この形式を追加するプラグインをインストールしてください。"
+      },
+      "preset": {
+        "unknown": "config.yaml の print_preset を、利用できるプリセットのいずれかに設定してください。"
+      }
+    }
+  }
+}

@@ -1,0 +1,267 @@
+{
+  "common": {
+    "untitledProject": "Progetto senza titolo",
+    "language": "Lingua",
+    "live": "In diretta · aggiornato alle {{time}}",
+    "snapshot": "Istantanea · {{date}}",
+    "disconnected": "La dashboard non è più in esecuzione. Esegui {{command}} nella cartella del progetto per riaprirla.",
+    "notFound": "Non trovato",
+    "wordDelta_one": "{{delta}} parola",
+    "wordDelta_many": "{{delta}} di parole",
+    "wordDelta_other": "{{delta}} parole",
+    "readingMinutes": "{{minutes}} min",
+    "readingHours": "{{hours}} h",
+    "readingHoursMinutes": "{{hours}} h {{minutes}} min"
+  },
+  "level": {
+    "error": "ERRORE",
+    "warning": "AVVISO"
+  },
+  "navigation": {
+    "label": "Progetto",
+    "groups": {
+      "project": "Progetto",
+      "world": "Mondo",
+      "quality": "Qualità",
+      "output": "Output"
+    },
+    "overview": "Panoramica",
+    "manuscript": "Manoscritto",
+    "outline": "Scaletta",
+    "timeline": "Cronologia",
+    "notes": "Note",
+    "problems": "Problemi",
+    "statistics": "Statistiche",
+    "builds": "Generazioni"
+  },
+  "projectType": {
+    "novel": "Romanzo",
+    "essay": "Saggio",
+    "paper": "Articolo",
+    "collection": "Raccolta"
+  },
+  "collection": {
+    "characters": "Personaggi",
+    "world": "Luoghi",
+    "arguments": "Argomentazioni",
+    "concepts": "Concetti",
+    "contributors": "Collaboratori"
+  },
+  "collectionUnit": {
+    "characters_one": "personaggio",
+    "characters_many": "di personaggi",
+    "characters_other": "personaggi",
+    "world_one": "luogo",
+    "world_many": "di luoghi",
+    "world_other": "luoghi",
+    "arguments_one": "argomentazione",
+    "arguments_many": "di argomentazioni",
+    "arguments_other": "argomentazioni",
+    "concepts_one": "concetto",
+    "concepts_many": "di concetti",
+    "concepts_other": "concetti",
+    "contributors_one": "collaboratore",
+    "contributors_many": "di collaboratori",
+    "contributors_other": "collaboratori"
+  },
+  "area": {
+    "structure": "Struttura",
+    "syntax": "Sintassi",
+    "config": "Configurazione",
+    "frontmatter": "Frontmatter",
+    "references": "Riferimenti",
+    "timeline": "Cronologia",
+    "drafts": "Stesure",
+    "text": "Testo",
+    "plugins": "Plugin",
+    "other": "Altro"
+  },
+  "overview": {
+    "theme": "Tema {{theme}}",
+    "preset": "Preset {{preset}}",
+    "by": "di {{authors}}",
+    "buildAll": "Genera tutto",
+    "building": "Generazione…",
+    "keyFigures": "Dati principali",
+    "words": {
+      "label": "Parole",
+      "readingTime": "{{time}} di lettura",
+      "unavailable": "Statistiche non disponibili"
+    },
+    "chapters": {
+      "label": "Capitoli scritti",
+      "ofOutlined_one": "su {{count}} in scaletta",
+      "ofOutlined_many": "su {{count}} in scaletta",
+      "ofOutlined_other": "su {{count}} in scaletta",
+      "unit_one": "capitolo",
+      "unit_many": "di capitoli",
+      "unit_other": "capitoli"
+    },
+    "drafts": {
+      "label": "Stesure",
+      "notUsed": "Non usate",
+      "noDraftNumbers": "nessun capitolo ha un numero di stesura",
+      "ofChapters_one": "su {{count}} capitolo",
+      "ofChapters_many": "su {{count}} di capitoli",
+      "ofChapters_other": "su {{count}} capitoli",
+      "latest": "ultima stesura {{draft}}",
+      "average": "media {{average}}"
+    },
+    "world": {
+      "label": "Mondo",
+      "entries": "{{count}} {{collection}}",
+      "timelineEvents_one": "{{count}} evento in cronologia",
+      "timelineEvents_many": "{{count}} di eventi in cronologia",
+      "timelineEvents_other": "{{count}} eventi in cronologia"
+    },
+    "problems": {
+      "none": "Nessun problema",
+      "nothingFound": "wk check non ha trovato nulla da correggere",
+      "errors_one": "errore",
+      "errors_many": "di errori",
+      "errors_other": "errori",
+      "warnings_one": "{{count}} avviso · vedi tutti",
+      "warnings_many": "{{count}} di avvisi · vedi tutti",
+      "warnings_other": "{{count}} avvisi · vedi tutti",
+      "viewAll": "Vedi tutti ({{count}})",
+      "nothingToFix": "Niente da correggere"
+    },
+    "chart": {
+      "title": "Lunghezza dei capitoli",
+      "empty": "Ancora nessun capitolo",
+      "average": "media {{words}}",
+      "draft": "Stesura {{draft}}",
+      "draftRange": "Stesure {{from}}–{{to}}",
+      "notTracked": "Senza stesura",
+      "description": "Parole per capitolo, dal {{first}} al {{last}}. Il più lungo è il capitolo {{longest}} con {{longestWords}} parole, il più breve il capitolo {{shortest}} con {{shortestWords}}. Media {{average}}.",
+      "wellBalanced": "Ben bilanciato",
+      "somewhatUneven": "Un po' disomogeneo",
+      "veryUneven": "Molto disomogeneo",
+      "balance": "{{verdict}} — variazione del {{variation}}.",
+      "longest_one": "Il capitolo {{chapter}} è il più lungo ({{count}} parola).",
+      "longest_many": "Il capitolo {{chapter}} è il più lungo ({{count}} di parole).",
+      "longest_other": "Il capitolo {{chapter}} è il più lungo ({{count}} parole)."
+    },
+    "changes": {
+      "title": "Dall'ultima generazione",
+      "noBuild": "Ancora nessuna generazione",
+      "nothingChanged": "Nulla è cambiato dall'ultima generazione",
+      "added": "Aggiunto",
+      "removed": "Rimosso",
+      "modified": "Modificato",
+      "more_one": "e altro {{count}}",
+      "more_many": "e altri {{count}}",
+      "more_other": "e altri {{count}}",
+      "comparedWith": "Confronto con la generazione del {{date}}"
+    },
+    "mostPresent": {
+      "title": "Più presenti · {{collection}}",
+      "chapters": "{{count}} cap."
+    },
+    "output": {
+      "title": "Output",
+      "nothingBuilt": "Ancora nulla di generato — esegui {{command}}",
+      "upToDate": "Aggiornato",
+      "outOfDate": "Non aggiornato",
+      "behind_one": "indietro di {{count}} capitolo",
+      "behind_many": "indietro di {{count}} di capitoli",
+      "behind_other": "indietro di {{count}} capitoli"
+    }
+  },
+  "problems": {
+    "kicker": "Qualità · wk check · ultima esecuzione {{when}}",
+    "copy": "Copia come testo",
+    "copied": "Copiato",
+    "copyFailed": "Copia non riuscita",
+    "checkAgain": "Controlla di nuovo",
+    "issues": "Segnalazioni",
+    "showing": "{{shown}} di {{total}} visualizzati",
+    "noMatch": "Nessun risultato con questi filtri.",
+    "summary": "Riepilogo",
+    "errors": "Errori",
+    "errorsNote": "impediscono una generazione pulita",
+    "warnings": "Avvisi",
+    "warningsNote": "la generazione funziona comunque",
+    "filesAffected": "File coinvolti",
+    "filesNote": "con almeno una segnalazione",
+    "filesClean": "tutti i file sono a posto",
+    "cleanAreas": "Aree senza problemi",
+    "ofAreas": "su {{total}}",
+    "areasReporting_one": "{{count}} area segnala problemi",
+    "areasReporting_many": "{{count}} di aree segnalano problemi",
+    "areasReporting_other": "{{count}} aree segnalano problemi",
+    "allClean": "tutte le aree sono a posto",
+    "all": "Tutti",
+    "filterByLevel": "Filtra per livello",
+    "filterByArea": "Filtra per area",
+    "byArea": "Per area",
+    "byAreaDescription": "Segnalazioni per area: {{list}}.",
+    "areaIssues_one": "{{area}} {{count}} segnalazione",
+    "areaIssues_many": "{{area}} {{count}} di segnalazioni",
+    "areaIssues_other": "{{area}} {{count}} segnalazioni",
+    "everyAreaReports": "Ogni area segnala qualcosa.",
+    "footnote": "Gli avvisi non fermano la generazione; gli errori sì.",
+    "noProblems": "Nessun problema. {{command}} non ha trovato nulla da correggere.",
+    "run": "Esegui {{command}}",
+    "theFile": "il file",
+    "theField": "il campo"
+  },
+  "placeholder": {
+    "later": "Questa schermata arriverà in una prossima versione della dashboard.",
+    "noSuchScreen": "Questo progetto non ha questa schermata."
+  },
+  "hints": {
+    "structure": {
+      "file": {
+        "missing": "Crea {{file}} nella cartella del progetto: questo tipo di progetto lo richiede."
+      },
+      "directory": {
+        "missing": "Crea la cartella {{folder}} nella cartella del progetto: questo tipo di progetto vi tiene dei file."
+      },
+      "naming": {
+        "manuscript": "I file dei capitoli si chiamano NN-slug.md; la rinumerazione li rinomina in ordine.",
+        "outline": "I file della scaletta si chiamano NN.md; la rinumerazione li rinomina in ordine."
+      }
+    },
+    "syntax": {
+      "yaml": {
+        "invalid": "Correggi lo YAML alla riga {{line}}; {{file}} viene ignorato finché non è valido.",
+        "invalidNoLine": "Correggi lo YAML; {{file}} viene ignorato finché non è valido."
+      }
+    },
+    "frontmatter": {
+      "missing": "Aggiungi un blocco frontmatter in cima al file, tra due righe ---.",
+      "field": {
+        "missing": "Aggiungi {{field}} al frontmatter.",
+        "unknown": "Controlla {{field}}: è un errore di battitura, o un campo che questo tipo di progetto non conosce."
+      }
+    },
+    "references": {
+      "missing": "Aggiungi la voce, o usa il nome esatto di una voce esistente.",
+      "contributor": {
+        "no-sheet": "Aggiungi una scheda per questo collaboratore in contributors/, con lo stesso nome usato in config.yaml."
+      }
+    },
+    "drafts": {
+      "missing": "Aggiungi draft: 1 al frontmatter.",
+      "invalid": "Imposta draft a un numero intero: 1 per la prima stesura, 2 per la seconda, e così via."
+    },
+    "timeline": {
+      "chapter": {
+        "missing": "L'evento rimanda a un capitolo non ancora scritto; può aspettare, o rimandare a un altro capitolo."
+      },
+      "order": "Va bene se è voluto: imposta type_options.timeline.allow_non_linear: true in config.yaml."
+    },
+    "config": {
+      "theme": {
+        "unknown": "Imposta theme in config.yaml su uno dei temi disponibili."
+      },
+      "format": {
+        "unknown": "Usa uno dei formati disponibili, o installa il plugin che aggiunge questo."
+      },
+      "preset": {
+        "unknown": "Imposta print_preset in config.yaml su uno dei preset disponibili."
+      }
+    }
+  }
+}

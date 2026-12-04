@@ -646,6 +646,14 @@ Water in Italian culture carries deep symbolic weight: purification, memory, the
         expect(existsSync(join(DIR, "build", "reports", "timeline.md"))).toBe(true);
     });
 
+    it("build writes the static dashboard next to the reports", () => {
+        const page = readFileSync(join(DIR, "build", "dashboard", "index.html"), "utf-8");
+        expect(page).toContain("data-live=\"false\"");
+        expect(page).toContain("The Fountain of Secrets");
+        // The page is not a book: the build folder still holds one html file, the book.
+        expect(readdirSync(join(DIR, "build")).filter((f) => f.endsWith(".html"))).toHaveLength(1);
+    });
+
     it("theme list works", () => {
         const out = run(`${CLI} theme list`, DIR);
         expect(out.toLowerCase()).toContain("default");

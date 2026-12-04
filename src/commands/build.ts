@@ -1,6 +1,6 @@
 import { Command } from "commander";
-import { join } from "node:path";
-import { readdir, rm } from "node:fs/promises";
+import { dirname, join } from "node:path";
+import { mkdir, readdir, rm, writeFile } from "node:fs/promises";
 import { loadConfig, loadChapters } from "../project/parse.js";
 import { loadTheme } from "../support/theme.js";
 import { assertProject } from "../support/fs-utils.js";
@@ -21,6 +21,28 @@ async function cleanBuild(projectDir: string): Promise<void> {
         console.log(`\n${icon.clean} ${c.green("Cleaned build/")}\n`);
     } catch {
         console.log(`\n${icon.clean} ${c.dim("build/ is already empty")}\n`);
+    }
+}
+
+/** Where `wk build` writes the read-only dashboard: a folder, so the book stays the only `.html` file directly in `build/`. */
+const staticDashboardPath = "build/dashboard/index.html";
+
+/** The dashboard as a static page; a failure (e.g. the UI bundle missing in a development checkout) is one warning, never a failed build. */
+async function writeStaticDashboard(projectDir: string): Promise<void>
+{
+    const { c, icon } = await import("../support/ui.js");
+
+    try {
+        const { loadProjectSnapshot } = await import("../snapshot/index.js");
+        const { renderDashboardPage } = await import("../dashboard/index.js");
+        const page = await renderDashboardPage(await loadProjectSnapshot(projectDir), { live: false, projectDir });
+        const pagePath = join(projectDir, ...staticDashboardPath.split("/"));
+
+        await mkdir(dirname(pagePath), { recursive: true });
+        await writeFile(pagePath, page, "utf-8");
+        console.log(`  ${c.dim(`✓ dashboard: ${staticDashboardPath}`)}`);
+    } catch (error) {
+        console.log(`  ${icon.warn}  ${c.yellow(`Dashboard page not written: ${error instanceof Error ? error.message : String(error)}`)}`);
     }
 }
 
@@ -128,6 +150,7 @@ export const buildCommand = new Command("build")
         const { generateBuildChangelog } = await import("../project/changelog.js");
         await generateBuildChangelog(projectDir, config, chapters);
         console.log(`  ${c.dim(`✓ ${reports.join(", ")}, changelog`)}`);
+        await writeStaticDashboard(projectDir);
 
         console.log(`\n${icon.done} ${c.green("Done!")}\n`);
     });

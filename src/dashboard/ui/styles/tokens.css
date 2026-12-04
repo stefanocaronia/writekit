@@ -1,0 +1,75 @@
+:root {
+    /* Fonts: system stacks only, the page works offline. The book serif is for the book's own words. */
+    --font-ui: Inter, "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    --font-book: Newsreader, "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    --font-mono: ui-monospace, Consolas, "SFMono-Regular", Menlo, monospace;
+
+    /* Surfaces and text */
+    --color-page: #F3F4F6;
+    --color-surface: #FFFFFF;
+    --color-border: #E3E5EA;
+    --color-border-strong: #C9CDD6;
+    --color-gridline: #EEF0F3;
+    --color-text: #16181D;
+    --color-text-muted: #5B616E;
+
+    /* Accent and its shades */
+    --color-accent: #3F51D9;
+    --color-accent-strong: #2E3EB8;
+    --color-accent-mid: #7F8BE8;
+    --color-accent-light: #C5CBF5;
+    --color-accent-soft: #ECEEFC;
+    --color-accent-on-dark: #AEB6F5;
+    --color-cover: #1F2A6B;
+
+    /* States */
+    --color-error: #B4321E;
+    --color-error-soft: #FBEDEA;
+    --color-error-border: #E8C9C2;
+    --color-warning: #8A5A00;
+    --color-warning-soft: #FBF2DC;
+    --color-attention: #F2B84B;
+    --color-ok: #1C7347;
+    --color-ok-soft: #E6F4EC;
+    --color-live: #4CC38A;
+
+    /* Sidebar */
+    --color-sidebar: #16181D;
+    --color-sidebar-raised: #1F2229;
+    --color-sidebar-line: #2A2E37;
+    --color-sidebar-text: #C9CDD6;
+    --color-sidebar-muted: #9AA0AD;
+    --color-on-dark: #FFFFFF;
+
+    /* Radii */
+    --radius-tiny: 2px;
+    --radius-small: 4px;
+    --radius-medium: 8px;
+    --radius-large: 10px;
+    --radius-card: 12px;
+    --radius-pill: 20px;
+
+    /* Spacing scale */
+    --space-1: 4px;
+    --space-2: 6px;
+    --space-3: 8px;
+    --space-4: 10px;
+    --space-5: 12px;
+    --space-6: 14px;
+    --space-7: 16px;
+    --space-8: 18px;
+    --space-9: 20px;
+    --space-10: 28px;
+    --space-11: 32px;
+    --space-12: 40px;
+
+    /* Shadows and focus */
+    --shadow-card: 0 1px 2px rgba(22, 24, 29, .04);
+    --focus-ring: 2px solid var(--color-accent);
+    --focus-offset: 2px;
+
+    /* Sizes */
+    --control-height: 40px;
+    --sidebar-width: 248px;
+    --chart-bar-max: 56px;
+}

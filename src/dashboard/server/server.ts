@@ -1,0 +1,242 @@
+import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
+import type { Socket } from "node:net";
+import { resolve } from "node:path";
+import { watchProject } from "../../project/watcher.js";
+import { writekitVersion } from "../../support/version.js";
+import { renderDashboardPage } from "../page.js";
+import { BuildRunner } from "./build-runner.js";
+import { SnapshotFeed } from "./snapshot-feed.js";
+
+export interface DashboardServer
+{
+    url: string;
+    port: number;
+    close(): Promise<void>;
+}
+
+export interface DashboardServerOptions
+{
+    /** First port to try; the next 20 are tried when it is taken. 0 = any free port. */
+    port: number;
+    debounceMilliseconds?: number;
+}
+
+/** What `GET /api/ping` answers: enough to tell this server from another project's. */
+export interface DashboardPing
+{
+    writekit: string;
+    project: string;
+    pid: number;
+}
+
+const host = "127.0.0.1";
+const extraPortsToTry = 20;
+const localesFolder = "locales";
+
+type RouteHandler = (request: IncomingMessage, response: ServerResponse) => Promise<void> | void;
+
+/** Serves the live dashboard of one project on 127.0.0.1, read-only: the page, its snapshot as JSON and as an event stream, refresh and build. */
+export async function startDashboardServer(projectDir: string, options: DashboardServerOptions): Promise<DashboardServer>
+{
+    const absoluteProjectDir = resolve(projectDir);
+    const feed = new SnapshotFeed(absoluteProjectDir);
+    const builds = new BuildRunner(absoluteProjectDir, () => feed.refresh());
+
+    try {
+        await feed.current();
+    } catch (error) {
+        feed.close();
+        throw error;
+    }
+
+    const routes: Record<string, Partial<Record<string, RouteHandler>>> = {
+        "/": {
+            GET: async (_request, response) => {
+                const page = await renderDashboardPage(await feed.current(), { live: true, projectDir: absoluteProjectDir });
+                send(response, 200, "text/html; charset=utf-8", page);
+            },
+        },
+        "/api/snapshot": {
+            GET: async (_request, response) => sendJson(response, 200, await feed.current()),
+        },
+        "/api/ping": {
+            GET: (_request, response) => {
+                const ping: DashboardPing = { writekit: writekitVersion, project: absoluteProjectDir, pid: process.pid };
+                sendJson(response, 200, ping);
+            },
+        },
+        "/api/events": {
+            GET: (_request, response) => feed.addClient(response),
+        },
+        "/api/refresh": {
+            POST: async (_request, response) => {
+                await feed.refresh();
+                send(response, 204);
+            },
+        },
+        "/api/build": {
+            POST: (_request, response) => {
+                send(response, builds.start() ? 202 : 409);
+            },
+        },
+    };
+
+    const sockets = new Set<Socket>();
+    const server = createServer((request, response) => {
+        void handle(request, response, server, routes);
+    });
+
+    server.on("connection", (socket) => {
+        sockets.add(socket);
+        socket.on("close", () => sockets.delete(socket));
+    });
+
+    let port: number;
+
+    try {
+        port = await listen(server, options.port);
+    } catch (error) {
+        feed.close();
+        throw error;
+    }
+
+    const watcher = await watchProject(absoluteProjectDir, async (changedPath) => {
+        if (changedPath === localesFolder || changedPath.startsWith(`${localesFolder}/`)) {
+            feed.reloadPages();
+        } else {
+            await feed.projectChanged();
+        }
+    }, { debounceMilliseconds: options.debounceMilliseconds, additionalFolders: [localesFolder] });
+
+    return {
+        url: `http://localhost:${port}`,
+        port,
+        close: () => {
+            watcher.close();
+            feed.close();
+
+            return new Promise<void>((resolveClose) => {
+                server.close(() => resolveClose());
+
+                for (const socket of sockets) {
+                    socket.destroy();
+                }
+            });
+        },
+    };
+}
+
+async function handle(request: IncomingMessage, response: ServerResponse, server: Server, routes: Record<string, Partial<Record<string, RouteHandler>>>): Promise<void>
+{
+    const port = listeningPort(server);
+    const method = request.method ?? "GET";
+
+    // Pages on other sites reach 127.0.0.1 only through DNS rebinding or cross-site requests: both carry a foreign Host or Origin.
+    if (!allowedHosts(port).includes((request.headers.host ?? "").toLowerCase())) {
+        send(response, 403, "text/plain; charset=utf-8", "Forbidden: unexpected Host header.");
+        return;
+    }
+
+    if (method === "POST" && !allowedOrigins(port).includes((request.headers.origin ?? "").toLowerCase())) {
+        send(response, 403, "text/plain; charset=utf-8", "Forbidden: a POST must come from the dashboard page itself.");
+        return;
+    }
+
+    const path = new URL(request.url ?? "/", `http://${host}:${port}`).pathname;
+    const route = routes[path];
+
+    if (!route) {
+        send(response, 404, "text/plain; charset=utf-8", "Not found.");
+        return;
+    }
+
+    const handler = route[method];
+
+    if (!handler) {
+        response.setHeader("Allow", Object.keys(route).join(", "));
+        send(response, 405, "text/plain; charset=utf-8", "Method not allowed.");
+        return;
+    }
+
+    try {
+        await handler(request, response);
+    } catch (error) {
+        console.error(`Dashboard: ${method} ${path} failed. ${error instanceof Error ? error.message : String(error)}`);
+
+        if (!response.headersSent) {
+            send(response, 500, "text/plain; charset=utf-8", "The dashboard could not answer: see the server log.");
+        } else {
+            response.end();
+        }
+    }
+}
+
+function allowedHosts(port: number): string[]
+{
+    return [`127.0.0.1:${port}`, `localhost:${port}`];
+}
+
+function allowedOrigins(port: number): string[]
+{
+    return [`http://127.0.0.1:${port}`, `http://localhost:${port}`];
+}
+
+function send(response: ServerResponse, status: number, contentType?: string, body?: string): void
+{
+    response.statusCode = status;
+    response.setHeader("Cache-Control", "no-store");
+
+    if (contentType) {
+        response.setHeader("Content-Type", contentType);
+    }
+
+    response.end(body);
+}
+
+function sendJson(response: ServerResponse, status: number, value: unknown): void
+{
+    send(response, status, "application/json; charset=utf-8", JSON.stringify(value));
+}
+
+/** Listens on the first free port from `firstPort` on, trying the next 20; 0 takes any free port. */
+async function listen(server: Server, firstPort: number): Promise<number>
+{
+    const lastPort = firstPort === 0 ? 0 : firstPort + extraPortsToTry;
+
+    for (let port = firstPort; port <= lastPort; port++) {
+        try {
+            await listenOn(server, port);
+            return listeningPort(server);
+        } catch (error) {
+            if ((error as NodeJS.ErrnoException).code !== "EADDRINUSE") {
+                throw error;
+            }
+        }
+    }
+
+    throw new Error(`Ports ${firstPort} to ${lastPort} are all in use. Choose another one with --port <number>.`);
+}
+
+function listenOn(server: Server, port: number): Promise<void>
+{
+    return new Promise((resolveListen, rejectListen) => {
+        const onError = (error: Error) => {
+            server.off("listening", onListening);
+            rejectListen(error);
+        };
+        const onListening = () => {
+            server.off("error", onError);
+            resolveListen();
+        };
+
+        server.once("error", onError);
+        server.once("listening", onListening);
+        server.listen(port, host);
+    });
+}
+
+function listeningPort(server: Server): number
+{
+    const address = server.address();
+    return typeof address === "object" && address !== null ? address.port : 0;
+}

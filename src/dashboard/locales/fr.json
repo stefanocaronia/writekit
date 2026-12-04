@@ -1,0 +1,267 @@
+{
+  "common": {
+    "untitledProject": "Projet sans titre",
+    "language": "Langue",
+    "live": "En direct · mis à jour à {{time}}",
+    "snapshot": "Instantané · {{date}}",
+    "disconnected": "Le tableau de bord ne tourne plus. Lancez {{command}} dans le dossier du projet pour le relancer.",
+    "notFound": "Introuvable",
+    "wordDelta_one": "{{delta}} mot",
+    "wordDelta_many": "{{delta}} de mots",
+    "wordDelta_other": "{{delta}} mots",
+    "readingMinutes": "{{minutes}} min",
+    "readingHours": "{{hours}} h",
+    "readingHoursMinutes": "{{hours}} h {{minutes}}"
+  },
+  "level": {
+    "error": "ERREUR",
+    "warning": "ALERTE"
+  },
+  "navigation": {
+    "label": "Projet",
+    "groups": {
+      "project": "Projet",
+      "world": "Univers",
+      "quality": "Qualité",
+      "output": "Sortie"
+    },
+    "overview": "Vue d'ensemble",
+    "manuscript": "Manuscrit",
+    "outline": "Plan",
+    "timeline": "Chronologie",
+    "notes": "Notes",
+    "problems": "Problèmes",
+    "statistics": "Statistiques",
+    "builds": "Générations"
+  },
+  "projectType": {
+    "novel": "Roman",
+    "essay": "Essai",
+    "paper": "Article",
+    "collection": "Recueil"
+  },
+  "collection": {
+    "characters": "Personnages",
+    "world": "Lieux",
+    "arguments": "Arguments",
+    "concepts": "Concepts",
+    "contributors": "Contributeurs"
+  },
+  "collectionUnit": {
+    "characters_one": "personnage",
+    "characters_many": "de personnages",
+    "characters_other": "personnages",
+    "world_one": "lieu",
+    "world_many": "de lieux",
+    "world_other": "lieux",
+    "arguments_one": "argument",
+    "arguments_many": "d'arguments",
+    "arguments_other": "arguments",
+    "concepts_one": "concept",
+    "concepts_many": "de concepts",
+    "concepts_other": "concepts",
+    "contributors_one": "contributeur",
+    "contributors_many": "de contributeurs",
+    "contributors_other": "contributeurs"
+  },
+  "area": {
+    "structure": "Structure",
+    "syntax": "Syntaxe",
+    "config": "Configuration",
+    "frontmatter": "Frontmatter",
+    "references": "Références",
+    "timeline": "Chronologie",
+    "drafts": "Versions",
+    "text": "Texte",
+    "plugins": "Plugins",
+    "other": "Autre"
+  },
+  "overview": {
+    "theme": "Thème {{theme}}",
+    "preset": "Préréglage {{preset}}",
+    "by": "par {{authors}}",
+    "buildAll": "Tout générer",
+    "building": "Génération…",
+    "keyFigures": "Chiffres clés",
+    "words": {
+      "label": "Mots",
+      "readingTime": "{{time}} de lecture",
+      "unavailable": "Statistiques indisponibles"
+    },
+    "chapters": {
+      "label": "Chapitres écrits",
+      "ofOutlined_one": "sur {{count}} prévu au plan",
+      "ofOutlined_many": "sur {{count}} prévus au plan",
+      "ofOutlined_other": "sur {{count}} prévus au plan",
+      "unit_one": "chapitre",
+      "unit_many": "de chapitres",
+      "unit_other": "chapitres"
+    },
+    "drafts": {
+      "label": "Suivi des versions",
+      "notUsed": "Non utilisé",
+      "noDraftNumbers": "aucun chapitre n'a de numéro de version",
+      "ofChapters_one": "sur {{count}} chapitre",
+      "ofChapters_many": "sur {{count}} de chapitres",
+      "ofChapters_other": "sur {{count}} chapitres",
+      "latest": "dernière version {{draft}}",
+      "average": "moyenne {{average}}"
+    },
+    "world": {
+      "label": "Univers",
+      "entries": "{{count}} {{collection}}",
+      "timelineEvents_one": "{{count}} événement chronologique",
+      "timelineEvents_many": "{{count}} d'événements chronologiques",
+      "timelineEvents_other": "{{count}} événements chronologiques"
+    },
+    "problems": {
+      "none": "Aucun problème",
+      "nothingFound": "wk check n'a rien trouvé à corriger",
+      "errors_one": "erreur",
+      "errors_many": "d'erreurs",
+      "errors_other": "erreurs",
+      "warnings_one": "{{count}} alerte · tout voir",
+      "warnings_many": "{{count}} d'alertes · tout voir",
+      "warnings_other": "{{count}} alertes · tout voir",
+      "viewAll": "Tout voir ({{count}})",
+      "nothingToFix": "Rien à corriger"
+    },
+    "chart": {
+      "title": "Longueur des chapitres",
+      "empty": "Pas encore de chapitre",
+      "average": "moyenne {{words}}",
+      "draft": "Version {{draft}}",
+      "draftRange": "Versions {{from}}–{{to}}",
+      "notTracked": "Sans version",
+      "description": "Mots par chapitre, du {{first}} au {{last}}. Le plus long est le chapitre {{longest}} avec {{longestWords}} mots, le plus court le chapitre {{shortest}} avec {{shortestWords}}. Moyenne {{average}}.",
+      "wellBalanced": "Bien équilibré",
+      "somewhatUneven": "Plutôt inégal",
+      "veryUneven": "Très inégal",
+      "balance": "{{verdict}} — variation de {{variation}}.",
+      "longest_one": "Le chapitre {{chapter}} est le plus long ({{count}} mot).",
+      "longest_many": "Le chapitre {{chapter}} est le plus long ({{count}} de mots).",
+      "longest_other": "Le chapitre {{chapter}} est le plus long ({{count}} mots)."
+    },
+    "changes": {
+      "title": "Depuis la dernière génération",
+      "noBuild": "Pas encore de génération",
+      "nothingChanged": "Rien n'a changé depuis la dernière génération",
+      "added": "Ajouté",
+      "removed": "Supprimé",
+      "modified": "Modifié",
+      "more_one": "et {{count}} autre",
+      "more_many": "et {{count}} autres",
+      "more_other": "et {{count}} autres",
+      "comparedWith": "Comparé à la génération du {{date}}"
+    },
+    "mostPresent": {
+      "title": "Les plus présents · {{collection}}",
+      "chapters": "{{count}} chap."
+    },
+    "output": {
+      "title": "Sortie",
+      "nothingBuilt": "Rien de généré pour l'instant — lancez {{command}}",
+      "upToDate": "À jour",
+      "outOfDate": "Obsolète",
+      "behind_one": "{{count}} chapitre de retard",
+      "behind_many": "{{count}} de chapitres de retard",
+      "behind_other": "{{count}} chapitres de retard"
+    }
+  },
+  "problems": {
+    "kicker": "Qualité · wk check · dernière exécution {{when}}",
+    "copy": "Copier en texte",
+    "copied": "Copié",
+    "copyFailed": "Échec de la copie",
+    "checkAgain": "Vérifier à nouveau",
+    "issues": "Signalements",
+    "showing": "{{shown}} sur {{total}} affichés",
+    "noMatch": "Rien ici avec ces filtres.",
+    "summary": "Résumé",
+    "errors": "Erreurs",
+    "errorsNote": "empêchent une génération propre",
+    "warnings": "Alertes",
+    "warningsNote": "la génération fonctionne quand même",
+    "filesAffected": "Fichiers concernés",
+    "filesNote": "avec au moins un signalement",
+    "filesClean": "tous les fichiers sont corrects",
+    "cleanAreas": "Domaines sans problème",
+    "ofAreas": "sur {{total}}",
+    "areasReporting_one": "{{count}} domaine signale des problèmes",
+    "areasReporting_many": "{{count}} de domaines signalent des problèmes",
+    "areasReporting_other": "{{count}} domaines signalent des problèmes",
+    "allClean": "tous les domaines sont corrects",
+    "all": "Tous",
+    "filterByLevel": "Filtrer par niveau",
+    "filterByArea": "Filtrer par domaine",
+    "byArea": "Par domaine",
+    "byAreaDescription": "Signalements par domaine : {{list}}.",
+    "areaIssues_one": "{{area}} {{count}} signalement",
+    "areaIssues_many": "{{area}} {{count}} de signalements",
+    "areaIssues_other": "{{area}} {{count}} signalements",
+    "everyAreaReports": "Chaque domaine signale quelque chose.",
+    "footnote": "Les alertes n'arrêtent pas la génération ; les erreurs, si.",
+    "noProblems": "Aucun problème. {{command}} n'a rien trouvé à corriger.",
+    "run": "Lancez {{command}}",
+    "theFile": "le fichier",
+    "theField": "le champ"
+  },
+  "placeholder": {
+    "later": "Cet écran arrivera dans une prochaine version du tableau de bord.",
+    "noSuchScreen": "Ce projet n'a pas cet écran."
+  },
+  "hints": {
+    "structure": {
+      "file": {
+        "missing": "Créez {{file}} dans le dossier du projet : ce type de projet en a besoin."
+      },
+      "directory": {
+        "missing": "Créez le dossier {{folder}} dans le dossier du projet : ce type de projet y range des fichiers."
+      },
+      "naming": {
+        "manuscript": "Les fichiers de chapitre s'appellent NN-slug.md ; la renumérotation les renomme dans l'ordre.",
+        "outline": "Les fichiers du plan s'appellent NN.md ; la renumérotation les renomme dans l'ordre."
+      }
+    },
+    "syntax": {
+      "yaml": {
+        "invalid": "Corrigez le YAML à la ligne {{line}} ; {{file}} est ignoré tant qu'il n'est pas valide.",
+        "invalidNoLine": "Corrigez le YAML ; {{file}} est ignoré tant qu'il n'est pas valide."
+      }
+    },
+    "frontmatter": {
+      "missing": "Ajoutez un bloc frontmatter en haut du fichier, entre deux lignes ---.",
+      "field": {
+        "missing": "Ajoutez {{field}} au frontmatter.",
+        "unknown": "Vérifiez {{field}} : c'est une faute de frappe, ou un champ que ce type de projet ne connaît pas."
+      }
+    },
+    "references": {
+      "missing": "Ajoutez l'entrée, ou utilisez le nom exact d'une entrée existante.",
+      "contributor": {
+        "no-sheet": "Ajoutez une fiche pour ce contributeur dans contributors/, avec le même nom que dans config.yaml."
+      }
+    },
+    "drafts": {
+      "missing": "Ajoutez draft: 1 au frontmatter.",
+      "invalid": "Donnez à draft un nombre entier : 1 pour une première version, 2 pour la deuxième, et ainsi de suite."
+    },
+    "timeline": {
+      "chapter": {
+        "missing": "L'événement renvoie à un chapitre pas encore écrit ; il peut attendre, ou renvoyer à un autre chapitre."
+      },
+      "order": "Pas de souci si c'est voulu : définissez type_options.timeline.allow_non_linear: true dans config.yaml."
+    },
+    "config": {
+      "theme": {
+        "unknown": "Donnez à theme dans config.yaml l'un des thèmes disponibles."
+      },
+      "format": {
+        "unknown": "Utilisez l'un des formats disponibles, ou installez le plugin qui ajoute celui-ci."
+      },
+      "preset": {
+        "unknown": "Donnez à print_preset dans config.yaml l'un des préréglages disponibles."
+      }
+    }
+  }
+}

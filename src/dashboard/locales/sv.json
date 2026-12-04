@@ -1,0 +1,250 @@
+{
+  "common": {
+    "untitledProject": "Namnlöst projekt",
+    "language": "Språk",
+    "live": "Live · uppdaterad {{time}}",
+    "snapshot": "Ögonblicksbild · {{date}}",
+    "disconnected": "Instrumentpanelen körs inte längre. Kör {{command}} i projektmappen för att starta den igen.",
+    "notFound": "Hittades inte",
+    "wordDelta_one": "{{delta}} ord",
+    "wordDelta_other": "{{delta}} ord",
+    "readingMinutes": "{{minutes}} min",
+    "readingHours": "{{hours}} h",
+    "readingHoursMinutes": "{{hours}} h {{minutes}} min"
+  },
+  "level": {
+    "error": "FEL",
+    "warning": "VARNING"
+  },
+  "navigation": {
+    "label": "Projekt",
+    "groups": {
+      "project": "Projekt",
+      "world": "Värld",
+      "quality": "Kvalitet",
+      "output": "Utdata"
+    },
+    "overview": "Översikt",
+    "manuscript": "Manus",
+    "outline": "Disposition",
+    "timeline": "Tidslinje",
+    "notes": "Anteckningar",
+    "problems": "Problem",
+    "statistics": "Statistik",
+    "builds": "Byggen"
+  },
+  "projectType": {
+    "novel": "Roman",
+    "essay": "Essä",
+    "paper": "Artikel",
+    "collection": "Antologi"
+  },
+  "collection": {
+    "characters": "Karaktärer",
+    "world": "Platser",
+    "arguments": "Argument",
+    "concepts": "Begrepp",
+    "contributors": "Medverkande"
+  },
+  "collectionUnit": {
+    "characters_one": "karaktär",
+    "characters_other": "karaktärer",
+    "world_one": "plats",
+    "world_other": "platser",
+    "arguments_one": "argument",
+    "arguments_other": "argument",
+    "concepts_one": "begrepp",
+    "concepts_other": "begrepp",
+    "contributors_one": "medverkande",
+    "contributors_other": "medverkande"
+  },
+  "area": {
+    "structure": "Struktur",
+    "syntax": "Syntax",
+    "config": "Konfiguration",
+    "frontmatter": "Frontmatter",
+    "references": "Referenser",
+    "timeline": "Tidslinje",
+    "drafts": "Utkast",
+    "text": "Text",
+    "plugins": "Tillägg",
+    "other": "Övrigt"
+  },
+  "overview": {
+    "theme": "Tema {{theme}}",
+    "preset": "Förinställning {{preset}}",
+    "by": "av {{authors}}",
+    "buildAll": "Bygg allt",
+    "building": "Bygger…",
+    "keyFigures": "Nyckeltal",
+    "words": {
+      "label": "Ord",
+      "readingTime": "{{time}} lästid",
+      "unavailable": "Statistik är inte tillgänglig"
+    },
+    "chapters": {
+      "label": "Skrivna kapitel",
+      "ofOutlined_one": "av {{count}} planerat",
+      "ofOutlined_other": "av {{count}} planerade",
+      "unit_one": "kapitel",
+      "unit_other": "kapitel"
+    },
+    "drafts": {
+      "label": "Utkastspårning",
+      "notUsed": "Används inte",
+      "noDraftNumbers": "inget kapitel har ett utkastnummer",
+      "ofChapters_one": "av {{count}} kapitel",
+      "ofChapters_other": "av {{count}} kapitel",
+      "latest": "senaste utkast {{draft}}",
+      "average": "genomsnitt {{average}}"
+    },
+    "world": {
+      "label": "Värld",
+      "entries": "{{count}} {{collection}}",
+      "timelineEvents_one": "{{count}} händelse på tidslinjen",
+      "timelineEvents_other": "{{count}} händelser på tidslinjen"
+    },
+    "problems": {
+      "none": "Inga problem",
+      "nothingFound": "wk check hittade inget att åtgärda",
+      "errors_one": "fel",
+      "errors_other": "fel",
+      "warnings_one": "{{count}} varning · visa alla",
+      "warnings_other": "{{count}} varningar · visa alla",
+      "viewAll": "Visa alla {{count}}",
+      "nothingToFix": "Inget att åtgärda"
+    },
+    "chart": {
+      "title": "Kapitellängd",
+      "empty": "Inga kapitel ännu",
+      "average": "genomsnitt {{words}}",
+      "draft": "Utkast {{draft}}",
+      "draftRange": "Utkast {{from}}–{{to}}",
+      "notTracked": "Inget utkast",
+      "description": "Ord per kapitel, {{first}} till {{last}}. Längsta kapitlet: {{longest}} med {{longestWords}} ord, kortaste kapitlet: {{shortest}} med {{shortestWords}}. Genomsnitt {{average}}.",
+      "wellBalanced": "Väl balanserat",
+      "somewhatUneven": "Något ojämnt",
+      "veryUneven": "Mycket ojämnt",
+      "balance": "{{verdict}} — {{variation}} variation.",
+      "longest_one": "Kapitel {{chapter}} är längst ({{count}} ord).",
+      "longest_other": "Kapitel {{chapter}} är längst ({{count}} ord)."
+    },
+    "changes": {
+      "title": "Sedan senaste bygget",
+      "noBuild": "Inget bygge ännu",
+      "nothingChanged": "Inget har ändrats sedan senaste bygget",
+      "added": "Tillagt",
+      "removed": "Borttaget",
+      "modified": "Ändrat",
+      "more_one": "och {{count}} till",
+      "more_other": "och {{count}} till",
+      "comparedWith": "Jämfört med bygget från {{date}}"
+    },
+    "mostPresent": {
+      "title": "Mest förekommande · {{collection}}",
+      "chapters": "{{count}} kap."
+    },
+    "output": {
+      "title": "Utdata",
+      "nothingBuilt": "Inget byggt ännu — kör {{command}}",
+      "upToDate": "Aktuell",
+      "outOfDate": "Inaktuell",
+      "behind_one": "{{count}} kapitel efter",
+      "behind_other": "{{count}} kapitel efter"
+    }
+  },
+  "problems": {
+    "kicker": "Kvalitet · wk check · senast körd {{when}}",
+    "copy": "Kopiera som text",
+    "copied": "Kopierat",
+    "copyFailed": "Kopieringen misslyckades",
+    "checkAgain": "Kontrollera igen",
+    "issues": "Anmärkningar",
+    "showing": "Visar {{shown}} av {{total}}",
+    "noMatch": "Inget här med de här filtren.",
+    "summary": "Sammanfattning",
+    "errors": "Fel",
+    "errorsNote": "stoppar ett felfritt bygge",
+    "warnings": "Varningar",
+    "warningsNote": "bygget körs ändå",
+    "filesAffected": "Berörda filer",
+    "filesNote": "med minst en anmärkning",
+    "filesClean": "alla filer är i ordning",
+    "cleanAreas": "Områden utan problem",
+    "ofAreas": "av {{total}}",
+    "areasReporting_one": "{{count}} område rapporterar problem",
+    "areasReporting_other": "{{count}} områden rapporterar problem",
+    "allClean": "alla områden är i ordning",
+    "all": "Alla",
+    "filterByLevel": "Filtrera efter nivå",
+    "filterByArea": "Filtrera efter område",
+    "byArea": "Per område",
+    "byAreaDescription": "Anmärkningar per område: {{list}}.",
+    "areaIssues_one": "{{area}} {{count}} anmärkning",
+    "areaIssues_other": "{{area}} {{count}} anmärkningar",
+    "everyAreaReports": "Alla områden rapporterar något.",
+    "footnote": "Varningar stoppar inte ett bygge, men fel gör det.",
+    "noProblems": "Inga problem. {{command}} hittade inget att åtgärda.",
+    "run": "Kör {{command}}",
+    "theFile": "filen",
+    "theField": "fältet"
+  },
+  "placeholder": {
+    "later": "Den här vyn kommer i en senare version av instrumentpanelen.",
+    "noSuchScreen": "Det här projektet har ingen sådan vy."
+  },
+  "hints": {
+    "structure": {
+      "file": {
+        "missing": "Skapa {{file}} i projektmappen: den här projekttypen behöver filen."
+      },
+      "directory": {
+        "missing": "Skapa mappen {{folder}} i projektmappen: den här projekttypen lägger filer där."
+      },
+      "naming": {
+        "manuscript": "Kapitelfiler heter NN-slug.md; omnumrering byter namn på dem i ordning.",
+        "outline": "Dispositionsfiler heter NN.md; omnumrering byter namn på dem i ordning."
+      }
+    },
+    "syntax": {
+      "yaml": {
+        "invalid": "Rätta YAML-koden på rad {{line}}; {{file}} ignoreras tills den kan tolkas.",
+        "invalidNoLine": "Rätta YAML-koden; {{file}} ignoreras tills den kan tolkas."
+      }
+    },
+    "frontmatter": {
+      "missing": "Lägg till ett frontmatter-block överst i filen, mellan två rader med ---.",
+      "field": {
+        "missing": "Lägg till {{field}} i frontmatter.",
+        "unknown": "Kontrollera {{field}}: det är ett stavfel eller ett fält som den här projekttypen inte känner till."
+      }
+    },
+    "references": {
+      "missing": "Lägg till posten, eller använd det exakta namnet på en befintlig post.",
+      "contributor": {
+        "no-sheet": "Lägg till ett blad för den här medverkande i contributors/, med samma namn som i config.yaml."
+      }
+    },
+    "drafts": {
+      "missing": "Lägg till draft: 1 i frontmatter.",
+      "invalid": "Sätt draft till ett heltal: 1 för ett första utkast, 2 för det andra och så vidare."
+    },
+    "timeline": {
+      "chapter": {
+        "missing": "Händelsen pekar på ett kapitel som inte är skrivet ännu; det kan vänta, eller peka på ett annat kapitel."
+      },
+      "order": "Det går bra om det är avsiktligt: sätt type_options.timeline.allow_non_linear: true i config.yaml."
+    },
+    "config": {
+      "theme": {
+        "unknown": "Sätt theme i config.yaml till ett av de tillgängliga temana."
+      },
+      "format": {
+        "unknown": "Använd ett av de tillgängliga formaten, eller installera tillägget som lägger till det här."
+      },
+      "preset": {
+        "unknown": "Sätt print_preset i config.yaml till en av de tillgängliga förinställningarna."
+      }
+    }
+  }
+}

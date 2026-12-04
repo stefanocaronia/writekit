@@ -1,0 +1,250 @@
+{
+  "common": {
+    "untitledProject": "Unbenanntes Projekt",
+    "language": "Sprache",
+    "live": "Live · aktualisiert {{time}}",
+    "snapshot": "Momentaufnahme · {{date}}",
+    "disconnected": "Das Dashboard läuft nicht mehr. Führe {{command}} im Projektordner aus, um es wieder zu starten.",
+    "notFound": "Nicht gefunden",
+    "wordDelta_one": "{{delta}} Wort",
+    "wordDelta_other": "{{delta}} Wörter",
+    "readingMinutes": "{{minutes}} Min.",
+    "readingHours": "{{hours}} Std.",
+    "readingHoursMinutes": "{{hours}} Std. {{minutes}} Min."
+  },
+  "level": {
+    "error": "FEHLER",
+    "warning": "WARNUNG"
+  },
+  "navigation": {
+    "label": "Projekt",
+    "groups": {
+      "project": "Projekt",
+      "world": "Welt",
+      "quality": "Qualität",
+      "output": "Ausgabe"
+    },
+    "overview": "Übersicht",
+    "manuscript": "Manuskript",
+    "outline": "Gliederung",
+    "timeline": "Zeitleiste",
+    "notes": "Notizen",
+    "problems": "Probleme",
+    "statistics": "Statistik",
+    "builds": "Builds"
+  },
+  "projectType": {
+    "novel": "Roman",
+    "essay": "Essay",
+    "paper": "Fachartikel",
+    "collection": "Sammlung"
+  },
+  "collection": {
+    "characters": "Figuren",
+    "world": "Orte",
+    "arguments": "Argumente",
+    "concepts": "Begriffe",
+    "contributors": "Mitwirkende"
+  },
+  "collectionUnit": {
+    "characters_one": "Figur",
+    "characters_other": "Figuren",
+    "world_one": "Ort",
+    "world_other": "Orte",
+    "arguments_one": "Argument",
+    "arguments_other": "Argumente",
+    "concepts_one": "Begriff",
+    "concepts_other": "Begriffe",
+    "contributors_one": "Mitwirkende/r",
+    "contributors_other": "Mitwirkende"
+  },
+  "area": {
+    "structure": "Struktur",
+    "syntax": "Syntax",
+    "config": "Konfiguration",
+    "frontmatter": "Frontmatter",
+    "references": "Verweise",
+    "timeline": "Zeitleiste",
+    "drafts": "Fassungen",
+    "text": "Text",
+    "plugins": "Plugins",
+    "other": "Sonstiges"
+  },
+  "overview": {
+    "theme": "Theme {{theme}}",
+    "preset": "Vorlage {{preset}}",
+    "by": "von {{authors}}",
+    "buildAll": "Alle erstellen",
+    "building": "Wird erstellt …",
+    "keyFigures": "Kennzahlen",
+    "words": {
+      "label": "Wörter",
+      "readingTime": "{{time}} Lesezeit",
+      "unavailable": "Statistik nicht verfügbar"
+    },
+    "chapters": {
+      "label": "Geschriebene Kapitel",
+      "ofOutlined_one": "von {{count}} geplanten",
+      "ofOutlined_other": "von {{count}} geplanten",
+      "unit_one": "Kapitel",
+      "unit_other": "Kapitel"
+    },
+    "drafts": {
+      "label": "Fassungen",
+      "notUsed": "Nicht verwendet",
+      "noDraftNumbers": "kein Kapitel hat eine Fassungsnummer",
+      "ofChapters_one": "von {{count}} Kapitel",
+      "ofChapters_other": "von {{count}} Kapiteln",
+      "latest": "neueste Fassung {{draft}}",
+      "average": "Durchschnitt {{average}}"
+    },
+    "world": {
+      "label": "Welt",
+      "entries": "{{count}} {{collection}}",
+      "timelineEvents_one": "{{count}} Ereignis in der Zeitleiste",
+      "timelineEvents_other": "{{count}} Ereignisse in der Zeitleiste"
+    },
+    "problems": {
+      "none": "Keine Probleme",
+      "nothingFound": "wk check hat nichts zu beheben gefunden",
+      "errors_one": "Fehler",
+      "errors_other": "Fehler",
+      "warnings_one": "{{count}} Warnung · alle anzeigen",
+      "warnings_other": "{{count}} Warnungen · alle anzeigen",
+      "viewAll": "Alle {{count}} anzeigen",
+      "nothingToFix": "Nichts zu beheben"
+    },
+    "chart": {
+      "title": "Kapitellänge",
+      "empty": "Noch keine Kapitel",
+      "average": "Durchschnitt {{words}}",
+      "draft": "Fassung {{draft}}",
+      "draftRange": "Fassungen {{from}}–{{to}}",
+      "notTracked": "Ohne Fassung",
+      "description": "Wörter pro Kapitel, {{first}} bis {{last}}. Längstes Kapitel: {{longest}} mit {{longestWords}} Wörtern, kürzestes Kapitel: {{shortest}} mit {{shortestWords}}. Durchschnitt {{average}}.",
+      "wellBalanced": "Gut ausgewogen",
+      "somewhatUneven": "Etwas ungleichmäßig",
+      "veryUneven": "Sehr ungleichmäßig",
+      "balance": "{{verdict}} — {{variation}} Abweichung.",
+      "longest_one": "Kapitel {{chapter}} ist das längste ({{count}} Wort).",
+      "longest_other": "Kapitel {{chapter}} ist das längste ({{count}} Wörter)."
+    },
+    "changes": {
+      "title": "Seit dem letzten Build",
+      "noBuild": "Noch kein Build",
+      "nothingChanged": "Seit dem letzten Build hat sich nichts geändert",
+      "added": "Neu",
+      "removed": "Entfernt",
+      "modified": "Geändert",
+      "more_one": "und {{count}} weiteres",
+      "more_other": "und {{count}} weitere",
+      "comparedWith": "Verglichen mit dem Build vom {{date}}"
+    },
+    "mostPresent": {
+      "title": "Am häufigsten · {{collection}}",
+      "chapters": "{{count}} Kap."
+    },
+    "output": {
+      "title": "Ausgabe",
+      "nothingBuilt": "Noch nichts erstellt — führe {{command}} aus",
+      "upToDate": "Aktuell",
+      "outOfDate": "Veraltet",
+      "behind_one": "{{count}} Kapitel zurück",
+      "behind_other": "{{count}} Kapitel zurück"
+    }
+  },
+  "problems": {
+    "kicker": "Qualität · wk check · zuletzt ausgeführt {{when}}",
+    "copy": "Als Text kopieren",
+    "copied": "Kopiert",
+    "copyFailed": "Kopieren fehlgeschlagen",
+    "checkAgain": "Erneut prüfen",
+    "issues": "Meldungen",
+    "showing": "{{shown}} von {{total}} angezeigt",
+    "noMatch": "Mit diesen Filtern gibt es hier nichts.",
+    "summary": "Zusammenfassung",
+    "errors": "Fehler",
+    "errorsNote": "verhindern einen sauberen Build",
+    "warnings": "Warnungen",
+    "warningsNote": "der Build läuft trotzdem",
+    "filesAffected": "Betroffene Dateien",
+    "filesNote": "mit mindestens einer Meldung",
+    "filesClean": "alle Dateien sind in Ordnung",
+    "cleanAreas": "Bereiche ohne Probleme",
+    "ofAreas": "von {{total}}",
+    "areasReporting_one": "{{count}} Bereich meldet Probleme",
+    "areasReporting_other": "{{count}} Bereiche melden Probleme",
+    "allClean": "alle Bereiche sind sauber",
+    "all": "Alle",
+    "filterByLevel": "Nach Schwere filtern",
+    "filterByArea": "Nach Bereich filtern",
+    "byArea": "Nach Bereich",
+    "byAreaDescription": "Meldungen nach Bereich: {{list}}.",
+    "areaIssues_one": "{{area}} {{count}} Meldung",
+    "areaIssues_other": "{{area}} {{count}} Meldungen",
+    "everyAreaReports": "Jeder Bereich meldet etwas.",
+    "footnote": "Warnungen halten einen Build nicht auf, Fehler schon.",
+    "noProblems": "Keine Probleme. {{command}} hat nichts zu beheben gefunden.",
+    "run": "Ausführen: {{command}}",
+    "theFile": "die Datei",
+    "theField": "das Feld"
+  },
+  "placeholder": {
+    "later": "Diese Ansicht kommt in einer späteren Version des Dashboards.",
+    "noSuchScreen": "Dieses Projekt hat keine solche Ansicht."
+  },
+  "hints": {
+    "structure": {
+      "file": {
+        "missing": "Lege {{file}} im Projektordner an: Dieser Projekttyp braucht die Datei."
+      },
+      "directory": {
+        "missing": "Lege den Ordner {{folder}} im Projektordner an: Dieser Projekttyp legt dort Dateien ab."
+      },
+      "naming": {
+        "manuscript": "Kapiteldateien heißen NN-slug.md; beim Neunummerieren werden sie der Reihe nach umbenannt.",
+        "outline": "Gliederungsdateien heißen NN.md; beim Neunummerieren werden sie der Reihe nach umbenannt."
+      }
+    },
+    "syntax": {
+      "yaml": {
+        "invalid": "Korrigiere das YAML in Zeile {{line}}; {{file}} wird ignoriert, bis es fehlerfrei ist.",
+        "invalidNoLine": "Korrigiere das YAML; {{file}} wird ignoriert, bis es fehlerfrei ist."
+      }
+    },
+    "frontmatter": {
+      "missing": "Füge oben in der Datei einen Frontmatter-Block zwischen zwei Zeilen mit --- ein.",
+      "field": {
+        "missing": "Füge {{field}} zum Frontmatter hinzu.",
+        "unknown": "Prüfe {{field}}: ein Tippfehler oder ein Feld, das dieser Projekttyp nicht kennt."
+      }
+    },
+    "references": {
+      "missing": "Lege den Eintrag an oder verwende den genauen Namen eines vorhandenen.",
+      "contributor": {
+        "no-sheet": "Lege für diese Person ein Blatt in contributors/ an, mit demselben Namen wie in config.yaml."
+      }
+    },
+    "drafts": {
+      "missing": "Füge draft: 1 zum Frontmatter hinzu.",
+      "invalid": "Setze draft auf eine ganze Zahl: 1 für die erste Fassung, 2 für die zweite und so weiter."
+    },
+    "timeline": {
+      "chapter": {
+        "missing": "Das Ereignis verweist auf ein Kapitel, das noch nicht geschrieben ist; das kann warten, oder es verweist auf ein anderes Kapitel."
+      },
+      "order": "In Ordnung, wenn beabsichtigt: setze type_options.timeline.allow_non_linear: true in config.yaml."
+    },
+    "config": {
+      "theme": {
+        "unknown": "Setze theme in config.yaml auf eines der verfügbaren Themes."
+      },
+      "format": {
+        "unknown": "Verwende eines der verfügbaren Formate oder installiere das Plugin, das dieses hinzufügt."
+      },
+      "preset": {
+        "unknown": "Setze print_preset in config.yaml auf eine der verfügbaren Vorlagen."
+      }
+    }
+  }
+}

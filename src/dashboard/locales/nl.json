@@ -1,0 +1,250 @@
+{
+  "common": {
+    "untitledProject": "Naamloos project",
+    "language": "Taal",
+    "live": "Live · bijgewerkt {{time}}",
+    "snapshot": "Momentopname · {{date}}",
+    "disconnected": "Het dashboard draait niet meer. Voer {{command}} uit in de projectmap om het terug te halen.",
+    "notFound": "Niet gevonden",
+    "wordDelta_one": "{{delta}} woord",
+    "wordDelta_other": "{{delta}} woorden",
+    "readingMinutes": "{{minutes}} min",
+    "readingHours": "{{hours}} u",
+    "readingHoursMinutes": "{{hours}} u {{minutes}} min"
+  },
+  "level": {
+    "error": "FOUT",
+    "warning": "WAARSCH."
+  },
+  "navigation": {
+    "label": "Project",
+    "groups": {
+      "project": "Project",
+      "world": "Wereld",
+      "quality": "Kwaliteit",
+      "output": "Uitvoer"
+    },
+    "overview": "Overzicht",
+    "manuscript": "Manuscript",
+    "outline": "Opzet",
+    "timeline": "Tijdlijn",
+    "notes": "Notities",
+    "problems": "Problemen",
+    "statistics": "Statistieken",
+    "builds": "Builds"
+  },
+  "projectType": {
+    "novel": "Roman",
+    "essay": "Essay",
+    "paper": "Artikel",
+    "collection": "Bundel"
+  },
+  "collection": {
+    "characters": "Personages",
+    "world": "Locaties",
+    "arguments": "Argumenten",
+    "concepts": "Begrippen",
+    "contributors": "Medewerkers"
+  },
+  "collectionUnit": {
+    "characters_one": "personage",
+    "characters_other": "personages",
+    "world_one": "locatie",
+    "world_other": "locaties",
+    "arguments_one": "argument",
+    "arguments_other": "argumenten",
+    "concepts_one": "begrip",
+    "concepts_other": "begrippen",
+    "contributors_one": "medewerker",
+    "contributors_other": "medewerkers"
+  },
+  "area": {
+    "structure": "Structuur",
+    "syntax": "Syntaxis",
+    "config": "Configuratie",
+    "frontmatter": "Frontmatter",
+    "references": "Verwijzingen",
+    "timeline": "Tijdlijn",
+    "drafts": "Versies",
+    "text": "Tekst",
+    "plugins": "Plug-ins",
+    "other": "Overig"
+  },
+  "overview": {
+    "theme": "Thema {{theme}}",
+    "preset": "Voorinstelling {{preset}}",
+    "by": "door {{authors}}",
+    "buildAll": "Alles bouwen",
+    "building": "Bezig met bouwen…",
+    "keyFigures": "Kerncijfers",
+    "words": {
+      "label": "Woorden",
+      "readingTime": "{{time}} leestijd",
+      "unavailable": "Statistieken niet beschikbaar"
+    },
+    "chapters": {
+      "label": "Geschreven hoofdstukken",
+      "ofOutlined_one": "van {{count}} gepland",
+      "ofOutlined_other": "van {{count}} gepland",
+      "unit_one": "hoofdstuk",
+      "unit_other": "hoofdstukken"
+    },
+    "drafts": {
+      "label": "Versiebeheer",
+      "notUsed": "Niet gebruikt",
+      "noDraftNumbers": "geen enkel hoofdstuk heeft een versienummer",
+      "ofChapters_one": "van {{count}} hoofdstuk",
+      "ofChapters_other": "van {{count}} hoofdstukken",
+      "latest": "nieuwste versie {{draft}}",
+      "average": "gemiddeld {{average}}"
+    },
+    "world": {
+      "label": "Wereld",
+      "entries": "{{count}} {{collection}}",
+      "timelineEvents_one": "{{count}} gebeurtenis op de tijdlijn",
+      "timelineEvents_other": "{{count}} gebeurtenissen op de tijdlijn"
+    },
+    "problems": {
+      "none": "Geen problemen",
+      "nothingFound": "wk check vond niets om op te lossen",
+      "errors_one": "fout",
+      "errors_other": "fouten",
+      "warnings_one": "{{count}} waarschuwing · alles bekijken",
+      "warnings_other": "{{count}} waarschuwingen · alles bekijken",
+      "viewAll": "Alle {{count}} bekijken",
+      "nothingToFix": "Niets op te lossen"
+    },
+    "chart": {
+      "title": "Lengte per hoofdstuk",
+      "empty": "Nog geen hoofdstukken",
+      "average": "gemiddeld {{words}}",
+      "draft": "Versie {{draft}}",
+      "draftRange": "Versies {{from}}–{{to}}",
+      "notTracked": "Zonder versie",
+      "description": "Woorden per hoofdstuk, {{first}} tot {{last}}. Langste hoofdstuk: {{longest}} met {{longestWords}} woorden, kortste hoofdstuk: {{shortest}} met {{shortestWords}}. Gemiddeld {{average}}.",
+      "wellBalanced": "Goed in balans",
+      "somewhatUneven": "Wat ongelijk",
+      "veryUneven": "Erg ongelijk",
+      "balance": "{{verdict}} — {{variation}} spreiding.",
+      "longest_one": "Hoofdstuk {{chapter}} is het langst ({{count}} woord).",
+      "longest_other": "Hoofdstuk {{chapter}} is het langst ({{count}} woorden)."
+    },
+    "changes": {
+      "title": "Sinds de laatste build",
+      "noBuild": "Nog geen build",
+      "nothingChanged": "Niets gewijzigd sinds de laatste build",
+      "added": "Nieuw",
+      "removed": "Verwijderd",
+      "modified": "Gewijzigd",
+      "more_one": "en nog {{count}}",
+      "more_other": "en nog {{count}}",
+      "comparedWith": "Vergeleken met de build van {{date}}"
+    },
+    "mostPresent": {
+      "title": "Meest aanwezig · {{collection}}",
+      "chapters": "{{count}} hfst."
+    },
+    "output": {
+      "title": "Uitvoer",
+      "nothingBuilt": "Nog niets gebouwd — voer {{command}} uit",
+      "upToDate": "Actueel",
+      "outOfDate": "Verouderd",
+      "behind_one": "{{count}} hoofdstuk achter",
+      "behind_other": "{{count}} hoofdstukken achter"
+    }
+  },
+  "problems": {
+    "kicker": "Kwaliteit · wk check · laatst uitgevoerd {{when}}",
+    "copy": "Kopiëren als tekst",
+    "copied": "Gekopieerd",
+    "copyFailed": "Kopiëren mislukt",
+    "checkAgain": "Opnieuw controleren",
+    "issues": "Meldingen",
+    "showing": "{{shown}} van {{total}} getoond",
+    "noMatch": "Niets gevonden met deze filters.",
+    "summary": "Samenvatting",
+    "errors": "Fouten",
+    "errorsNote": "blokkeren een schone build",
+    "warnings": "Waarschuwingen",
+    "warningsNote": "de build gaat gewoon door",
+    "filesAffected": "Betrokken bestanden",
+    "filesNote": "met minstens één melding",
+    "filesClean": "alle bestanden zijn in orde",
+    "cleanAreas": "Onderdelen zonder problemen",
+    "ofAreas": "van {{total}}",
+    "areasReporting_one": "{{count}} onderdeel meldt problemen",
+    "areasReporting_other": "{{count}} onderdelen melden problemen",
+    "allClean": "alle onderdelen zijn in orde",
+    "all": "Alle",
+    "filterByLevel": "Filteren op niveau",
+    "filterByArea": "Filteren op onderdeel",
+    "byArea": "Per onderdeel",
+    "byAreaDescription": "Meldingen per onderdeel: {{list}}.",
+    "areaIssues_one": "{{area}} {{count}} melding",
+    "areaIssues_other": "{{area}} {{count}} meldingen",
+    "everyAreaReports": "Elk onderdeel meldt iets.",
+    "footnote": "Waarschuwingen houden een build niet tegen, fouten wel.",
+    "noProblems": "Geen problemen. {{command}} vond niets om op te lossen.",
+    "run": "Voer {{command}} uit",
+    "theFile": "het bestand",
+    "theField": "het veld"
+  },
+  "placeholder": {
+    "later": "Dit scherm komt in een latere versie van het dashboard.",
+    "noSuchScreen": "Dit project heeft zo'n scherm niet."
+  },
+  "hints": {
+    "structure": {
+      "file": {
+        "missing": "Maak {{file}} aan in de projectmap: dit projecttype heeft het nodig."
+      },
+      "directory": {
+        "missing": "Maak de map {{folder}} aan in de projectmap: dit projecttype bewaart daar bestanden."
+      },
+      "naming": {
+        "manuscript": "Hoofdstukbestanden heten NN-slug.md; hernummeren geeft ze op volgorde een nieuwe naam.",
+        "outline": "Opzetbestanden heten NN.md; hernummeren geeft ze op volgorde een nieuwe naam."
+      }
+    },
+    "syntax": {
+      "yaml": {
+        "invalid": "Herstel de YAML op regel {{line}}; {{file}} wordt genegeerd tot het correct is.",
+        "invalidNoLine": "Herstel de YAML; {{file}} wordt genegeerd tot het correct is."
+      }
+    },
+    "frontmatter": {
+      "missing": "Voeg bovenaan het bestand een frontmatter-blok toe, tussen twee regels met ---.",
+      "field": {
+        "missing": "Voeg {{field}} toe aan de frontmatter.",
+        "unknown": "Controleer {{field}}: het is een typfout, of een veld dat dit projecttype niet kent."
+      }
+    },
+    "references": {
+      "missing": "Voeg het item toe, of gebruik de exacte naam van een bestaand item.",
+      "contributor": {
+        "no-sheet": "Voeg een fiche voor deze medewerker toe in contributors/, met dezelfde naam als in config.yaml."
+      }
+    },
+    "drafts": {
+      "missing": "Voeg draft: 1 toe aan de frontmatter.",
+      "invalid": "Zet draft op een geheel getal: 1 voor een eerste versie, 2 voor de tweede, enzovoort."
+    },
+    "timeline": {
+      "chapter": {
+        "missing": "De gebeurtenis verwijst naar een hoofdstuk dat nog niet geschreven is; dat kan wachten, of laat het naar een ander hoofdstuk verwijzen."
+      },
+      "order": "Prima als het zo bedoeld is: zet type_options.timeline.allow_non_linear: true in config.yaml."
+    },
+    "config": {
+      "theme": {
+        "unknown": "Zet theme in config.yaml op een van de beschikbare thema's."
+      },
+      "format": {
+        "unknown": "Gebruik een van de beschikbare formaten, of installeer de plug-in die dit formaat toevoegt."
+      },
+      "preset": {
+        "unknown": "Zet print_preset in config.yaml op een van de beschikbare voorinstellingen."
+      }
+    }
+  }
+}

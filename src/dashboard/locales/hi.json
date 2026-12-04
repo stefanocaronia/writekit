@@ -1,0 +1,250 @@
+{
+  "common": {
+    "untitledProject": "बिना शीर्षक का प्रोजेक्ट",
+    "language": "भाषा",
+    "live": "लाइव · {{time}} पर अपडेट",
+    "snapshot": "स्नैपशॉट · {{date}}",
+    "disconnected": "डैशबोर्ड अब नहीं चल रहा है। इसे वापस लाने के लिए प्रोजेक्ट फ़ोल्डर में {{command}} चलाएँ।",
+    "notFound": "नहीं मिला",
+    "wordDelta_one": "{{delta}} शब्द",
+    "wordDelta_other": "{{delta}} शब्द",
+    "readingMinutes": "{{minutes}} मिनट",
+    "readingHours": "{{hours}} घंटे",
+    "readingHoursMinutes": "{{hours}} घं {{minutes}} मि"
+  },
+  "level": {
+    "error": "त्रुटि",
+    "warning": "चेतावनी"
+  },
+  "navigation": {
+    "label": "प्रोजेक्ट",
+    "groups": {
+      "project": "प्रोजेक्ट",
+      "world": "दुनिया",
+      "quality": "गुणवत्ता",
+      "output": "आउटपुट"
+    },
+    "overview": "अवलोकन",
+    "manuscript": "पांडुलिपि",
+    "outline": "रूपरेखा",
+    "timeline": "समयरेखा",
+    "notes": "नोट्स",
+    "problems": "समस्याएँ",
+    "statistics": "आँकड़े",
+    "builds": "बिल्ड"
+  },
+  "projectType": {
+    "novel": "उपन्यास",
+    "essay": "निबंध",
+    "paper": "शोध-पत्र",
+    "collection": "संग्रह"
+  },
+  "collection": {
+    "characters": "पात्र",
+    "world": "स्थान",
+    "arguments": "तर्क",
+    "concepts": "अवधारणाएँ",
+    "contributors": "योगदानकर्ता"
+  },
+  "collectionUnit": {
+    "characters_one": "पात्र",
+    "characters_other": "पात्र",
+    "world_one": "स्थान",
+    "world_other": "स्थान",
+    "arguments_one": "तर्क",
+    "arguments_other": "तर्क",
+    "concepts_one": "अवधारणा",
+    "concepts_other": "अवधारणाएँ",
+    "contributors_one": "योगदानकर्ता",
+    "contributors_other": "योगदानकर्ता"
+  },
+  "area": {
+    "structure": "संरचना",
+    "syntax": "सिंटैक्स",
+    "config": "कॉन्फ़िगरेशन",
+    "frontmatter": "फ्रंटमैटर",
+    "references": "संदर्भ",
+    "timeline": "समयरेखा",
+    "drafts": "ड्राफ़्ट",
+    "text": "पाठ",
+    "plugins": "प्लगइन",
+    "other": "अन्य"
+  },
+  "overview": {
+    "theme": "थीम {{theme}}",
+    "preset": "प्रीसेट {{preset}}",
+    "by": "लेखक: {{authors}}",
+    "buildAll": "सब बिल्ड करें",
+    "building": "बिल्ड हो रहा है…",
+    "keyFigures": "मुख्य आँकड़े",
+    "words": {
+      "label": "शब्द",
+      "readingTime": "पढ़ने का समय {{time}}",
+      "unavailable": "आँकड़े उपलब्ध नहीं हैं"
+    },
+    "chapters": {
+      "label": "लिखे गए अध्याय",
+      "ofOutlined_one": "रूपरेखा के {{count}} में से",
+      "ofOutlined_other": "रूपरेखा के {{count}} में से",
+      "unit_one": "अध्याय",
+      "unit_other": "अध्याय"
+    },
+    "drafts": {
+      "label": "ड्राफ़्ट ट्रैकिंग",
+      "notUsed": "उपयोग में नहीं",
+      "noDraftNumbers": "किसी अध्याय में ड्राफ़्ट संख्या नहीं है",
+      "ofChapters_one": "{{count}} अध्याय में से",
+      "ofChapters_other": "{{count}} अध्यायों में से",
+      "latest": "नवीनतम ड्राफ़्ट {{draft}}",
+      "average": "औसत {{average}}"
+    },
+    "world": {
+      "label": "दुनिया",
+      "entries": "{{count}} {{collection}}",
+      "timelineEvents_one": "{{count}} समयरेखा घटना",
+      "timelineEvents_other": "{{count}} समयरेखा घटनाएँ"
+    },
+    "problems": {
+      "none": "कोई समस्या नहीं",
+      "nothingFound": "wk check को ठीक करने लायक कुछ नहीं मिला",
+      "errors_one": "त्रुटि",
+      "errors_other": "त्रुटियाँ",
+      "warnings_one": "{{count}} चेतावनी · सब देखें",
+      "warnings_other": "{{count}} चेतावनियाँ · सब देखें",
+      "viewAll": "सब देखें ({{count}})",
+      "nothingToFix": "ठीक करने को कुछ नहीं"
+    },
+    "chart": {
+      "title": "अध्याय की लंबाई",
+      "empty": "अभी कोई अध्याय नहीं",
+      "average": "औसत {{words}}",
+      "draft": "ड्राफ़्ट {{draft}}",
+      "draftRange": "ड्राफ़्ट {{from}}–{{to}}",
+      "notTracked": "ट्रैक नहीं",
+      "description": "प्रति अध्याय शब्द, {{first}} से {{last}} तक। सबसे लंबा अध्याय {{longest}}, {{longestWords}} शब्द; सबसे छोटा अध्याय {{shortest}}, {{shortestWords}} शब्द। औसत {{average}}।",
+      "wellBalanced": "अच्छा संतुलन",
+      "somewhatUneven": "थोड़ा असमान",
+      "veryUneven": "बहुत असमान",
+      "balance": "{{verdict}} — {{variation}} अंतर।",
+      "longest_one": "अध्याय {{chapter}} सबसे लंबा है ({{count}} शब्द)।",
+      "longest_other": "अध्याय {{chapter}} सबसे लंबा है ({{count}} शब्द)।"
+    },
+    "changes": {
+      "title": "पिछले बिल्ड के बाद से",
+      "noBuild": "अभी कोई बिल्ड नहीं",
+      "nothingChanged": "पिछले बिल्ड के बाद कुछ नहीं बदला",
+      "added": "जोड़ा गया",
+      "removed": "हटाया गया",
+      "modified": "बदला गया",
+      "more_one": "और {{count}} अन्य",
+      "more_other": "और {{count}} अन्य",
+      "comparedWith": "{{date}} के बिल्ड से तुलना"
+    },
+    "mostPresent": {
+      "title": "सबसे अधिक मौजूद · {{collection}}",
+      "chapters": "{{count}} अध्या."
+    },
+    "output": {
+      "title": "आउटपुट",
+      "nothingBuilt": "अभी कुछ बिल्ड नहीं हुआ — {{command}} चलाएँ",
+      "upToDate": "अद्यतन",
+      "outOfDate": "पुराना",
+      "behind_one": "{{count}} अध्याय पीछे",
+      "behind_other": "{{count}} अध्याय पीछे"
+    }
+  },
+  "problems": {
+    "kicker": "गुणवत्ता · wk check · पिछली बार {{when}}",
+    "copy": "टेक्स्ट के रूप में कॉपी करें",
+    "copied": "कॉपी हो गया",
+    "copyFailed": "कॉपी नहीं हो सका",
+    "checkAgain": "फिर से जाँचें",
+    "issues": "समस्याएँ",
+    "showing": "{{total}} में से {{shown}} दिखाई जा रही हैं",
+    "noMatch": "इन फ़िल्टरों के साथ यहाँ कुछ नहीं है।",
+    "summary": "सारांश",
+    "errors": "त्रुटियाँ",
+    "errorsNote": "साफ़ बिल्ड को रोकती हैं",
+    "warnings": "चेतावनियाँ",
+    "warningsNote": "बिल्ड फिर भी चलता है",
+    "filesAffected": "प्रभावित फ़ाइलें",
+    "filesNote": "कम से कम एक समस्या वाली",
+    "filesClean": "सभी फ़ाइलें ठीक हैं",
+    "cleanAreas": "बिना समस्या वाले क्षेत्र",
+    "ofAreas": "{{total}} में से",
+    "areasReporting_one": "{{count}} क्षेत्र में समस्याएँ हैं",
+    "areasReporting_other": "{{count}} क्षेत्रों में समस्याएँ हैं",
+    "allClean": "सभी क्षेत्र ठीक हैं",
+    "all": "सभी",
+    "filterByLevel": "स्तर से फ़िल्टर करें",
+    "filterByArea": "क्षेत्र से फ़िल्टर करें",
+    "byArea": "क्षेत्र के अनुसार",
+    "byAreaDescription": "क्षेत्र के अनुसार समस्याएँ: {{list}}।",
+    "areaIssues_one": "{{area}}: {{count}} समस्या",
+    "areaIssues_other": "{{area}}: {{count}} समस्याएँ",
+    "everyAreaReports": "हर क्षेत्र में कुछ न कुछ है।",
+    "footnote": "चेतावनियाँ बिल्ड नहीं रोकतीं; त्रुटियाँ रोकती हैं।",
+    "noProblems": "कोई समस्या नहीं। {{command}} को ठीक करने लायक कुछ नहीं मिला।",
+    "run": "चलाएँ: {{command}}",
+    "theFile": "फ़ाइल",
+    "theField": "फ़ील्ड"
+  },
+  "placeholder": {
+    "later": "यह स्क्रीन डैशबोर्ड के किसी अगले संस्करण में आएगी।",
+    "noSuchScreen": "इस प्रोजेक्ट में ऐसी कोई स्क्रीन नहीं है।"
+  },
+  "hints": {
+    "structure": {
+      "file": {
+        "missing": "प्रोजेक्ट फ़ोल्डर में {{file}} बनाएँ: इस प्रोजेक्ट प्रकार को इसकी ज़रूरत है।"
+      },
+      "directory": {
+        "missing": "प्रोजेक्ट फ़ोल्डर में {{folder}} फ़ोल्डर बनाएँ: यह प्रोजेक्ट प्रकार अपनी फ़ाइलें वहीं रखता है।"
+      },
+      "naming": {
+        "manuscript": "अध्याय फ़ाइलों के नाम NN-slug.md होते हैं; फिर से क्रमांकन उन्हें क्रम से नया नाम देता है।",
+        "outline": "रूपरेखा फ़ाइलों के नाम NN.md होते हैं; फिर से क्रमांकन उन्हें क्रम से नया नाम देता है।"
+      }
+    },
+    "syntax": {
+      "yaml": {
+        "invalid": "पंक्ति {{line}} पर YAML ठीक करें; जब तक यह सही ढंग से पढ़ी न जाए, {{file}} को अनदेखा किया जाता है।",
+        "invalidNoLine": "YAML ठीक करें; जब तक यह सही ढंग से पढ़ी न जाए, {{file}} को अनदेखा किया जाता है।"
+      }
+    },
+    "frontmatter": {
+      "missing": "फ़ाइल के ऊपर, दो --- पंक्तियों के बीच फ्रंटमैटर ब्लॉक जोड़ें।",
+      "field": {
+        "missing": "फ्रंटमैटर में {{field}} जोड़ें।",
+        "unknown": "{{field}} जाँचें: यह टाइपिंग की गलती है, या ऐसा फ़ील्ड जिसे यह प्रोजेक्ट प्रकार नहीं जानता।"
+      }
+    },
+    "references": {
+      "missing": "प्रविष्टि जोड़ें, या किसी मौजूदा प्रविष्टि का सटीक नाम इस्तेमाल करें।",
+      "contributor": {
+        "no-sheet": "contributors/ में इस योगदानकर्ता के लिए एक शीट जोड़ें, उसी नाम से जो config.yaml में है।"
+      }
+    },
+    "drafts": {
+      "missing": "फ्रंटमैटर में draft: 1 जोड़ें।",
+      "invalid": "draft को पूर्ण संख्या पर सेट करें: पहले ड्राफ़्ट के लिए 1, दूसरे के लिए 2, इत्यादि।"
+    },
+    "timeline": {
+      "chapter": {
+        "missing": "घटना ऐसे अध्याय की ओर इशारा करती है जो अभी लिखा नहीं गया; यह इंतज़ार कर सकती है, या किसी दूसरे अध्याय की ओर इशारा कर सकती है।"
+      },
+      "order": "अगर जानबूझकर है तो ठीक है: config.yaml में type_options.timeline.allow_non_linear: true सेट करें।"
+    },
+    "config": {
+      "theme": {
+        "unknown": "config.yaml में theme को उपलब्ध थीम में से किसी एक पर सेट करें।"
+      },
+      "format": {
+        "unknown": "उपलब्ध फ़ॉर्मैट में से कोई एक इस्तेमाल करें, या वह प्लगइन इंस्टॉल करें जो यह फ़ॉर्मैट जोड़ता है।"
+      },
+      "preset": {
+        "unknown": "config.yaml में print_preset को उपलब्ध प्रीसेट में से किसी एक पर सेट करें।"
+      }
+    }
+  }
+}

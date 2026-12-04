@@ -127,7 +127,7 @@ const translateInit = new Command("init")
         await writeFile(join(targetDir, "AGENTS.md"), buildTranslationAgentsMd(translationConfig));
 
         // 10. .gitignore + README.md
-        await writeFile(join(targetDir, ".gitignore"), "build/\n");
+        await writeFile(join(targetDir, ".gitignore"), "build/\n.writekit/dashboard.*\n");
         await writeFile(join(targetDir, "README.md"), buildTranslationReadme(config, targetLang));
 
         // 11. Copy custom local type if applicable

@@ -259,7 +259,7 @@ export const initCommand = new Command("init")
         await writeFile(join(projectDir, "README.md"), buildReadme(options, typeDef));
 
         // .gitignore
-        await writeFile(join(projectDir, ".gitignore"), "build/\n");
+        await writeFile(join(projectDir, ".gitignore"), "build/\n.writekit/dashboard.*\n");
 
         // AGENTS.md + docs
         await ensureAgentsMd(projectDir, options.type);

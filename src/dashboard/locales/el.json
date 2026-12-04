@@ -1,0 +1,250 @@
+{
+  "common": {
+    "untitledProject": "Έργο χωρίς τίτλο",
+    "language": "Γλώσσα",
+    "live": "Ζωντανά · ενημέρωση {{time}}",
+    "snapshot": "Στιγμιότυπο · {{date}}",
+    "disconnected": "Ο πίνακας ελέγχου δεν εκτελείται πια. Εκτελέστε {{command}} στον φάκελο του έργου για να τον επαναφέρετε.",
+    "notFound": "Δεν βρέθηκε",
+    "wordDelta_one": "{{delta}} λέξη",
+    "wordDelta_other": "{{delta}} λέξεις",
+    "readingMinutes": "{{minutes}} λεπ.",
+    "readingHours": "{{hours}} ώ.",
+    "readingHoursMinutes": "{{hours}} ώ. {{minutes}} λ."
+  },
+  "level": {
+    "error": "ΣΦΑΛΜΑ",
+    "warning": "ΠΡΟΣΟΧΗ"
+  },
+  "navigation": {
+    "label": "Έργο",
+    "groups": {
+      "project": "Έργο",
+      "world": "Κόσμος",
+      "quality": "Ποιότητα",
+      "output": "Έξοδος"
+    },
+    "overview": "Επισκόπηση",
+    "manuscript": "Χειρόγραφο",
+    "outline": "Σχεδιάγραμμα",
+    "timeline": "Χρονολόγιο",
+    "notes": "Σημειώσεις",
+    "problems": "Προβλήματα",
+    "statistics": "Στατιστικά",
+    "builds": "Δομήσεις"
+  },
+  "projectType": {
+    "novel": "Μυθιστόρημα",
+    "essay": "Δοκίμιο",
+    "paper": "Άρθρο",
+    "collection": "Συλλογή"
+  },
+  "collection": {
+    "characters": "Χαρακτήρες",
+    "world": "Τοποθεσίες",
+    "arguments": "Επιχειρήματα",
+    "concepts": "Έννοιες",
+    "contributors": "Συντελεστές"
+  },
+  "collectionUnit": {
+    "characters_one": "χαρακτήρας",
+    "characters_other": "χαρακτήρες",
+    "world_one": "τοποθεσία",
+    "world_other": "τοποθεσίες",
+    "arguments_one": "επιχείρημα",
+    "arguments_other": "επιχειρήματα",
+    "concepts_one": "έννοια",
+    "concepts_other": "έννοιες",
+    "contributors_one": "συντελεστής",
+    "contributors_other": "συντελεστές"
+  },
+  "area": {
+    "structure": "Δομή",
+    "syntax": "Σύνταξη",
+    "config": "Ρυθμίσεις",
+    "frontmatter": "Μεταδεδομένα",
+    "references": "Αναφορές",
+    "timeline": "Χρονολόγιο",
+    "drafts": "Προσχέδια",
+    "text": "Κείμενο",
+    "plugins": "Πρόσθετα",
+    "other": "Άλλο"
+  },
+  "overview": {
+    "theme": "Θέμα {{theme}}",
+    "preset": "Προρύθμιση {{preset}}",
+    "by": "από {{authors}}",
+    "buildAll": "Δόμηση όλων",
+    "building": "Δόμηση…",
+    "keyFigures": "Βασικά μεγέθη",
+    "words": {
+      "label": "Λέξεις",
+      "readingTime": "{{time}} ανάγνωσης",
+      "unavailable": "Τα στατιστικά δεν είναι διαθέσιμα"
+    },
+    "chapters": {
+      "label": "Γραμμένα κεφάλαια",
+      "ofOutlined_one": "από {{count}} στο σχεδιάγραμμα",
+      "ofOutlined_other": "από {{count}} στο σχεδιάγραμμα",
+      "unit_one": "κεφάλαιο",
+      "unit_other": "κεφάλαια"
+    },
+    "drafts": {
+      "label": "Παρακολούθηση προσχεδίων",
+      "notUsed": "Δεν χρησιμοποιείται",
+      "noDraftNumbers": "κανένα κεφάλαιο δεν έχει αριθμό προσχεδίου",
+      "ofChapters_one": "από {{count}} κεφάλαιο",
+      "ofChapters_other": "από {{count}} κεφάλαια",
+      "latest": "τελευταίο προσχέδιο {{draft}}",
+      "average": "μέσος όρος {{average}}"
+    },
+    "world": {
+      "label": "Κόσμος",
+      "entries": "{{count}} {{collection}}",
+      "timelineEvents_one": "{{count}} γεγονός χρονολογίου",
+      "timelineEvents_other": "{{count}} γεγονότα χρονολογίου"
+    },
+    "problems": {
+      "none": "Κανένα πρόβλημα",
+      "nothingFound": "Το wk check δεν βρήκε τίποτα για διόρθωση",
+      "errors_one": "σφάλμα",
+      "errors_other": "σφάλματα",
+      "warnings_one": "{{count}} προειδοποίηση · προβολή όλων",
+      "warnings_other": "{{count}} προειδοποιήσεις · προβολή όλων",
+      "viewAll": "Προβολή όλων ({{count}})",
+      "nothingToFix": "Τίποτα για διόρθωση"
+    },
+    "chart": {
+      "title": "Μήκος κεφαλαίων",
+      "empty": "Δεν υπάρχουν κεφάλαια ακόμη",
+      "average": "μέσος όρος {{words}}",
+      "draft": "Προσχέδιο {{draft}}",
+      "draftRange": "Προσχέδια {{from}}–{{to}}",
+      "notTracked": "Χωρίς προσχέδιο",
+      "description": "Λέξεις ανά κεφάλαιο, από {{first}} έως {{last}}. Μεγαλύτερο το κεφάλαιο {{longest}} με {{longestWords}} λέξεις, μικρότερο το κεφάλαιο {{shortest}} με {{shortestWords}}. Μέσος όρος {{average}}.",
+      "wellBalanced": "Καλή ισορροπία",
+      "somewhatUneven": "Κάπως ανισόρροπο",
+      "veryUneven": "Πολύ ανισόρροπο",
+      "balance": "{{verdict}} — απόκλιση {{variation}}.",
+      "longest_one": "Το κεφάλαιο {{chapter}} είναι το μεγαλύτερο ({{count}} λέξη).",
+      "longest_other": "Το κεφάλαιο {{chapter}} είναι το μεγαλύτερο ({{count}} λέξεις)."
+    },
+    "changes": {
+      "title": "Από την τελευταία δόμηση",
+      "noBuild": "Καμία δόμηση ακόμη",
+      "nothingChanged": "Τίποτα δεν άλλαξε από την τελευταία δόμηση",
+      "added": "Προστέθηκε",
+      "removed": "Αφαιρέθηκε",
+      "modified": "Άλλαξε",
+      "more_one": "και {{count}} ακόμη",
+      "more_other": "και {{count}} ακόμη",
+      "comparedWith": "Σύγκριση με τη δόμηση της {{date}}"
+    },
+    "mostPresent": {
+      "title": "Συχνότερη παρουσία · {{collection}}",
+      "chapters": "{{count}} κεφ."
+    },
+    "output": {
+      "title": "Έξοδος",
+      "nothingBuilt": "Δεν έχει δομηθεί τίποτα ακόμη — εκτελέστε {{command}}",
+      "upToDate": "Ενημερωμένο",
+      "outOfDate": "Παλιό",
+      "behind_one": "{{count}} κεφάλαιο πίσω",
+      "behind_other": "{{count}} κεφάλαια πίσω"
+    }
+  },
+  "problems": {
+    "kicker": "Ποιότητα · wk check · τελευταία εκτέλεση {{when}}",
+    "copy": "Αντιγραφή ως κείμενο",
+    "copied": "Αντιγράφηκε",
+    "copyFailed": "Η αντιγραφή απέτυχε",
+    "checkAgain": "Νέος έλεγχος",
+    "issues": "Ζητήματα",
+    "showing": "Εμφανίζονται {{shown}} από {{total}}",
+    "noMatch": "Τίποτα με αυτά τα φίλτρα.",
+    "summary": "Σύνοψη",
+    "errors": "Σφάλματα",
+    "errorsNote": "εμποδίζουν μια καθαρή δόμηση",
+    "warnings": "Προειδοποιήσεις",
+    "warningsNote": "η δόμηση εκτελείται κανονικά",
+    "filesAffected": "Αρχεία με ζητήματα",
+    "filesNote": "με τουλάχιστον ένα ζήτημα",
+    "filesClean": "όλα τα αρχεία είναι εντάξει",
+    "cleanAreas": "Τομείς χωρίς προβλήματα",
+    "ofAreas": "από {{total}}",
+    "areasReporting_one": "{{count}} τομέας έχει προβλήματα",
+    "areasReporting_other": "{{count}} τομείς έχουν προβλήματα",
+    "allClean": "όλοι οι τομείς είναι εντάξει",
+    "all": "Όλα",
+    "filterByLevel": "Φίλτρο κατά επίπεδο",
+    "filterByArea": "Φίλτρο κατά τομέα",
+    "byArea": "Ανά τομέα",
+    "byAreaDescription": "Ζητήματα ανά τομέα: {{list}}.",
+    "areaIssues_one": "{{area}}: {{count}} ζήτημα",
+    "areaIssues_other": "{{area}}: {{count}} ζητήματα",
+    "everyAreaReports": "Όλοι οι τομείς αναφέρουν κάτι.",
+    "footnote": "Οι προειδοποιήσεις δεν σταματούν τη δόμηση· τα σφάλματα τη σταματούν.",
+    "noProblems": "Κανένα πρόβλημα. Το {{command}} δεν βρήκε τίποτα για διόρθωση.",
+    "run": "Εκτελέστε {{command}}",
+    "theFile": "το αρχείο",
+    "theField": "το πεδίο"
+  },
+  "placeholder": {
+    "later": "Αυτή η οθόνη θα έρθει σε επόμενη έκδοση του πίνακα ελέγχου.",
+    "noSuchScreen": "Αυτό το έργο δεν έχει τέτοια οθόνη."
+  },
+  "hints": {
+    "structure": {
+      "file": {
+        "missing": "Δημιουργήστε το {{file}} στον φάκελο του έργου: το χρειάζεται αυτός ο τύπος έργου."
+      },
+      "directory": {
+        "missing": "Δημιουργήστε τον φάκελο {{folder}} στον φάκελο του έργου: εκεί κρατά αρχεία αυτός ο τύπος έργου."
+      },
+      "naming": {
+        "manuscript": "Τα αρχεία κεφαλαίων ονομάζονται NN-slug.md· η επαναρίθμηση τα μετονομάζει με τη σειρά.",
+        "outline": "Τα αρχεία του σχεδιαγράμματος ονομάζονται NN.md· η επαναρίθμηση τα μετονομάζει με τη σειρά."
+      }
+    },
+    "syntax": {
+      "yaml": {
+        "invalid": "Διορθώστε το YAML στη γραμμή {{line}}· το {{file}} αγνοείται μέχρι να διαβάζεται σωστά.",
+        "invalidNoLine": "Διορθώστε το YAML· το {{file}} αγνοείται μέχρι να διαβάζεται σωστά."
+      }
+    },
+    "frontmatter": {
+      "missing": "Προσθέστε ένα μπλοκ μεταδεδομένων στην αρχή του αρχείου, ανάμεσα σε δύο γραμμές ---.",
+      "field": {
+        "missing": "Προσθέστε το {{field}} στα μεταδεδομένα.",
+        "unknown": "Ελέγξτε το {{field}}: είναι τυπογραφικό λάθος ή πεδίο που δεν γνωρίζει αυτός ο τύπος έργου."
+      }
+    },
+    "references": {
+      "missing": "Προσθέστε την καταχώριση ή χρησιμοποιήστε το ακριβές όνομα μιας υπάρχουσας.",
+      "contributor": {
+        "no-sheet": "Προσθέστε ένα φύλλο για αυτόν τον συντελεστή στο contributors/, με το ίδιο όνομα όπως στο config.yaml."
+      }
+    },
+    "drafts": {
+      "missing": "Προσθέστε draft: 1 στα μεταδεδομένα.",
+      "invalid": "Ορίστε το draft σε ακέραιο αριθμό: 1 για το πρώτο προσχέδιο, 2 για το δεύτερο κ.ο.κ."
+    },
+    "timeline": {
+      "chapter": {
+        "missing": "Το γεγονός παραπέμπει σε κεφάλαιο που δεν έχει γραφτεί ακόμη· μπορεί να περιμένει ή να παραπέμψει σε άλλο κεφάλαιο."
+      },
+      "order": "Αν είναι σκόπιμο: ορίστε type_options.timeline.allow_non_linear: true στο config.yaml."
+    },
+    "config": {
+      "theme": {
+        "unknown": "Ορίστε το theme στο config.yaml σε ένα από τα διαθέσιμα θέματα."
+      },
+      "format": {
+        "unknown": "Χρησιμοποιήστε μία από τις διαθέσιμες μορφές ή εγκαταστήστε το πρόσθετο που προσθέτει αυτήν."
+      },
+      "preset": {
+        "unknown": "Ορίστε το print_preset στο config.yaml σε μία από τις διαθέσιμες προρυθμίσεις."
+      }
+    }
+  }
+}

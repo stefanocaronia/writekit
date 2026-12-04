@@ -1,0 +1,26 @@
+.status-pill {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    border-radius: var(--radius-pill);
+    padding: var(--space-2) var(--space-5);
+}
+
+.status-pill--live {
+    color: var(--color-ok);
+    background: var(--color-ok-soft);
+}
+
+.status-pill--static {
+    color: var(--color-text-muted);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+}
+
+.status-pill__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-ok);
+}

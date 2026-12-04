@@ -1,0 +1,250 @@
+{
+  "common": {
+    "untitledProject": "Adsız proje",
+    "language": "Dil",
+    "live": "Canlı · {{time}} güncellendi",
+    "snapshot": "Anlık görüntü · {{date}}",
+    "disconnected": "Pano artık çalışmıyor. Geri getirmek için proje klasöründe {{command}} komutunu çalıştırın.",
+    "notFound": "Bulunamadı",
+    "wordDelta_one": "{{delta}} kelime",
+    "wordDelta_other": "{{delta}} kelime",
+    "readingMinutes": "{{minutes}} dk",
+    "readingHours": "{{hours}} sa",
+    "readingHoursMinutes": "{{hours}} sa {{minutes}} dk"
+  },
+  "level": {
+    "error": "HATA",
+    "warning": "UYARI"
+  },
+  "navigation": {
+    "label": "Proje",
+    "groups": {
+      "project": "Proje",
+      "world": "Dünya",
+      "quality": "Kalite",
+      "output": "Çıktı"
+    },
+    "overview": "Genel bakış",
+    "manuscript": "Metin",
+    "outline": "Plan",
+    "timeline": "Zaman çizelgesi",
+    "notes": "Notlar",
+    "problems": "Sorunlar",
+    "statistics": "İstatistikler",
+    "builds": "Derlemeler"
+  },
+  "projectType": {
+    "novel": "Roman",
+    "essay": "Deneme",
+    "paper": "Makale",
+    "collection": "Derleme kitap"
+  },
+  "collection": {
+    "characters": "Karakterler",
+    "world": "Mekânlar",
+    "arguments": "Argümanlar",
+    "concepts": "Kavramlar",
+    "contributors": "Katkıda bulunanlar"
+  },
+  "collectionUnit": {
+    "characters_one": "karakter",
+    "characters_other": "karakter",
+    "world_one": "mekân",
+    "world_other": "mekân",
+    "arguments_one": "argüman",
+    "arguments_other": "argüman",
+    "concepts_one": "kavram",
+    "concepts_other": "kavram",
+    "contributors_one": "katkıda bulunan",
+    "contributors_other": "katkıda bulunan"
+  },
+  "area": {
+    "structure": "Yapı",
+    "syntax": "Söz dizimi",
+    "config": "Yapılandırma",
+    "frontmatter": "Ön bilgi",
+    "references": "Göndermeler",
+    "timeline": "Zaman çizelgesi",
+    "drafts": "Taslaklar",
+    "text": "Metin",
+    "plugins": "Eklentiler",
+    "other": "Diğer"
+  },
+  "overview": {
+    "theme": "Tema {{theme}}",
+    "preset": "Hazır ayar {{preset}}",
+    "by": "Yazan: {{authors}}",
+    "buildAll": "Tümünü derle",
+    "building": "Derleniyor…",
+    "keyFigures": "Temel göstergeler",
+    "words": {
+      "label": "Kelime",
+      "readingTime": "{{time}} okuma süresi",
+      "unavailable": "İstatistikler kullanılamıyor"
+    },
+    "chapters": {
+      "label": "Yazılan bölümler",
+      "ofOutlined_one": "/ planlanan {{count}}",
+      "ofOutlined_other": "/ planlanan {{count}}",
+      "unit_one": "bölüm",
+      "unit_other": "bölüm"
+    },
+    "drafts": {
+      "label": "Taslak takibi",
+      "notUsed": "Kullanılmıyor",
+      "noDraftNumbers": "hiçbir bölümün taslak numarası yok",
+      "ofChapters_one": "/ {{count}} bölüm",
+      "ofChapters_other": "/ {{count}} bölüm",
+      "latest": "son taslak {{draft}}",
+      "average": "ortalama {{average}}"
+    },
+    "world": {
+      "label": "Dünya",
+      "entries": "{{count}} {{collection}}",
+      "timelineEvents_one": "{{count}} zaman çizelgesi olayı",
+      "timelineEvents_other": "{{count}} zaman çizelgesi olayı"
+    },
+    "problems": {
+      "none": "Sorun yok",
+      "nothingFound": "wk check düzeltilecek bir şey bulmadı",
+      "errors_one": "hata",
+      "errors_other": "hata",
+      "warnings_one": "{{count}} uyarı · tümünü gör",
+      "warnings_other": "{{count}} uyarı · tümünü gör",
+      "viewAll": "Tümünü gör ({{count}})",
+      "nothingToFix": "Düzeltilecek bir şey yok"
+    },
+    "chart": {
+      "title": "Bölüm uzunluğu",
+      "empty": "Henüz bölüm yok",
+      "average": "ortalama {{words}}",
+      "draft": "Taslak {{draft}}",
+      "draftRange": "Taslak {{from}}–{{to}}",
+      "notTracked": "Takip edilmiyor",
+      "description": "Bölüm başına kelime, {{first}} ile {{last}} arası. En uzun bölüm {{longest}}: {{longestWords}} kelime; en kısa bölüm {{shortest}}: {{shortestWords}}. Ortalama {{average}}.",
+      "wellBalanced": "Dengeli",
+      "somewhatUneven": "Biraz dengesiz",
+      "veryUneven": "Çok dengesiz",
+      "balance": "{{verdict}} — {{variation}} sapma.",
+      "longest_one": "En uzun bölüm {{chapter}} ({{count}} kelime).",
+      "longest_other": "En uzun bölüm {{chapter}} ({{count}} kelime)."
+    },
+    "changes": {
+      "title": "Son derlemeden beri",
+      "noBuild": "Henüz derleme yok",
+      "nothingChanged": "Son derlemeden beri hiçbir şey değişmedi",
+      "added": "Eklendi",
+      "removed": "Silindi",
+      "modified": "Değişti",
+      "more_one": "ve {{count}} tane daha",
+      "more_other": "ve {{count}} tane daha",
+      "comparedWith": "{{date}} tarihli derlemeyle karşılaştırıldı"
+    },
+    "mostPresent": {
+      "title": "En çok geçenler · {{collection}}",
+      "chapters": "{{count}} böl."
+    },
+    "output": {
+      "title": "Çıktı",
+      "nothingBuilt": "Henüz hiçbir şey derlenmedi — {{command}} çalıştırın",
+      "upToDate": "Güncel",
+      "outOfDate": "Eski",
+      "behind_one": "{{count}} bölüm geride",
+      "behind_other": "{{count}} bölüm geride"
+    }
+  },
+  "problems": {
+    "kicker": "Kalite · wk check · son çalıştırma {{when}}",
+    "copy": "Metin olarak kopyala",
+    "copied": "Kopyalandı",
+    "copyFailed": "Kopyalanamadı",
+    "checkAgain": "Yeniden denetle",
+    "issues": "Sorunlar",
+    "showing": "{{total}} sorundan {{shown}} gösteriliyor",
+    "noMatch": "Bu filtrelerle sonuç yok.",
+    "summary": "Özet",
+    "errors": "Hatalar",
+    "errorsNote": "temiz bir derlemeyi engeller",
+    "warnings": "Uyarılar",
+    "warningsNote": "derleme yine de çalışır",
+    "filesAffected": "Etkilenen dosyalar",
+    "filesNote": "en az bir sorunu olan",
+    "filesClean": "tüm dosyalar sorunsuz",
+    "cleanAreas": "Sorunsuz alanlar",
+    "ofAreas": "/ {{total}}",
+    "areasReporting_one": "{{count}} alanda sorun var",
+    "areasReporting_other": "{{count}} alanda sorun var",
+    "allClean": "tüm alanlar sorunsuz",
+    "all": "Tümü",
+    "filterByLevel": "Düzeye göre filtrele",
+    "filterByArea": "Alana göre filtrele",
+    "byArea": "Alana göre",
+    "byAreaDescription": "Alana göre sorunlar: {{list}}.",
+    "areaIssues_one": "{{area}}: {{count}} sorun",
+    "areaIssues_other": "{{area}}: {{count}} sorun",
+    "everyAreaReports": "Her alanda bildirilen bir şey var.",
+    "footnote": "Uyarılar derlemeyi durdurmaz; hatalar durdurur.",
+    "noProblems": "Sorun yok. {{command}} düzeltilecek bir şey bulmadı.",
+    "run": "Çalıştırın: {{command}}",
+    "theFile": "dosya",
+    "theField": "alan"
+  },
+  "placeholder": {
+    "later": "Bu ekran panonun sonraki bir sürümünde gelecek.",
+    "noSuchScreen": "Bu projede böyle bir ekran yok."
+  },
+  "hints": {
+    "structure": {
+      "file": {
+        "missing": "Proje klasöründe {{file}} oluşturun: bu proje türü buna ihtiyaç duyar."
+      },
+      "directory": {
+        "missing": "Proje klasöründe {{folder}} klasörünü oluşturun: bu proje türü dosyalarını orada tutar."
+      },
+      "naming": {
+        "manuscript": "Bölüm dosyaları NN-slug.md biçiminde adlandırılır; yeniden numaralandırma onları sırayla yeniden adlandırır.",
+        "outline": "Plan dosyaları NN.md biçiminde adlandırılır; yeniden numaralandırma onları sırayla yeniden adlandırır."
+      }
+    },
+    "syntax": {
+      "yaml": {
+        "invalid": "{{line}}. satırdaki YAML hatasını düzeltin; {{file}} hatasız okunana kadar yok sayılır.",
+        "invalidNoLine": "YAML hatasını düzeltin; {{file}} hatasız okunana kadar yok sayılır."
+      }
+    },
+    "frontmatter": {
+      "missing": "Dosyanın başına, iki --- satırı arasına bir ön bilgi bloğu ekleyin.",
+      "field": {
+        "missing": "Ön bilgiye {{field}} ekleyin.",
+        "unknown": "{{field}} alanını kontrol edin: bir yazım hatası ya da bu proje türünün tanımadığı bir alan."
+      }
+    },
+    "references": {
+      "missing": "Kaydı ekleyin ya da var olan bir kaydın tam adını kullanın.",
+      "contributor": {
+        "no-sheet": "Bu katkıda bulunan için contributors/ klasörüne, config.yaml dosyasındakiyle aynı adda bir sayfa ekleyin."
+      }
+    },
+    "drafts": {
+      "missing": "Ön bilgiye draft: 1 ekleyin.",
+      "invalid": "draft değerini bir tam sayı yapın: ilk taslak için 1, ikinci için 2 vb."
+    },
+    "timeline": {
+      "chapter": {
+        "missing": "Olay henüz yazılmamış bir bölümü gösteriyor; bekleyebilir ya da başka bir bölümü gösterebilir."
+      },
+      "order": "Bilerek yapıldıysa sorun değil: config.yaml dosyasında type_options.timeline.allow_non_linear: true ayarlayın."
+    },
+    "config": {
+      "theme": {
+        "unknown": "config.yaml dosyasındaki theme değerini kullanılabilir temalardan biri yapın."
+      },
+      "format": {
+        "unknown": "Kullanılabilir biçimlerden birini kullanın ya da bu biçimi ekleyen eklentiyi yükleyin."
+      },
+      "preset": {
+        "unknown": "config.yaml dosyasındaki print_preset değerini kullanılabilir hazır ayarlardan biri yapın."
+      }
+    }
+  }
+}

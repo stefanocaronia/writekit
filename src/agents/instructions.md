@@ -44,6 +44,9 @@ wk rename character "Old" "New"  # updates everywhere
 wk check                         # validate project
 wk build                         # generate output
 wk stats                         # word count, balance
+wk dashboard                     # open the read-only project dashboard in the browser; returns at once
+wk dashboard --stop              # stop the dashboard server
+                                 # no browser? `wk build` writes build/dashboard/index.html
 ```
 
 See `README.md` for the full list.

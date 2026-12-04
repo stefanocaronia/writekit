@@ -284,6 +284,22 @@ Each target is a full writekit project — `wk check` and `wk build` work on it 
 | `wk sync` | Synchronize derived fields — contributor roles, AGENTS.md, reports |
 | `wk stats` | Show detailed statistics — word count, reading time, chapter balance, word frequency (`--json` for machine-readable output) |
 
+### Dashboard
+
+`wk dashboard` opens the project dashboard in your browser: chapters with their word counts and drafts, the outline, characters, locations and the other collections of the project type, the timeline, notes, statistics, the problems `wk check` finds, and the built files with what changed since the last build. It is read-only — it never changes your files — and updates by itself while you write. Its only actions are "check again" and "build".
+
+| Command | What it does |
+|---|---|
+| `wk dashboard` | Start the dashboard in the background, open it in the browser and return at once. Run it again to reopen the one already running. |
+| `wk dashboard --port <number>` | First port to try (default: the last one used, else 4173; the next 20 are tried when it is taken) |
+| `wk dashboard --no-open` | Only print the address, do not open the browser |
+| `wk dashboard --foreground` | Run the server in this terminal until Ctrl+C |
+| `wk dashboard --stop` | Stop the dashboard of this project |
+
+The server listens only on this computer (`127.0.0.1`) and keeps running until `wk dashboard --stop` or a restart. Its address and process are recorded in `.writekit/dashboard.json`, its output in `.writekit/dashboard.log`.
+
+Where no browser can reach a server, `wk build` also writes a static copy of the dashboard, `build/dashboard/index.html`: a single file you can open anywhere, showing the project as it was at that build.
+
 ### Themes
 
 Themes control how your book looks in HTML, ePub, and DOCX formats.
@@ -615,6 +631,10 @@ The `language` field controls editorial labels ("Table of Contents", "Colophon",
 | `pt` | Portuguese | `ja` | Japanese | | |
 
 Chinese and Japanese use native numerals for parts and chapters (第一部, 第一章). Korean uses 제1부, 제1장.
+
+#### Dashboard languages
+
+The project dashboard is translated into the same languages, with a language menu at the bottom of its left column; Arabic is laid out right to left. To improve a translation or add a language, in writekit or in your own project, see [Dashboard translations](docs/dashboard-translations.md).
 
 ### style.yaml
 

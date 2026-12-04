@@ -1,0 +1,233 @@
+{
+  "common": {
+    "untitledProject": "제목 없는 프로젝트",
+    "language": "언어",
+    "live": "실시간 · {{time}} 업데이트",
+    "snapshot": "스냅샷 · {{date}}",
+    "disconnected": "대시보드가 더 이상 실행되고 있지 않습니다. 프로젝트 폴더에서 {{command}} 명령을 실행하면 다시 열립니다.",
+    "notFound": "찾을 수 없음",
+    "wordDelta_other": "{{delta}}단어",
+    "readingMinutes": "{{minutes}}분",
+    "readingHours": "{{hours}}시간",
+    "readingHoursMinutes": "{{hours}}시간 {{minutes}}분"
+  },
+  "level": {
+    "error": "오류",
+    "warning": "경고"
+  },
+  "navigation": {
+    "label": "프로젝트",
+    "groups": {
+      "project": "프로젝트",
+      "world": "세계관",
+      "quality": "품질",
+      "output": "출력"
+    },
+    "overview": "개요",
+    "manuscript": "원고",
+    "outline": "아웃라인",
+    "timeline": "타임라인",
+    "notes": "메모",
+    "problems": "문제",
+    "statistics": "통계",
+    "builds": "빌드"
+  },
+  "projectType": {
+    "novel": "소설",
+    "essay": "에세이",
+    "paper": "논문",
+    "collection": "작품집"
+  },
+  "collection": {
+    "characters": "등장인물",
+    "world": "장소",
+    "arguments": "논점",
+    "concepts": "개념",
+    "contributors": "기여자"
+  },
+  "collectionUnit": {
+    "characters_other": "명의 등장인물",
+    "world_other": "곳의 장소",
+    "arguments_other": "개의 논점",
+    "concepts_other": "개의 개념",
+    "contributors_other": "명의 기여자"
+  },
+  "area": {
+    "structure": "구조",
+    "syntax": "구문",
+    "config": "설정",
+    "frontmatter": "프런트매터",
+    "references": "참조",
+    "timeline": "타임라인",
+    "drafts": "초안",
+    "text": "텍스트",
+    "plugins": "플러그인",
+    "other": "기타"
+  },
+  "overview": {
+    "theme": "테마 {{theme}}",
+    "preset": "프리셋 {{preset}}",
+    "by": "저자: {{authors}}",
+    "buildAll": "모두 빌드",
+    "building": "빌드 중…",
+    "keyFigures": "주요 지표",
+    "words": {
+      "label": "단어 수",
+      "readingTime": "읽는 시간 {{time}}",
+      "unavailable": "통계를 사용할 수 없음"
+    },
+    "chapters": {
+      "label": "작성한 장",
+      "ofOutlined_other": "/ 아웃라인 {{count}}장",
+      "unit_other": "장"
+    },
+    "drafts": {
+      "label": "초안 추적",
+      "notUsed": "사용 안 함",
+      "noDraftNumbers": "초안 번호가 있는 장이 없음",
+      "ofChapters_other": "/ 전체 {{count}}장",
+      "latest": "최신 초안 {{draft}}",
+      "average": "평균 {{average}}"
+    },
+    "world": {
+      "label": "세계관",
+      "entries": "{{count}}{{collection}}",
+      "timelineEvents_other": "타임라인 사건 {{count}}개"
+    },
+    "problems": {
+      "none": "문제 없음",
+      "nothingFound": "wk check에서 고칠 것을 찾지 못했습니다",
+      "errors_other": "개 오류",
+      "warnings_other": "경고 {{count}}개 · 모두 보기",
+      "viewAll": "모두 보기({{count}})",
+      "nothingToFix": "고칠 것이 없습니다"
+    },
+    "chart": {
+      "title": "장 길이",
+      "empty": "아직 장이 없습니다",
+      "average": "평균 {{words}}",
+      "draft": "초안 {{draft}}",
+      "draftRange": "초안 {{from}}–{{to}}",
+      "notTracked": "추적 안 함",
+      "description": "장별 단어 수, {{first}}장부터 {{last}}장까지. 가장 긴 장은 {{longest}}장({{longestWords}}단어), 가장 짧은 장은 {{shortest}}장({{shortestWords}}단어). 평균 {{average}}단어.",
+      "wellBalanced": "균형 잡힘",
+      "somewhatUneven": "다소 고르지 않음",
+      "veryUneven": "매우 고르지 않음",
+      "balance": "{{verdict}} — 편차 {{variation}}.",
+      "longest_other": "{{chapter}}장이 가장 깁니다({{count}}단어)."
+    },
+    "changes": {
+      "title": "마지막 빌드 이후",
+      "noBuild": "아직 빌드하지 않음",
+      "nothingChanged": "마지막 빌드 이후 변경 사항 없음",
+      "added": "추가됨",
+      "removed": "삭제됨",
+      "modified": "수정됨",
+      "more_other": "외 {{count}}개",
+      "comparedWith": "{{date}} 빌드와 비교"
+    },
+    "mostPresent": {
+      "title": "가장 많이 등장 · {{collection}}",
+      "chapters": "{{count}}장"
+    },
+    "output": {
+      "title": "출력",
+      "nothingBuilt": "아직 빌드한 것이 없습니다 — {{command}} 실행",
+      "upToDate": "최신",
+      "outOfDate": "오래됨",
+      "behind_other": "{{count}}장 뒤처짐"
+    }
+  },
+  "problems": {
+    "kicker": "품질 · wk check · 마지막 실행 {{when}}",
+    "copy": "텍스트로 복사",
+    "copied": "복사됨",
+    "copyFailed": "복사 실패",
+    "checkAgain": "다시 검사",
+    "issues": "문제 목록",
+    "showing": "{{total}}개 중 {{shown}}개 표시",
+    "noMatch": "이 필터에 맞는 항목이 없습니다.",
+    "summary": "요약",
+    "errors": "오류",
+    "errorsNote": "정상적인 빌드를 막음",
+    "warnings": "경고",
+    "warningsNote": "빌드는 계속 진행됨",
+    "filesAffected": "영향받는 파일",
+    "filesNote": "문제가 하나 이상 있음",
+    "filesClean": "모든 파일이 정상",
+    "cleanAreas": "문제 없는 영역",
+    "ofAreas": "/ {{total}}",
+    "areasReporting_other": "{{count}}개 영역에 문제 있음",
+    "allClean": "모든 영역이 정상",
+    "all": "전체",
+    "filterByLevel": "수준별 필터",
+    "filterByArea": "영역별 필터",
+    "byArea": "영역별",
+    "byAreaDescription": "영역별 문제: {{list}}.",
+    "areaIssues_other": "{{area}} 문제 {{count}}개",
+    "everyAreaReports": "모든 영역에서 문제가 보고되었습니다.",
+    "footnote": "경고는 빌드를 막지 않지만 오류는 막습니다.",
+    "noProblems": "문제가 없습니다. {{command}}에서 고칠 것을 찾지 못했습니다.",
+    "run": "{{command}} 실행",
+    "theFile": "해당 파일",
+    "theField": "해당 필드"
+  },
+  "placeholder": {
+    "later": "이 화면은 대시보드의 이후 버전에서 제공됩니다.",
+    "noSuchScreen": "이 프로젝트에는 해당 화면이 없습니다."
+  },
+  "hints": {
+    "structure": {
+      "file": {
+        "missing": "프로젝트 폴더에 {{file}} 파일을 만드세요. 이 프로젝트 유형에 필요합니다."
+      },
+      "directory": {
+        "missing": "프로젝트 폴더에 {{folder}} 폴더를 만드세요. 이 프로젝트 유형은 그곳에 파일을 보관합니다."
+      },
+      "naming": {
+        "manuscript": "장 파일 이름은 NN-slug.md 형식입니다. 번호를 다시 매기면 순서대로 이름이 바뀝니다.",
+        "outline": "아웃라인 파일 이름은 NN.md 형식입니다. 번호를 다시 매기면 순서대로 이름이 바뀝니다."
+      }
+    },
+    "syntax": {
+      "yaml": {
+        "invalid": "{{line}}행의 YAML을 고치세요. 제대로 읽힐 때까지 {{file}} 파일은 무시됩니다.",
+        "invalidNoLine": "YAML을 고치세요. 제대로 읽힐 때까지 {{file}} 파일은 무시됩니다."
+      }
+    },
+    "frontmatter": {
+      "missing": "파일 맨 위, 두 개의 --- 줄 사이에 프런트매터 블록을 추가하세요.",
+      "field": {
+        "missing": "프런트매터에 {{field}} 필드를 추가하세요.",
+        "unknown": "{{field}} 필드를 확인하세요. 오타이거나 이 프로젝트 유형에서 알 수 없는 필드입니다."
+      }
+    },
+    "references": {
+      "missing": "항목을 추가하거나 기존 항목의 정확한 이름을 사용하세요.",
+      "contributor": {
+        "no-sheet": "contributors/에 이 기여자의 시트를 config.yaml과 같은 이름으로 추가하세요."
+      }
+    },
+    "drafts": {
+      "missing": "프런트매터에 draft: 1을 추가하세요.",
+      "invalid": "draft를 정수로 설정하세요. 첫 초안은 1, 두 번째는 2와 같은 식입니다."
+    },
+    "timeline": {
+      "chapter": {
+        "missing": "이 사건은 아직 쓰지 않은 장을 가리킵니다. 그대로 두거나 다른 장을 가리키게 하세요."
+      },
+      "order": "의도한 것이라면 괜찮습니다. config.yaml에서 type_options.timeline.allow_non_linear: true를 설정하세요."
+    },
+    "config": {
+      "theme": {
+        "unknown": "config.yaml의 theme을 사용 가능한 테마 중 하나로 설정하세요."
+      },
+      "format": {
+        "unknown": "사용 가능한 형식 중 하나를 쓰거나, 이 형식을 추가하는 플러그인을 설치하세요."
+      },
+      "preset": {
+        "unknown": "config.yaml의 print_preset을 사용 가능한 프리셋 중 하나로 설정하세요."
+      }
+    }
+  }
+}

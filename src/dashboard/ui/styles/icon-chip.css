@@ -1,0 +1,38 @@
+.icon-chip {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon-chip--medium {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-medium);
+}
+
+.icon-chip--large {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-large);
+}
+
+.icon-chip--accent {
+    background: var(--color-accent-soft);
+    color: var(--color-accent-strong);
+}
+
+.icon-chip--error {
+    background: var(--color-error-soft);
+    color: var(--color-error);
+}
+
+.icon-chip--warning {
+    background: var(--color-warning-soft);
+    color: var(--color-warning);
+}
+
+.icon-chip--ok {
+    background: var(--color-ok-soft);
+    color: var(--color-ok);
+}

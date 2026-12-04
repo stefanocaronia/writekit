@@ -1,0 +1,250 @@
+{
+  "common": {
+    "untitledProject": "Untitled project",
+    "language": "Language",
+    "live": "Live · updated {{time}}",
+    "snapshot": "Snapshot · {{date}}",
+    "disconnected": "The dashboard is no longer running. Run {{command}} in the project folder to bring it back.",
+    "notFound": "Not found",
+    "wordDelta_one": "{{delta}} word",
+    "wordDelta_other": "{{delta}} words",
+    "readingMinutes": "{{minutes}} min",
+    "readingHours": "{{hours}}h",
+    "readingHoursMinutes": "{{hours}}h {{minutes}}m"
+  },
+  "level": {
+    "error": "ERROR",
+    "warning": "WARN"
+  },
+  "navigation": {
+    "label": "Project",
+    "groups": {
+      "project": "Project",
+      "world": "World",
+      "quality": "Quality",
+      "output": "Output"
+    },
+    "overview": "Overview",
+    "manuscript": "Manuscript",
+    "outline": "Outline",
+    "timeline": "Timeline",
+    "notes": "Notes",
+    "problems": "Problems",
+    "statistics": "Statistics",
+    "builds": "Builds"
+  },
+  "projectType": {
+    "novel": "Novel",
+    "essay": "Essay",
+    "paper": "Paper",
+    "collection": "Collection"
+  },
+  "collection": {
+    "characters": "Characters",
+    "world": "Locations",
+    "arguments": "Arguments",
+    "concepts": "Concepts",
+    "contributors": "Contributors"
+  },
+  "collectionUnit": {
+    "characters_one": "character",
+    "characters_other": "characters",
+    "world_one": "location",
+    "world_other": "locations",
+    "arguments_one": "argument",
+    "arguments_other": "arguments",
+    "concepts_one": "concept",
+    "concepts_other": "concepts",
+    "contributors_one": "contributor",
+    "contributors_other": "contributors"
+  },
+  "area": {
+    "structure": "Structure",
+    "syntax": "Syntax",
+    "config": "Configuration",
+    "frontmatter": "Frontmatter",
+    "references": "References",
+    "timeline": "Timeline",
+    "drafts": "Drafts",
+    "text": "Text",
+    "plugins": "Plugins",
+    "other": "Other"
+  },
+  "overview": {
+    "theme": "Theme {{theme}}",
+    "preset": "Preset {{preset}}",
+    "by": "by {{authors}}",
+    "buildAll": "Build all",
+    "building": "Building…",
+    "keyFigures": "Key figures",
+    "words": {
+      "label": "Words",
+      "readingTime": "{{time}} reading time",
+      "unavailable": "Statistics unavailable"
+    },
+    "chapters": {
+      "label": "Chapters written",
+      "ofOutlined_one": "of {{count}} outlined",
+      "ofOutlined_other": "of {{count}} outlined",
+      "unit_one": "chapter",
+      "unit_other": "chapters"
+    },
+    "drafts": {
+      "label": "Draft tracking",
+      "notUsed": "Not used",
+      "noDraftNumbers": "no chapter has a draft number",
+      "ofChapters_one": "of {{count}} chapter",
+      "ofChapters_other": "of {{count}} chapters",
+      "latest": "latest draft {{draft}}",
+      "average": "average {{average}}"
+    },
+    "world": {
+      "label": "World",
+      "entries": "{{count}} {{collection}}",
+      "timelineEvents_one": "{{count}} timeline event",
+      "timelineEvents_other": "{{count}} timeline events"
+    },
+    "problems": {
+      "none": "No problems",
+      "nothingFound": "wk check found nothing to fix",
+      "errors_one": "error",
+      "errors_other": "errors",
+      "warnings_one": "{{count}} warning · view all",
+      "warnings_other": "{{count}} warnings · view all",
+      "viewAll": "View all {{count}}",
+      "nothingToFix": "Nothing to fix"
+    },
+    "chart": {
+      "title": "Chapter length",
+      "empty": "No chapters yet",
+      "average": "average {{words}}",
+      "draft": "Draft {{draft}}",
+      "draftRange": "Drafts {{from}}–{{to}}",
+      "notTracked": "Not tracked",
+      "description": "Words per chapter, {{first}} to {{last}}. Longest chapter {{longest}} with {{longestWords}} words, shortest chapter {{shortest}} with {{shortestWords}}. Average {{average}}.",
+      "wellBalanced": "Well balanced",
+      "somewhatUneven": "Somewhat uneven",
+      "veryUneven": "Very uneven",
+      "balance": "{{verdict}} — {{variation}} variation.",
+      "longest_one": "Chapter {{chapter}} is the longest ({{count}} word).",
+      "longest_other": "Chapter {{chapter}} is the longest ({{count}} words)."
+    },
+    "changes": {
+      "title": "Since the last build",
+      "noBuild": "No build yet",
+      "nothingChanged": "Nothing changed since the last build",
+      "added": "Added",
+      "removed": "Removed",
+      "modified": "Modified",
+      "more_one": "and {{count}} more",
+      "more_other": "and {{count}} more",
+      "comparedWith": "Compared with the build of {{date}}"
+    },
+    "mostPresent": {
+      "title": "Most present · {{collection}}",
+      "chapters": "{{count}} ch."
+    },
+    "output": {
+      "title": "Output",
+      "nothingBuilt": "Nothing built yet — run {{command}}",
+      "upToDate": "Up to date",
+      "outOfDate": "Out of date",
+      "behind_one": "{{count}} chapter behind",
+      "behind_other": "{{count}} chapters behind"
+    }
+  },
+  "problems": {
+    "kicker": "Quality · wk check · last run {{when}}",
+    "copy": "Copy as text",
+    "copied": "Copied",
+    "copyFailed": "Copy failed",
+    "checkAgain": "Check again",
+    "issues": "Issues",
+    "showing": "Showing {{shown}} of {{total}}",
+    "noMatch": "Nothing here with these filters.",
+    "summary": "Summary",
+    "errors": "Errors",
+    "errorsNote": "block a clean build",
+    "warnings": "Warnings",
+    "warningsNote": "the build still runs",
+    "filesAffected": "Files affected",
+    "filesNote": "with at least one issue",
+    "filesClean": "every file is fine",
+    "cleanAreas": "Areas without problems",
+    "ofAreas": "of {{total}}",
+    "areasReporting_one": "{{count}} area reports problems",
+    "areasReporting_other": "{{count}} areas report problems",
+    "allClean": "every area is clean",
+    "all": "All",
+    "filterByLevel": "Filter by level",
+    "filterByArea": "Filter by area",
+    "byArea": "By area",
+    "byAreaDescription": "Issues by area: {{list}}.",
+    "areaIssues_one": "{{area}} {{count}} issue",
+    "areaIssues_other": "{{area}} {{count}} issues",
+    "everyAreaReports": "Every area reports something.",
+    "footnote": "Warnings do not stop a build; errors do.",
+    "noProblems": "No problems. {{command}} found nothing to fix.",
+    "run": "Run {{command}}",
+    "theFile": "the file",
+    "theField": "the field"
+  },
+  "placeholder": {
+    "later": "This screen arrives in a later version of the dashboard.",
+    "noSuchScreen": "This project has no such screen."
+  },
+  "hints": {
+    "structure": {
+      "file": {
+        "missing": "Create {{file}} in the project folder: this project type needs it."
+      },
+      "directory": {
+        "missing": "Create the folder {{folder}} in the project folder: this project type keeps files there."
+      },
+      "naming": {
+        "manuscript": "Chapter files are named NN-slug.md; renumbering renames them in order.",
+        "outline": "Outline files are named NN.md; renumbering renames them in order."
+      }
+    },
+    "syntax": {
+      "yaml": {
+        "invalid": "Fix the YAML at line {{line}}; {{file}} is ignored until it parses.",
+        "invalidNoLine": "Fix the YAML; {{file}} is ignored until it parses."
+      }
+    },
+    "frontmatter": {
+      "missing": "Add a frontmatter block at the top of the file, between two --- lines.",
+      "field": {
+        "missing": "Add {{field}} to the frontmatter.",
+        "unknown": "Check {{field}}: it is a typo, or a field this project type does not know."
+      }
+    },
+    "references": {
+      "missing": "Add the entry, or use the exact name of an existing one.",
+      "contributor": {
+        "no-sheet": "Add a sheet for this contributor in contributors/, with the same name as in config.yaml."
+      }
+    },
+    "drafts": {
+      "missing": "Add draft: 1 to the frontmatter.",
+      "invalid": "Set draft to a whole number: 1 for a first draft, 2 for the second, and so on."
+    },
+    "timeline": {
+      "chapter": {
+        "missing": "The event points to a chapter that is not written yet; it can wait, or point to another chapter."
+      },
+      "order": "Fine if intended: set type_options.timeline.allow_non_linear: true in config.yaml."
+    },
+    "config": {
+      "theme": {
+        "unknown": "Set theme in config.yaml to one of the available themes."
+      },
+      "format": {
+        "unknown": "Use one of the available formats, or install the plugin that adds this one."
+      },
+      "preset": {
+        "unknown": "Set print_preset in config.yaml to one of the available presets."
+      }
+    }
+  }
+}

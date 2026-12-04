@@ -1,0 +1,115 @@
+import { useEffect, useMemo, useState } from "preact/hooks";
+import { requestBuild, requestRefresh, subscribeToSnapshots, type ProjectSnapshot } from "./data/index.ts";
+import { TranslatorContext, applyDocumentLanguage, createTranslator, storeLanguage, useTranslator, type EmbeddedLocales } from "./i18n/index.ts";
+import { Sidebar, parseRoute, routeItem, type Route } from "./navigation/index.ts";
+import { Overview } from "./screens/overview/index.ts";
+import { Problems } from "./screens/problems/index.ts";
+import { Placeholder } from "./screens/placeholder/index.ts";
+import { projectTitle } from "./format/index.ts";
+
+interface AppProps
+{
+    initialSnapshot: ProjectSnapshot;
+    live: boolean;
+    locales: EmbeddedLocales;
+    initialLanguage: string;
+}
+
+const BUILD_TIMEOUT_MILLISECONDS = 60_000;
+
+/** The shell: the sidebar and the screen of the current hash, in the chosen language, kept current by the server when the page is live. */
+export function App({ initialSnapshot, live, locales, initialLanguage }: AppProps)
+{
+    const [snapshot, setSnapshot] = useState(initialSnapshot);
+    const [language, setLanguage] = useState(initialLanguage);
+    const translator = useMemo(() => createTranslator(language, locales.catalogs), [language, locales]);
+    const [route, setRoute] = useState<Route>(() => parseRoute(window.location.hash));
+    const [connected, setConnected] = useState(true);
+    const [building, setBuilding] = useState(false);
+
+    useEffect(() => {
+        const onHashChange = () => setRoute(parseRoute(window.location.hash));
+        window.addEventListener("hashchange", onHashChange);
+        return () => window.removeEventListener("hashchange", onHashChange);
+    }, []);
+
+    useEffect(() => subscribeToSnapshots((next) => {
+        setSnapshot(next);
+        setBuilding(false);
+    }, setConnected), []);
+
+    useEffect(() => {
+        if (!building) {
+            return;
+        }
+
+        const timer = setTimeout(() => setBuilding(false), BUILD_TIMEOUT_MILLISECONDS);
+        return () => clearTimeout(timer);
+    }, [building]);
+
+    useEffect(() => {
+        applyDocumentLanguage(document.documentElement, language);
+    }, [language]);
+
+    useEffect(() => {
+        document.title = `${projectTitle(snapshot.project, translator)} — writekit`;
+    }, [snapshot.project.title, translator]);
+
+    const build = () => {
+        setBuilding(true);
+        void requestBuild();
+    };
+
+    const changeLanguage = (next: string) => {
+        setLanguage(next);
+        storeLanguage(() => window.localStorage, next);
+    };
+
+    return (
+        <TranslatorContext.Provider value={translator}>
+            <div class="app">
+                <Sidebar snapshot={snapshot} route={route} live={live} languages={locales.languages} onLanguageChange={changeLanguage} />
+                <main class="app__main">
+                    {live && !connected && <DisconnectedBanner />}
+                    <Screen snapshot={snapshot} route={route} live={live} building={building} onBuild={build} />
+                </main>
+            </div>
+        </TranslatorContext.Provider>
+    );
+}
+
+interface ScreenProps
+{
+    snapshot: ProjectSnapshot;
+    route: Route;
+    live: boolean;
+    building: boolean;
+    onBuild: () => void;
+}
+
+function Screen({ snapshot, route, live, building, onBuild }: ScreenProps)
+{
+    const now = new Date();
+
+    if (route.kind === "overview") {
+        return <Overview snapshot={snapshot} live={live} now={now} building={building} onBuild={onBuild} />;
+    }
+
+    if (route.kind === "problems") {
+        return <Problems snapshot={snapshot} live={live} now={now} onRefresh={() => void requestRefresh()} />;
+    }
+
+    return <Placeholder item={routeItem(snapshot.navigation, route)} />;
+}
+
+/** Shown on a live page when the server stops answering. */
+export function DisconnectedBanner()
+{
+    const { translateParts } = useTranslator();
+
+    return (
+        <p class="banner" role="status">
+            {translateParts("common.disconnected", { command: <code class="code">wk dashboard</code> })}
+        </p>
+    );
+}

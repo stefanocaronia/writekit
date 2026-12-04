@@ -1,0 +1,318 @@
+{
+  "common": {
+    "untitledProject": "مشروع بلا عنوان",
+    "language": "اللغة",
+    "live": "مباشر · آخر تحديث {{time}}",
+    "snapshot": "لقطة · {{date}}",
+    "disconnected": "لوحة التحكم لم تعد تعمل. شغّل {{command}} في مجلد المشروع لإعادة تشغيلها.",
+    "notFound": "غير موجود",
+    "wordDelta_zero": "{{delta}} كلمة",
+    "wordDelta_one": "{{delta}} كلمة",
+    "wordDelta_two": "{{delta}} كلمتان",
+    "wordDelta_few": "{{delta}} كلمات",
+    "wordDelta_many": "{{delta}} كلمة",
+    "wordDelta_other": "{{delta}} كلمة",
+    "readingMinutes": "{{minutes}} د",
+    "readingHours": "{{hours}} س",
+    "readingHoursMinutes": "{{hours}} س {{minutes}} د"
+  },
+  "level": {
+    "error": "خطأ",
+    "warning": "تحذير"
+  },
+  "navigation": {
+    "label": "المشروع",
+    "groups": {
+      "project": "المشروع",
+      "world": "العالم",
+      "quality": "الجودة",
+      "output": "المخرجات"
+    },
+    "overview": "نظرة عامة",
+    "manuscript": "المخطوطة",
+    "outline": "المخطط",
+    "timeline": "الخط الزمني",
+    "notes": "الملاحظات",
+    "problems": "المشكلات",
+    "statistics": "الإحصاءات",
+    "builds": "عمليات البناء"
+  },
+  "projectType": {
+    "novel": "رواية",
+    "essay": "مقالة",
+    "paper": "ورقة بحثية",
+    "collection": "مجموعة"
+  },
+  "collection": {
+    "characters": "الشخصيات",
+    "world": "الأماكن",
+    "arguments": "الحجج",
+    "concepts": "المفاهيم",
+    "contributors": "المساهمون"
+  },
+  "collectionUnit": {
+    "characters_zero": "شخصية",
+    "characters_one": "شخصية",
+    "characters_two": "شخصيتان",
+    "characters_few": "شخصيات",
+    "characters_many": "شخصية",
+    "characters_other": "شخصية",
+    "world_zero": "مكان",
+    "world_one": "مكان",
+    "world_two": "مكانان",
+    "world_few": "أماكن",
+    "world_many": "مكانًا",
+    "world_other": "مكان",
+    "arguments_zero": "حجة",
+    "arguments_one": "حجة",
+    "arguments_two": "حجتان",
+    "arguments_few": "حجج",
+    "arguments_many": "حجة",
+    "arguments_other": "حجة",
+    "concepts_zero": "مفهوم",
+    "concepts_one": "مفهوم",
+    "concepts_two": "مفهومان",
+    "concepts_few": "مفاهيم",
+    "concepts_many": "مفهومًا",
+    "concepts_other": "مفهوم",
+    "contributors_zero": "مساهم",
+    "contributors_one": "مساهم",
+    "contributors_two": "مساهمان",
+    "contributors_few": "مساهمين",
+    "contributors_many": "مساهمًا",
+    "contributors_other": "مساهم"
+  },
+  "area": {
+    "structure": "البنية",
+    "syntax": "الصياغة",
+    "config": "الإعدادات",
+    "frontmatter": "البيانات الأمامية",
+    "references": "المراجع",
+    "timeline": "الخط الزمني",
+    "drafts": "المسودات",
+    "text": "النص",
+    "plugins": "الإضافات",
+    "other": "أخرى"
+  },
+  "overview": {
+    "theme": "السمة {{theme}}",
+    "preset": "الإعداد المسبق {{preset}}",
+    "by": "تأليف {{authors}}",
+    "buildAll": "بناء الكل",
+    "building": "جارٍ البناء…",
+    "keyFigures": "الأرقام الرئيسية",
+    "words": {
+      "label": "الكلمات",
+      "readingTime": "{{time}} للقراءة",
+      "unavailable": "الإحصاءات غير متاحة"
+    },
+    "chapters": {
+      "label": "الفصول المكتوبة",
+      "ofOutlined_zero": "من {{count}} في المخطط",
+      "ofOutlined_one": "من {{count}} في المخطط",
+      "ofOutlined_two": "من {{count}} في المخطط",
+      "ofOutlined_few": "من {{count}} في المخطط",
+      "ofOutlined_many": "من {{count}} في المخطط",
+      "ofOutlined_other": "من {{count}} في المخطط",
+      "unit_zero": "فصل",
+      "unit_one": "فصل",
+      "unit_two": "فصلان",
+      "unit_few": "فصول",
+      "unit_many": "فصلًا",
+      "unit_other": "فصل"
+    },
+    "drafts": {
+      "label": "تتبّع المسودات",
+      "notUsed": "غير مستخدم",
+      "noDraftNumbers": "لا يحمل أي فصل رقم مسودة",
+      "ofChapters_zero": "من {{count}} فصل",
+      "ofChapters_one": "من فصل واحد",
+      "ofChapters_two": "من فصلين",
+      "ofChapters_few": "من {{count}} فصول",
+      "ofChapters_many": "من {{count}} فصلًا",
+      "ofChapters_other": "من {{count}} فصل",
+      "latest": "أحدث مسودة {{draft}}",
+      "average": "المتوسط {{average}}"
+    },
+    "world": {
+      "label": "العالم",
+      "entries": "{{count}} {{collection}}",
+      "timelineEvents_zero": "لا أحداث في الخط الزمني",
+      "timelineEvents_one": "حدث واحد في الخط الزمني",
+      "timelineEvents_two": "حدثان في الخط الزمني",
+      "timelineEvents_few": "{{count}} أحداث في الخط الزمني",
+      "timelineEvents_many": "{{count}} حدثًا في الخط الزمني",
+      "timelineEvents_other": "{{count}} حدث في الخط الزمني"
+    },
+    "problems": {
+      "none": "لا مشكلات",
+      "nothingFound": "لم يجد wk check شيئًا يحتاج إلى إصلاح",
+      "errors_zero": "أخطاء",
+      "errors_one": "خطأ",
+      "errors_two": "خطآن",
+      "errors_few": "أخطاء",
+      "errors_many": "خطأً",
+      "errors_other": "خطأ",
+      "warnings_zero": "لا تحذيرات · عرض الكل",
+      "warnings_one": "تحذير واحد · عرض الكل",
+      "warnings_two": "تحذيران · عرض الكل",
+      "warnings_few": "{{count}} تحذيرات · عرض الكل",
+      "warnings_many": "{{count}} تحذيرًا · عرض الكل",
+      "warnings_other": "{{count}} تحذير · عرض الكل",
+      "viewAll": "عرض الكل ({{count}})",
+      "nothingToFix": "لا شيء يحتاج إلى إصلاح"
+    },
+    "chart": {
+      "title": "طول الفصول",
+      "empty": "لا فصول بعد",
+      "average": "المتوسط {{words}}",
+      "draft": "المسودة {{draft}}",
+      "draftRange": "المسودات {{from}}–{{to}}",
+      "notTracked": "غير متتبَّعة",
+      "description": "عدد الكلمات في كل فصل، من {{first}} إلى {{last}}. أطول فصل هو الفصل {{longest}} وفيه {{longestWords}} كلمة، وأقصر فصل هو الفصل {{shortest}} وفيه {{shortestWords}}. المتوسط {{average}}.",
+      "wellBalanced": "متوازن جيدًا",
+      "somewhatUneven": "متفاوت قليلًا",
+      "veryUneven": "متفاوت جدًا",
+      "balance": "{{verdict}} — تفاوت بنسبة {{variation}}.",
+      "longest_zero": "الفصل {{chapter}} هو الأطول ({{count}} كلمة).",
+      "longest_one": "الفصل {{chapter}} هو الأطول (كلمة واحدة).",
+      "longest_two": "الفصل {{chapter}} هو الأطول (كلمتان).",
+      "longest_few": "الفصل {{chapter}} هو الأطول ({{count}} كلمات).",
+      "longest_many": "الفصل {{chapter}} هو الأطول ({{count}} كلمة).",
+      "longest_other": "الفصل {{chapter}} هو الأطول ({{count}} كلمة)."
+    },
+    "changes": {
+      "title": "منذ آخر بناء",
+      "noBuild": "لا يوجد بناء بعد",
+      "nothingChanged": "لم يتغير شيء منذ آخر بناء",
+      "added": "أُضيف",
+      "removed": "حُذف",
+      "modified": "عُدّل",
+      "more_zero": "و{{count}} غيرها",
+      "more_one": "وتغيير آخر",
+      "more_two": "وتغييران آخران",
+      "more_few": "و{{count}} تغييرات أخرى",
+      "more_many": "و{{count}} تغييرًا آخر",
+      "more_other": "و{{count}} تغيير آخر",
+      "comparedWith": "مقارنةً ببناء {{date}}"
+    },
+    "mostPresent": {
+      "title": "الأكثر حضورًا · {{collection}}",
+      "chapters": "الفصول: {{count}}"
+    },
+    "output": {
+      "title": "المخرجات",
+      "nothingBuilt": "لم يُبنَ شيء بعد — شغّل {{command}}",
+      "upToDate": "محدَّث",
+      "outOfDate": "قديم",
+      "behind_zero": "لا فصول متأخرة",
+      "behind_one": "متأخر بفصل واحد",
+      "behind_two": "متأخر بفصلين",
+      "behind_few": "متأخر بـ{{count}} فصول",
+      "behind_many": "متأخر بـ{{count}} فصلًا",
+      "behind_other": "متأخر بـ{{count}} فصل"
+    }
+  },
+  "problems": {
+    "kicker": "الجودة · wk check · آخر تشغيل {{when}}",
+    "copy": "نسخ كنص",
+    "copied": "تم النسخ",
+    "copyFailed": "تعذّر النسخ",
+    "checkAgain": "إعادة الفحص",
+    "issues": "المشكلات",
+    "showing": "عرض {{shown}} من {{total}}",
+    "noMatch": "لا شيء يطابق عوامل التصفية هذه.",
+    "summary": "الملخص",
+    "errors": "الأخطاء",
+    "errorsNote": "تمنع بناءً سليمًا",
+    "warnings": "التحذيرات",
+    "warningsNote": "يستمر البناء رغمها",
+    "filesAffected": "الملفات المتأثرة",
+    "filesNote": "فيها مشكلة واحدة على الأقل",
+    "filesClean": "كل الملفات سليمة",
+    "cleanAreas": "مجالات بلا مشكلات",
+    "ofAreas": "من {{total}}",
+    "areasReporting_zero": "لا مجالات فيها مشكلات",
+    "areasReporting_one": "مجال واحد فيه مشكلات",
+    "areasReporting_two": "مجالان فيهما مشكلات",
+    "areasReporting_few": "{{count}} مجالات فيها مشكلات",
+    "areasReporting_many": "{{count}} مجالًا فيها مشكلات",
+    "areasReporting_other": "{{count}} مجال فيها مشكلات",
+    "allClean": "كل المجالات سليمة",
+    "all": "الكل",
+    "filterByLevel": "تصفية حسب المستوى",
+    "filterByArea": "تصفية حسب المجال",
+    "byArea": "حسب المجال",
+    "byAreaDescription": "المشكلات حسب المجال: {{list}}.",
+    "areaIssues_zero": "{{area}}: لا مشكلات",
+    "areaIssues_one": "{{area}}: مشكلة واحدة",
+    "areaIssues_two": "{{area}}: مشكلتان",
+    "areaIssues_few": "{{area}}: {{count}} مشكلات",
+    "areaIssues_many": "{{area}}: {{count}} مشكلة",
+    "areaIssues_other": "{{area}}: {{count}} مشكلة",
+    "everyAreaReports": "كل مجال يبلّغ عن شيء ما.",
+    "footnote": "التحذيرات لا توقف البناء؛ الأخطاء توقفه.",
+    "noProblems": "لا مشكلات. لم يجد {{command}} شيئًا يحتاج إلى إصلاح.",
+    "run": "شغّل {{command}}",
+    "theFile": "الملف",
+    "theField": "الحقل"
+  },
+  "placeholder": {
+    "later": "ستتوفر هذه الشاشة في إصدار لاحق من لوحة التحكم.",
+    "noSuchScreen": "لا يحتوي هذا المشروع على هذه الشاشة."
+  },
+  "hints": {
+    "structure": {
+      "file": {
+        "missing": "أنشئ {{file}} في مجلد المشروع: نوع المشروع هذا يحتاج إليه."
+      },
+      "directory": {
+        "missing": "أنشئ المجلد {{folder}} في مجلد المشروع: نوع المشروع هذا يحفظ ملفات فيه."
+      },
+      "naming": {
+        "manuscript": "تُسمّى ملفات الفصول بالشكل NN-slug.md؛ وإعادة الترقيم تعيد تسميتها بالترتيب.",
+        "outline": "تُسمّى ملفات المخطط بالشكل NN.md؛ وإعادة الترقيم تعيد تسميتها بالترتيب."
+      }
+    },
+    "syntax": {
+      "yaml": {
+        "invalid": "أصلح YAML في السطر {{line}}؛ سيُتجاهَل {{file}} إلى أن تصبح قراءته ممكنة.",
+        "invalidNoLine": "أصلح YAML؛ سيُتجاهَل {{file}} إلى أن تصبح قراءته ممكنة."
+      }
+    },
+    "frontmatter": {
+      "missing": "أضف كتلة بيانات أمامية (frontmatter) في أعلى الملف، بين سطرين ---.",
+      "field": {
+        "missing": "أضف {{field}} إلى البيانات الأمامية.",
+        "unknown": "تحقّق من {{field}}: إما أنه خطأ إملائي، وإما أنه حقل لا يعرفه نوع المشروع هذا."
+      }
+    },
+    "references": {
+      "missing": "أضف العنصر، أو استخدم الاسم الدقيق لعنصر موجود.",
+      "contributor": {
+        "no-sheet": "أضف ورقة لهذا المساهم في contributors/ بالاسم نفسه الوارد في config.yaml."
+      }
+    },
+    "drafts": {
+      "missing": "أضف draft: 1 إلى البيانات الأمامية.",
+      "invalid": "اجعل قيمة draft عددًا صحيحًا: 1 للمسودة الأولى، و2 للثانية، وهكذا."
+    },
+    "timeline": {
+      "chapter": {
+        "missing": "يشير الحدث إلى فصل لم يُكتب بعد؛ يمكن تركه حتى يُكتب، أو جعله يشير إلى فصل آخر."
+      },
+      "order": "لا بأس إن كان ذلك مقصودًا: اضبط type_options.timeline.allow_non_linear: true في config.yaml."
+    },
+    "config": {
+      "theme": {
+        "unknown": "اضبط theme في config.yaml على إحدى السمات المتاحة."
+      },
+      "format": {
+        "unknown": "استخدم أحد التنسيقات المتاحة، أو ثبّت الإضافة التي توفّر هذا التنسيق."
+      },
+      "preset": {
+        "unknown": "اضبط print_preset في config.yaml على أحد الإعدادات المسبقة المتاحة."
+      }
+    }
+  }
+}
