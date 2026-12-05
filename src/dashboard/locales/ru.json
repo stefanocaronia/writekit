@@ -35,7 +35,9 @@
     "needsAttention": "Требует внимания",
     "seeInProblems": "Открыть в «Проблемах»",
     "kilobytes": "{{size}} КБ",
-    "megabytes": "{{size}} МБ"
+    "megabytes": "{{size}} МБ",
+    "openInEditor": "Открыть в редакторе",
+    "openInEditorFile": "Открыть {{file}} в редакторе"
   },
   "level": {
     "error": "ОШИБКА",
@@ -536,6 +538,72 @@
     "referenceHint": "Файлы из {{folder}} только перечислены, здесь они не открываются.",
     "empty": "Заметок пока нет.",
     "emptyHint": "Заметки хранятся в {{folder}}."
+  },
+  "book": {
+    "unavailable": "Сведения о книге недоступны, пока не удаётся прочитать config.yaml.",
+    "details": "Сведения",
+    "typography": "Типографика",
+    "typographyHint": "Значения по умолчанию для типа проекта, изменённые в {{file}} → {{key}}.",
+    "printLayout": "Макет для печати",
+    "noPreset": "Не удалось определить пресет печати.",
+    "overrides": "Изменения в {{file}}",
+    "printPresetHint": "Задаётся ключом {{key}} в {{file}}.",
+    "options": "Параметры",
+    "cover": "Обложка",
+    "coverAlt": "Обложка книги «{{title}}»",
+    "noCover": "Нет изображения обложки. Укажите {{key}} в {{file}}.",
+    "themeAndFormats": "Тема и форматы",
+    "theme": "Тема",
+    "formats": "Форматы",
+    "extensions": "Расширения",
+    "kinds": {
+      "type": "Типы",
+      "format": "Форматы",
+      "preset": "Пресеты",
+      "theme": "Темы"
+    },
+    "builtIn": "Встроенные ({{count}})",
+    "inUse": "используется",
+    "extensionsHint": "Расширения берутся из папок самого проекта или из пакетов npm.",
+    "source": {
+      "builtin": "встроенное",
+      "project": "этот проект",
+      "package": "пакет npm"
+    }
+  },
+  "translations": {
+    "languages_one": "{{count}} язык",
+    "languages_few": "{{count}} языка",
+    "languages_many": "{{count}} языков",
+    "languages_other": "{{count}} языка",
+    "translationOf": "Перевод проекта {{project}}",
+    "isTranslation": "Этот проект — перевод",
+    "sourceProject": "Исходный проект",
+    "sourceLanguage": "Исходный язык",
+    "targetLanguage": "Язык перевода",
+    "followFromSource": "Откройте панель исходного проекта, чтобы следить за всеми переводами.",
+    "choose": "Выбор перевода",
+    "ofTotal": "{{done}} из {{total}}",
+    "status": {
+      "translated": "Переведено",
+      "outdated": "Устарело",
+      "untranslated": "Не переведено",
+      "missingSource": "Нет оригинала"
+    },
+    "glossary": "Глоссарий",
+    "glossaryTerms_one": "{{done}} из {{count}} термина",
+    "glossaryTerms_few": "{{done}} из {{count}} терминов",
+    "glossaryTerms_many": "{{done}} из {{count}} терминов",
+    "glossaryTerms_other": "{{done}} из {{count}} термина",
+    "noGlossary": "Глоссария нет",
+    "files": "Файлы",
+    "noFiles": "Файлов глав пока нет.",
+    "all": "Все",
+    "filterByState": "Фильтр по состоянию",
+    "showing": "Показано {{shown}} из {{total}}",
+    "commands": "В {{folder}} выполните {{commands}}.",
+    "empty": "Переводов пока нет.",
+    "emptyHint": "{{command}} создаёт перевод в {{folder}}."
   },
   "section": {
     "dedication": "Посвящение",

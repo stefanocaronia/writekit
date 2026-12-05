@@ -581,3 +581,126 @@ export const notesSnapshot: ProjectSnapshot = {
         { path: "reference/tides.csv", name: "tides.csv", sizeBytes: 12_000, modifiedAt: "2026-12-04T08:00:00" },
     ],
 };
+
+type SnapshotBook = NonNullable<ProjectSnapshot["book"]>;
+
+/** A book set up in full: a cover, typography, a preset with overrides, options, and extensions from the project and from npm. */
+export const bookSnapshot: ProjectSnapshot = {
+    ...novelSnapshot,
+    navigation: [
+        novelSnapshot.navigation[0],
+        { id: "book", kind: "book", label: "Book", icon: "novel" },
+        ...novelSnapshot.navigation.slice(1),
+    ],
+    book: {
+        config: {
+            title: "The Salt Road",
+            subtitle: "A sample voyage",
+            author: ["Sample Author", "Second Writer"],
+            type: "novel",
+            language: "en",
+            isbn: "978-0-00-000000-0",
+            cover: "assets/cover art.jpg",
+            build_formats: ["html", "epub", "pdf"],
+            theme: "harbour",
+            print_preset: "a5",
+            layout: { margin_inner: "22mm", drop_caps: true },
+            type_options: { scene_break: "* * *" },
+            format_options: { epub: { toc_depth: 2 } },
+            dashboard: { language: "it" },
+        },
+        cover: "assets/cover art.jpg",
+        typography: { font_family: "Libertinus Serif", font_size: "11pt", line_height: 1.4 },
+        theme: { name: "harbour", source: "project" },
+        printPreset: { name: "a5", source: "builtin", settings: { page_size: "A5", margin_top: "20mm", running_heads: true } },
+        buildFormats: ["html", "epub", "pdf"],
+        plugins: [
+            { kind: "type", name: "novel", source: "builtin", active: true },
+            { kind: "type", name: "essay", source: "builtin", active: false },
+            { kind: "type", name: "paper", source: "builtin", active: false },
+            { kind: "format", name: "html", source: "builtin", active: true },
+            { kind: "format", name: "epub", source: "builtin", active: true },
+            { kind: "format", name: "pdf", source: "builtin", active: true },
+            { kind: "format", name: "markdown", source: "builtin", active: false },
+            { kind: "format", name: "kindle-kit", source: "package", active: false },
+            { kind: "preset", name: "a5", source: "builtin", active: true },
+            { kind: "preset", name: "pocket-press", source: "project", active: false },
+            { kind: "theme", name: "default", source: "builtin", active: false },
+            { kind: "theme", name: "harbour", source: "project", active: true },
+        ],
+    },
+};
+
+const bareBook: SnapshotBook = {
+    config: { title: "The Salt Road" },
+    cover: null,
+    typography: null,
+    theme: { name: "default", source: "builtin" },
+    printPreset: { name: "a5", source: "builtin", settings: { page_size: "A5" } },
+    buildFormats: ["html"],
+    plugins: [
+        { kind: "type", name: "novel", source: "builtin", active: true },
+        { kind: "format", name: "html", source: "builtin", active: true },
+        { kind: "theme", name: "default", source: "builtin", active: true },
+    ],
+};
+
+/** The same book with only what `wk init` writes: no cover, no layout overrides, no options, nothing from a project folder or npm. */
+export const bareBookSnapshot: ProjectSnapshot = { ...bookSnapshot, book: bareBook };
+
+/** config.yaml cannot be read: the book's details are null. */
+export const unreadableBookSnapshot: ProjectSnapshot = { ...bookSnapshot, book: null };
+
+type SnapshotTranslation = ProjectSnapshot["translations"][number];
+
+function translationFile(number: number, title: string, status: SnapshotTranslation["items"][number]["status"]) {
+    return { path: `manuscript/${String(number).padStart(2, "0")}-${title.toLowerCase().replace(/\s+/g, "-")}.md`, status, title };
+}
+
+/** Italian: every state a file can be in, and a glossary half done. */
+const italian: SnapshotTranslation = {
+    directory: "translations/it",
+    language: "it",
+    files: { total: 5, translated: 2, untranslated: 1, outdated: 1, missingSource: 1 },
+    items: [
+        translationFile(1, "Il porto", "translated"),
+        translationFile(2, "Sale e corda", "translated"),
+        translationFile(3, "Bassa marea", "outdated"),
+        translationFile(4, "Il traghettatore", "untranslated"),
+        { path: "manuscript/06-the-wreck.md", status: "missing-source", title: "" },
+    ],
+    glossary: { total: 12, translated: 6 },
+};
+
+/** German: complete, no glossary. */
+const german: SnapshotTranslation = {
+    directory: "translations/de",
+    language: "de",
+    files: { total: 2, translated: 2, untranslated: 0, outdated: 0, missingSource: 0 },
+    items: [translationFile(1, "Der Hafen", "translated"), translationFile(2, "Salz und Seil", "translated")],
+    glossary: null,
+};
+
+const translationsItem = { id: "translations", kind: "translations", label: "Translations", icon: "language" } as const;
+
+/** A project with two translations. */
+export const translationsSnapshot: ProjectSnapshot = {
+    ...novelSnapshot,
+    navigation: [...novelSnapshot.navigation.slice(0, -1), { ...translationsItem, count: 2 }, novelSnapshot.navigation[novelSnapshot.navigation.length - 1]],
+    translations: [german, italian],
+};
+
+/** A project with one translation. */
+export const singleTranslationSnapshot: ProjectSnapshot = {
+    ...translationsSnapshot,
+    navigation: translationsSnapshot.navigation.map((item) => (item.kind === "translations" ? { ...item, count: 1 } : item)),
+    translations: [italian],
+};
+
+/** A translation project: it says what it translates and has no translations of its own. */
+export const translationOfSnapshot: ProjectSnapshot = {
+    ...translationsSnapshot,
+    navigation: translationsSnapshot.navigation.map((item) => (item.kind === "translations" ? { ...item, count: 0 } : item)),
+    translations: [],
+    translationOf: { sourceProject: "../../", sourceLanguage: "en", targetLanguage: "it" },
+};

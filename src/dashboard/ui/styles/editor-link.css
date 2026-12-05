@@ -1,0 +1,26 @@
+/* "Open in editor": a small accent link next to a file's path, on the live page only. */
+.editor-link {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-accent-strong);
+    white-space: nowrap;
+}
+
+.editor-link:hover {
+    opacity: 1;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+/* A file's path pill and its editor link on one line. */
+.file-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-5);
+    min-inline-size: 0;
+}

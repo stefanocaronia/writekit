@@ -1,5 +1,5 @@
 import type { ChapterEntry, Collection, Issue } from "../../data/index.ts";
-import { Avatar, Card, Chip, Icon, IssueLine, Markdown } from "../../components/index.ts";
+import { Avatar, Card, Chip, EditorLink, Icon, IssueLine, Markdown } from "../../components/index.ts";
 import { useTranslator } from "../../i18n/index.ts";
 import { entryLink, manuscriptHref } from "../../navigation/index.ts";
 import { issueMessage } from "../problems/index.ts";
@@ -26,6 +26,7 @@ export function ChapterDetail({ row, chapters, issues, collections = [] }: Chapt
             <div class="chapter-detail__heading">
                 <span class="chapter-detail__label">{translate("common.chapterNumber", { number: entry.chapter })}</span>
                 <h2 class="chapter-detail__title" dir="auto">{entry.title}</h2>
+                <EditorLink path={entry.path} />
             </div>
             <h3 class="chapter-detail__section">{translate("outline.whatHappens")}</h3>
             <Markdown source={entry.body ?? ""} skipLeadingTitle empty={translate("common.nothingWritten")} />

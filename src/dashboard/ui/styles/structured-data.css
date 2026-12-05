@@ -67,3 +67,21 @@
     direction: ltr;
     unicode-bidi: isolate;
 }
+
+/* Short settings in two columns where there is room: each row keeps its own line under it. */
+.data-view--columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    column-gap: var(--space-10);
+}
+
+.data-view--columns > .data-view__row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, max-content);
+    border-block-start: 0;
+    border-block-end: 1px solid var(--color-border);
+}
+
+.data-view--columns > .data-view__row > .data-view__value {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+}

@@ -27,7 +27,9 @@
     "needsAttention": "ध्यान देना है",
     "seeInProblems": "समस्याएँ में देखें",
     "kilobytes": "{{size}} KB",
-    "megabytes": "{{size}} MB"
+    "megabytes": "{{size}} MB",
+    "openInEditor": "एडिटर में खोलें",
+    "openInEditorFile": "{{file}} को एडिटर में खोलें"
   },
   "level": {
     "error": "त्रुटि",
@@ -462,6 +464,68 @@
     "referenceHint": "{{folder}} की फ़ाइलें सूचीबद्ध हैं, यहाँ खोली नहीं जातीं।",
     "empty": "अभी कोई नोट नहीं है।",
     "emptyHint": "नोट्स {{folder}} में रहते हैं।"
+  },
+  "book": {
+    "unavailable": "जब तक config.yaml पढ़ी नहीं जा सकती, पुस्तक का विवरण उपलब्ध नहीं है।",
+    "details": "विवरण",
+    "typography": "टाइपोग्राफ़ी",
+    "typographyHint": "प्रोजेक्ट प्रकार के डिफ़ॉल्ट, जिन्हें {{file}} → {{key}} बदलता है।",
+    "printLayout": "प्रिंट लेआउट",
+    "noPreset": "प्रिंट प्रीसेट तय नहीं किया जा सका।",
+    "overrides": "{{file}} में बदलाव",
+    "printPresetHint": "{{file}} में {{key}} से सेट करें।",
+    "options": "विकल्प",
+    "cover": "कवर",
+    "coverAlt": "{{title}} का कवर",
+    "noCover": "कोई कवर छवि नहीं। {{file}} में {{key}} सेट करें।",
+    "themeAndFormats": "थीम और फ़ॉर्मैट",
+    "theme": "थीम",
+    "formats": "फ़ॉर्मैट",
+    "extensions": "एक्सटेंशन",
+    "kinds": {
+      "type": "प्रकार",
+      "format": "फ़ॉर्मैट",
+      "preset": "प्रीसेट",
+      "theme": "थीम"
+    },
+    "builtIn": "अंतर्निहित ({{count}})",
+    "inUse": "उपयोग में",
+    "extensionsHint": "एक्सटेंशन प्रोजेक्ट के अपने फ़ोल्डरों या npm पैकेजों से आते हैं।",
+    "source": {
+      "builtin": "अंतर्निहित",
+      "project": "यह प्रोजेक्ट",
+      "package": "npm पैकेज"
+    }
+  },
+  "translations": {
+    "languages_one": "{{count}} भाषा",
+    "languages_other": "{{count}} भाषाएँ",
+    "translationOf": "{{project}} का अनुवाद",
+    "isTranslation": "यह प्रोजेक्ट एक अनुवाद है",
+    "sourceProject": "स्रोत प्रोजेक्ट",
+    "sourceLanguage": "स्रोत भाषा",
+    "targetLanguage": "लक्ष्य भाषा",
+    "followFromSource": "सभी अनुवादों पर नज़र रखने के लिए स्रोत प्रोजेक्ट का डैशबोर्ड खोलें।",
+    "choose": "अनुवाद चुनें",
+    "ofTotal": "{{total}} में से {{done}}",
+    "status": {
+      "translated": "अनूदित",
+      "outdated": "पुराना",
+      "untranslated": "अनूदित नहीं",
+      "missingSource": "स्रोत गायब"
+    },
+    "glossary": "शब्दावली",
+    "glossaryTerms_one": "{{count}} में से {{done}} शब्द",
+    "glossaryTerms_other": "{{count}} में से {{done}} शब्द",
+    "noGlossary": "कोई शब्दावली नहीं",
+    "files": "फ़ाइलें",
+    "noFiles": "अभी कोई अध्याय फ़ाइल नहीं।",
+    "all": "सभी",
+    "filterByState": "स्थिति से फ़िल्टर करें",
+    "showing": "{{total}} में से {{shown}} दिखाई जा रही हैं",
+    "commands": "{{folder}} में {{commands}} चलाएँ।",
+    "empty": "अभी कोई अनुवाद नहीं।",
+    "emptyHint": "{{command}} {{folder}} में एक अनुवाद बनाता है।"
   },
   "section": {
     "dedication": "समर्पण",

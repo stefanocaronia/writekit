@@ -134,6 +134,10 @@ export async function startDashboardServer(projectDir: string, options: Dashboar
         throw error;
     }
 
+    // The translation projects found now, each with its chapters: a translated chapter or the glossary changes their progress.
+    // Their paths start with translations/, which never marks the book's preview stale.
+    const translationFolders = (await feed.current()).translations.flatMap((translation) => [translation.directory, `${translation.directory}/manuscript`]);
+
     const watcher = await watchProject(absoluteProjectDir, async (changedPath) => {
         if (changedPath === localesFolder || changedPath.startsWith(`${localesFolder}/`)) {
             feed.reloadPages();
@@ -144,7 +148,7 @@ export async function startDashboardServer(projectDir: string, options: Dashboar
 
             await feed.projectChanged();
         }
-    }, { debounceMilliseconds: options.debounceMilliseconds, additionalFolders: [localesFolder] });
+    }, { debounceMilliseconds: options.debounceMilliseconds, additionalFolders: [localesFolder, ...translationFolders] });
 
     return {
         url: `http://localhost:${port}`,

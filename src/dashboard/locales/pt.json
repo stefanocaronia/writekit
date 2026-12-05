@@ -31,7 +31,9 @@
     "needsAttention": "A rever",
     "seeInProblems": "Ver em Problemas",
     "kilobytes": "{{size}} KB",
-    "megabytes": "{{size}} MB"
+    "megabytes": "{{size}} MB",
+    "openInEditor": "Abrir no editor",
+    "openInEditorFile": "Abrir {{file}} no editor"
   },
   "level": {
     "error": "ERRO",
@@ -499,6 +501,70 @@
     "referenceHint": "Os arquivos em {{folder}} são listados, mas não abertos aqui.",
     "empty": "Ainda não há notas.",
     "emptyHint": "As notas ficam em {{folder}}."
+  },
+  "book": {
+    "unavailable": "Os detalhes do livro não estão disponíveis enquanto o config.yaml não puder ser lido.",
+    "details": "Detalhes",
+    "typography": "Tipografia",
+    "typographyHint": "Padrões do tipo de projeto, alterados por {{file}} → {{key}}.",
+    "printLayout": "Layout de impressão",
+    "noPreset": "Não foi possível determinar a predefinição de impressão.",
+    "overrides": "Ajustes em {{file}}",
+    "printPresetHint": "Defina com {{key}} em {{file}}.",
+    "options": "Opções",
+    "cover": "Capa",
+    "coverAlt": "Capa de {{title}}",
+    "noCover": "Sem imagem de capa. Defina {{key}} em {{file}}.",
+    "themeAndFormats": "Tema e formatos",
+    "theme": "Tema",
+    "formats": "Formatos",
+    "extensions": "Extensões",
+    "kinds": {
+      "type": "Tipos",
+      "format": "Formatos",
+      "preset": "Predefinições",
+      "theme": "Temas"
+    },
+    "builtIn": "Integrados ({{count}})",
+    "inUse": "em uso",
+    "extensionsHint": "As extensões vêm das pastas do próprio projeto ou de pacotes npm.",
+    "source": {
+      "builtin": "integrado",
+      "project": "este projeto",
+      "package": "pacote npm"
+    }
+  },
+  "translations": {
+    "languages_one": "{{count}} idioma",
+    "languages_many": "{{count}} de idiomas",
+    "languages_other": "{{count}} idiomas",
+    "translationOf": "Tradução de {{project}}",
+    "isTranslation": "Este projeto é uma tradução",
+    "sourceProject": "Projeto de origem",
+    "sourceLanguage": "Idioma de origem",
+    "targetLanguage": "Idioma de destino",
+    "followFromSource": "Abra o painel do projeto de origem para acompanhar todas as traduções.",
+    "choose": "Escolher uma tradução",
+    "ofTotal": "{{done}} de {{total}}",
+    "status": {
+      "translated": "Traduzido",
+      "outdated": "Desatualizado",
+      "untranslated": "Não traduzido",
+      "missingSource": "Original ausente"
+    },
+    "glossary": "Glossário",
+    "glossaryTerms_one": "{{done}} de {{count}} termo",
+    "glossaryTerms_many": "{{done}} de {{count}} de termos",
+    "glossaryTerms_other": "{{done}} de {{count}} termos",
+    "noGlossary": "Sem glossário",
+    "files": "Arquivos",
+    "noFiles": "Ainda não há arquivos de capítulo.",
+    "all": "Todos",
+    "filterByState": "Filtrar por estado",
+    "showing": "Mostrando {{shown}} de {{total}}",
+    "commands": "Em {{folder}}, execute {{commands}}.",
+    "empty": "Ainda não há traduções.",
+    "emptyHint": "{{command}} cria uma em {{folder}}."
   },
   "section": {
     "dedication": "Dedicatória",

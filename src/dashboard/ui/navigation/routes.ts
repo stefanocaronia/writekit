@@ -1,6 +1,9 @@
 import type { NavigationItem, NavigationKind } from "../data/index.ts";
 
-/** A screen of the dashboard: a navigation kind, the folder and entry for a collection, the chapter's anchor for the manuscript, the note for the notes. */
+/**
+ * A screen of the dashboard: a navigation kind, the folder and entry for a collection, the chapter's anchor for the manuscript,
+ * the note for the notes, the language for the translations.
+ */
 export interface Route
 {
     kind: NavigationKind;
@@ -10,6 +13,8 @@ export interface Route
     anchor?: string;
     /** A note's file name without extension, `big-idea`. */
     note?: string;
+    /** A translation's language, `en`, or its folder's name when it has none. */
+    language?: string;
 }
 
 const DEFAULT_ROUTE: Route = { kind: "overview" };
@@ -17,7 +22,7 @@ const KINDS: NavigationKind[] = ["overview", "plan", "book", "manuscript", "outl
 
 /**
  * The route of a location hash: `#/problems`, `#/collection/characters`, `#/collection/characters/mara-voss`,
- * `#/manuscript/chapter-3`, `#/notes/big-idea`; anything else is the overview.
+ * `#/manuscript/chapter-3`, `#/notes/big-idea`, `#/translations/en`; anything else is the overview.
  */
 export function parseRoute(hash: string): Route
 {
@@ -43,6 +48,11 @@ export function parseRoute(hash: string): Route
     if (kind === "notes") {
         const note = safeDecode(rest.join("/"));
         return note ? { kind, note } : { kind };
+    }
+
+    if (kind === "translations") {
+        const language = safeDecode(rest.join("/"));
+        return language ? { kind, language } : { kind };
     }
 
     if ((KINDS as string[]).includes(kind)) {
@@ -86,6 +96,12 @@ export function manuscriptHref(anchor: string): string
 export function notesHref(note: string): string
 {
     return `#/notes/${encodeURIComponent(note)}`;
+}
+
+/** The link to one translation in the Translations screen, by its language. */
+export function translationsHref(language: string): string
+{
+    return `#/translations/${encodeURIComponent(language)}`;
 }
 
 /** The navigation item a route shows, if the project has it. */

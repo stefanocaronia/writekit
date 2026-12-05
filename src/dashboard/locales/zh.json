@@ -23,7 +23,9 @@
     "needsAttention": "需要处理",
     "seeInProblems": "在“问题”中查看",
     "kilobytes": "{{size}} KB",
-    "megabytes": "{{size}} MB"
+    "megabytes": "{{size}} MB",
+    "openInEditor": "在编辑器中打开",
+    "openInEditorFile": "在编辑器中打开 {{file}}"
   },
   "level": {
     "error": "错误",
@@ -425,6 +427,66 @@
     "referenceHint": "{{folder}} 中的文件只在此列出，不会打开。",
     "empty": "还没有笔记。",
     "emptyHint": "笔记存放在 {{folder}} 中。"
+  },
+  "book": {
+    "unavailable": "无法读取 config.yaml 时，书籍详情不可用。",
+    "details": "详情",
+    "typography": "排版",
+    "typographyHint": "项目类型的默认值，由 {{file}} → {{key}} 修改。",
+    "printLayout": "印刷版式",
+    "noPreset": "无法确定印刷预设。",
+    "overrides": "{{file}} 中的覆盖设置",
+    "printPresetHint": "在 {{file}} 中用 {{key}} 设置。",
+    "options": "选项",
+    "cover": "封面",
+    "coverAlt": "《{{title}}》的封面",
+    "noCover": "没有封面图片。请在 {{file}} 中设置 {{key}}。",
+    "themeAndFormats": "主题与格式",
+    "theme": "主题",
+    "formats": "格式",
+    "extensions": "扩展",
+    "kinds": {
+      "type": "类型",
+      "format": "格式",
+      "preset": "预设",
+      "theme": "主题"
+    },
+    "builtIn": "内置（{{count}}）",
+    "inUse": "使用中",
+    "extensionsHint": "扩展来自项目自己的文件夹或 npm 包。",
+    "source": {
+      "builtin": "内置",
+      "project": "本项目",
+      "package": "npm 包"
+    }
+  },
+  "translations": {
+    "languages_other": "{{count}} 种语言",
+    "translationOf": "{{project}} 的翻译",
+    "isTranslation": "此项目是一个翻译",
+    "sourceProject": "源项目",
+    "sourceLanguage": "源语言",
+    "targetLanguage": "目标语言",
+    "followFromSource": "打开源项目的仪表盘，即可跟进所有翻译。",
+    "choose": "选择翻译",
+    "ofTotal": "{{done}} / {{total}}",
+    "status": {
+      "translated": "已翻译",
+      "outdated": "已过期",
+      "untranslated": "未翻译",
+      "missingSource": "缺少原文"
+    },
+    "glossary": "术语表",
+    "glossaryTerms_other": "{{done}} / {{count}} 个术语",
+    "noGlossary": "无术语表",
+    "files": "文件",
+    "noFiles": "还没有章节文件。",
+    "all": "全部",
+    "filterByState": "按状态筛选",
+    "showing": "显示 {{shown}} / {{total}}",
+    "commands": "在 {{folder}} 中运行 {{commands}}。",
+    "empty": "还没有翻译。",
+    "emptyHint": "{{command}} 会在 {{folder}} 中创建一个翻译。"
   },
   "section": {
     "dedication": "献词",

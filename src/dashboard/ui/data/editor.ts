@@ -21,6 +21,11 @@ const SCHEMES: Record<string, string> = {
  */
 export function editorLink(path: string, line?: number): string | null
 {
+    // Outside a browser (a test rendering to a string) there is no page to read the settings from.
+    if (typeof document === "undefined") {
+        return null;
+    }
+
     const root = document.documentElement.dataset;
     return editorLinkFor({ live: isLive(), projectDir: root.projectDir, editor: root.editor }, path, line);
 }

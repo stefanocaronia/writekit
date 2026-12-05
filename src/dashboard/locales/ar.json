@@ -43,7 +43,9 @@
     "needsAttention": "يحتاج إلى انتباه",
     "seeInProblems": "عرض في المشكلات",
     "kilobytes": "{{size}} كيلوبايت",
-    "megabytes": "{{size}} ميغابايت"
+    "megabytes": "{{size}} ميغابايت",
+    "openInEditor": "فتح في المحرر",
+    "openInEditorFile": "فتح {{file}} في المحرر"
   },
   "level": {
     "error": "خطأ",
@@ -610,6 +612,76 @@
     "referenceHint": "تُسرد الملفات الموجودة في {{folder}} ولا تُفتح هنا.",
     "empty": "لا ملاحظات بعد.",
     "emptyHint": "توجد الملاحظات في {{folder}}."
+  },
+  "book": {
+    "unavailable": "تفاصيل الكتاب غير متاحة ما دام config.yaml تتعذّر قراءته.",
+    "details": "التفاصيل",
+    "typography": "التنسيق الطباعي",
+    "typographyHint": "القيم الافتراضية لنوع المشروع، معدّلةً في {{file}} ← {{key}}.",
+    "printLayout": "تخطيط الطباعة",
+    "noPreset": "تعذّر تحديد الإعداد المسبق للطباعة.",
+    "overrides": "التعديلات في {{file}}",
+    "printPresetHint": "يُضبط بـ{{key}} في {{file}}.",
+    "options": "الخيارات",
+    "cover": "الغلاف",
+    "coverAlt": "غلاف {{title}}",
+    "noCover": "لا توجد صورة غلاف. اضبط {{key}} في {{file}}.",
+    "themeAndFormats": "السمة والصيغ",
+    "theme": "السمة",
+    "formats": "الصيغ",
+    "extensions": "الإضافات",
+    "kinds": {
+      "type": "الأنواع",
+      "format": "الصيغ",
+      "preset": "الإعدادات المسبقة",
+      "theme": "السمات"
+    },
+    "builtIn": "مدمجة ({{count}})",
+    "inUse": "قيد الاستخدام",
+    "extensionsHint": "تأتي الإضافات من مجلدات المشروع نفسه أو من حزم npm.",
+    "source": {
+      "builtin": "مدمج",
+      "project": "هذا المشروع",
+      "package": "حزمة npm"
+    }
+  },
+  "translations": {
+    "languages_zero": "لا لغات",
+    "languages_one": "لغة واحدة",
+    "languages_two": "لغتان",
+    "languages_few": "{{count}} لغات",
+    "languages_many": "{{count}} لغةً",
+    "languages_other": "{{count}} لغة",
+    "translationOf": "ترجمة {{project}}",
+    "isTranslation": "هذا المشروع ترجمة",
+    "sourceProject": "المشروع المصدر",
+    "sourceLanguage": "لغة المصدر",
+    "targetLanguage": "اللغة الهدف",
+    "followFromSource": "افتح لوحة تحكم المشروع المصدر لمتابعة كل الترجمات.",
+    "choose": "اختر ترجمة",
+    "ofTotal": "{{done}} من {{total}}",
+    "status": {
+      "translated": "مترجَم",
+      "outdated": "قديم",
+      "untranslated": "غير مترجَم",
+      "missingSource": "المصدر مفقود"
+    },
+    "glossary": "المسرد",
+    "glossaryTerms_zero": "{{done}} من {{count}} مصطلح",
+    "glossaryTerms_one": "{{done}} من مصطلح واحد",
+    "glossaryTerms_two": "{{done}} من مصطلحين",
+    "glossaryTerms_few": "{{done}} من {{count}} مصطلحات",
+    "glossaryTerms_many": "{{done}} من {{count}} مصطلحًا",
+    "glossaryTerms_other": "{{done}} من {{count}} مصطلح",
+    "noGlossary": "لا يوجد مسرد",
+    "files": "الملفات",
+    "noFiles": "لا توجد ملفات فصول بعد.",
+    "all": "الكل",
+    "filterByState": "تصفية حسب الحالة",
+    "showing": "عرض {{shown}} من {{total}}",
+    "commands": "في {{folder}}، شغّل {{commands}}.",
+    "empty": "لا توجد ترجمات بعد.",
+    "emptyHint": "ينشئ {{command}} ترجمةً في {{folder}}."
   },
   "section": {
     "dedication": "إهداء",

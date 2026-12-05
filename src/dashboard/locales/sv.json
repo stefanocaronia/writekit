@@ -27,7 +27,9 @@
     "needsAttention": "Behöver ses över",
     "seeInProblems": "Visa i Problem",
     "kilobytes": "{{size}} kB",
-    "megabytes": "{{size}} MB"
+    "megabytes": "{{size}} MB",
+    "openInEditor": "Öppna i redigeraren",
+    "openInEditorFile": "Öppna {{file}} i redigeraren"
   },
   "level": {
     "error": "FEL",
@@ -462,6 +464,68 @@
     "referenceHint": "Filerna i {{folder}} listas men öppnas inte här.",
     "empty": "Inga anteckningar än.",
     "emptyHint": "Anteckningarna ligger i {{folder}}."
+  },
+  "book": {
+    "unavailable": "Bokens uppgifter är inte tillgängliga så länge config.yaml inte kan läsas.",
+    "details": "Uppgifter",
+    "typography": "Typografi",
+    "typographyHint": "Projekttypens standardvärden, ändrade av {{file}} → {{key}}.",
+    "printLayout": "Trycklayout",
+    "noPreset": "Tryckförinställningen kunde inte fastställas.",
+    "overrides": "Justeringar i {{file}}",
+    "printPresetHint": "Ställs in med {{key}} i {{file}}.",
+    "options": "Alternativ",
+    "cover": "Omslag",
+    "coverAlt": "Omslag till {{title}}",
+    "noCover": "Ingen omslagsbild. Ange {{key}} i {{file}}.",
+    "themeAndFormats": "Tema och format",
+    "theme": "Tema",
+    "formats": "Format",
+    "extensions": "Tillägg",
+    "kinds": {
+      "type": "Typer",
+      "format": "Format",
+      "preset": "Förinställningar",
+      "theme": "Teman"
+    },
+    "builtIn": "Inbyggda ({{count}})",
+    "inUse": "används",
+    "extensionsHint": "Tillägg kommer från projektets egna mappar eller från npm-paket.",
+    "source": {
+      "builtin": "inbyggd",
+      "project": "det här projektet",
+      "package": "npm-paket"
+    }
+  },
+  "translations": {
+    "languages_one": "{{count}} språk",
+    "languages_other": "{{count}} språk",
+    "translationOf": "Översättning av {{project}}",
+    "isTranslation": "Det här projektet är en översättning",
+    "sourceProject": "Källprojekt",
+    "sourceLanguage": "Källspråk",
+    "targetLanguage": "Målspråk",
+    "followFromSource": "Öppna källprojektets instrumentpanel för att följa alla översättningar.",
+    "choose": "Välj en översättning",
+    "ofTotal": "{{done}} av {{total}}",
+    "status": {
+      "translated": "Översatt",
+      "outdated": "Inaktuell",
+      "untranslated": "Inte översatt",
+      "missingSource": "Källa saknas"
+    },
+    "glossary": "Ordlista",
+    "glossaryTerms_one": "{{done}} av {{count}} term",
+    "glossaryTerms_other": "{{done}} av {{count}} termer",
+    "noGlossary": "Ingen ordlista",
+    "files": "Filer",
+    "noFiles": "Inga kapitelfiler ännu.",
+    "all": "Alla",
+    "filterByState": "Filtrera efter status",
+    "showing": "Visar {{shown}} av {{total}}",
+    "commands": "Kör {{commands}} i {{folder}}.",
+    "empty": "Inga översättningar ännu.",
+    "emptyHint": "{{command}} skapar en i {{folder}}."
   },
   "section": {
     "dedication": "Dedikation",

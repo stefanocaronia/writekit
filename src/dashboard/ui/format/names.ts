@@ -30,6 +30,13 @@ export function languageName(code: string, displayLanguage: string): string
     return code;
 }
 
+/** A language in words with its code, "English (en)"; only the code when the browser has no name for it. */
+export function languageWithCode(code: string, displayLanguage: string): string
+{
+    const name = languageName(code, displayLanguage);
+    return name && name !== code ? `${name} (${code})` : code;
+}
+
 /** Names joined as the language joins a list: "A", "A and B", "A, B, and C" in English, "A, B e C" in Italian. */
 export function joinNames(names: string[], language: string): string
 {

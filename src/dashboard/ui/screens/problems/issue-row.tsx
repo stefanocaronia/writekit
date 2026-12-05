@@ -1,5 +1,5 @@
 import type { Issue } from "../../data/index.ts";
-import { Chip, LevelBadge } from "../../components/index.ts";
+import { Chip, EditorLink, LevelBadge } from "../../components/index.ts";
 import { useTranslator } from "../../i18n/index.ts";
 import { areaInfo, areaLabel } from "./areas.ts";
 import { hintFor } from "./hints.ts";
@@ -23,6 +23,7 @@ export function IssueRow({ issue }: { issue: Issue })
                 <div class="issue-row__meta">
                     {location && <span class="issue-row__file" dir="ltr">{location}</span>}
                     <Chip icon={area.icon} size="small">{areaLabel(area.area, translator)}</Chip>
+                    {issue.file && <EditorLink path={issue.file} line={issue.line} />}
                 </div>
                 {hint && (
                     <span class="issue-row__hint">

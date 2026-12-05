@@ -13,12 +13,15 @@ import { CollectionScreen } from "../src/dashboard/ui/screens/collection/index.t
 import { Statistics } from "../src/dashboard/ui/screens/statistics/index.ts";
 import { Builds, LastBuildCard, configuredFormats } from "../src/dashboard/ui/screens/builds/index.ts";
 import { Notes, noteFile, noteName } from "../src/dashboard/ui/screens/notes/index.ts";
+import { Book } from "../src/dashboard/ui/screens/book/index.ts";
+import { Translations, fileTitle, translationKey } from "../src/dashboard/ui/screens/translations/index.ts";
 import { formatLabel } from "../src/dashboard/ui/screens/overview/index.ts";
 import { Sidebar, entryName } from "../src/dashboard/ui/navigation/index.ts";
 import { DisconnectedBanner } from "../src/dashboard/ui/app.tsx";
 import { initials } from "../src/dashboard/ui/format/index.ts";
 import {
-    argumentSnapshot, buildsSnapshot, collectionSnapshot, emptySnapshot, essaySnapshot, manuscriptSnapshot, notesSnapshot, novelSnapshot, planningSnapshot, statisticsSnapshot,
+    argumentSnapshot, bareBookSnapshot, bookSnapshot, buildsSnapshot, collectionSnapshot, emptySnapshot, essaySnapshot, manuscriptSnapshot, notesSnapshot, novelSnapshot, planningSnapshot,
+    singleTranslationSnapshot, statisticsSnapshot, translationOfSnapshot, translationsSnapshot, unreadableBookSnapshot,
 } from "./fixtures/dashboard-snapshots";
 import { catalogs, inLanguage, translatorFor } from "./fixtures/dashboard-translations";
 import type { ProjectSnapshot } from "../src/snapshot/index";
@@ -269,8 +272,25 @@ describe("dashboard text coverage", () => {
         snapshot.notes.forEach((note) => strings.push(noteFile(note)));
         configuredFormats(snapshot.book?.buildFormats ?? [], snapshot.builds).forEach(({ format }) => strings.push(formatLabel(format)));
         strings.push("notes/", "reference/", "config.yaml", "build_formats", "build/dashboard/index.html", BUILD_OUTPUT);
+        // The Book screen names the files and keys that set the book up; the Translations screen the folder and the commands.
+        strings.push("style.yaml", "typography", "print_preset", "cover", "translations/", "wk translate init", "wk translate status", "wk translate verify", "wk translate sync");
+        keysOf(snapshot.book).forEach((key) => strings.push(key));
+        snapshot.translations.forEach((translation) => translation.items.forEach((item) => strings.push(fileTitle(item))));
 
         return [...strings, "wk dashboard", "wk build html", "wk build", "wk check", "writekit", "wk"].filter((value) => value.length > 0);
+    }
+
+    /** Every key of a mapping and of the mappings inside it, e.g. the settings of config.yaml as the Book screen shows them. */
+    function keysOf(value: unknown): string[] {
+        if (Array.isArray(value)) {
+            return value.flatMap(keysOf);
+        }
+
+        if (value && typeof value === "object") {
+            return Object.entries(value).flatMap(([key, child]) => [key, ...keysOf(child)]);
+        }
+
+        return [];
     }
 
     /** The words of the text an author wrote in Markdown or YAML, which the planning screens show reformatted: keys, values, booleans. */
@@ -284,6 +304,8 @@ describe("dashboard text coverage", () => {
             ...snapshot.collections.flatMap((collection) => collection.entries.map((entry) => `${entry.body} ${JSON.stringify(entry.data)}`)),
             // The Notes screen shows each note's frontmatter and its Markdown.
             ...snapshot.notes.map((note) => `${note.body} ${JSON.stringify(note.frontmatter)}`),
+            // The Book screen shows config.yaml, the typography and the print preset's settings, keys and values as written.
+            JSON.stringify(snapshot.book),
         ].join(" ");
 
         return [...new Set(written.match(/[A-Za-z]+/g) ?? [])];
@@ -315,9 +337,16 @@ describe("dashboard text coverage", () => {
     }
 
     for (const [name, snapshot] of [["novel", novelSnapshot], ["empty", emptySnapshot], ["planning", planningSnapshot], ["essay", essaySnapshot], ["manuscript", manuscriptSnapshot], ["collection", collectionSnapshot], ["argument", argumentSnapshot],
-        ["statistics", statisticsSnapshot], ["builds", buildsSnapshot], ["notes", notesSnapshot]] as const) {
+        ["statistics", statisticsSnapshot], ["builds", buildsSnapshot], ["notes", notesSnapshot], ["book", bookSnapshot], ["bare book", bareBookSnapshot], ["unreadable book", unreadableBookSnapshot],
+        ["translations", translationsSnapshot], ["single translation", singleTranslationSnapshot], ["translation", translationOfSnapshot]] as const) {
         for (const live of [true, false]) {
             it(`leaves no English text in the ${name} project's screens (${live ? "live" : "static"})`, () => {
+                // A live page with an editor: the "Open in editor" links are rendered too.
+                if (live) {
+                    (globalThis as { document?: unknown }).document = { documentElement: { dataset: { live: "true", projectDir: "/books/project", editor: "vscode" } } };
+                }
+
+                try {
                 const languages = [{ code: "ja", name: "日本語" }, { code: "ko", name: "한국어" }];
                 const item = snapshot.navigation.find((entry) => entry.kind === "statistics");
                 const html = [
@@ -343,9 +372,14 @@ describe("dashboard text coverage", () => {
                     rendered(h(Builds, { snapshot, live, now: NOW, building: false, onBuild: () => {} })),
                     ...buildStates.map((status) => rendered(h(LastBuildCard, { status, now: NOW }))),
                     ...[undefined, ...snapshot.notes.map(noteName)].map((note) => rendered(h(Notes, { snapshot, now: NOW, note, onSelect: () => {} }))),
+                    rendered(h(Book, { snapshot, live })),
+                    ...[undefined, ...snapshot.translations.map(translationKey)].map((language) => rendered(h(Translations, { snapshot, language, onSelect: () => {} }))),
                 ].join(" ");
 
                 expect(unmarked(html, snapshot)).not.toMatch(/[A-Za-z]/);
+                } finally {
+                    delete (globalThis as { document?: unknown }).document;
+                }
             });
         }
     }

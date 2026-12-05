@@ -27,7 +27,9 @@
     "needsAttention": "Zu prüfen",
     "seeInProblems": "In Probleme ansehen",
     "kilobytes": "{{size}} KB",
-    "megabytes": "{{size}} MB"
+    "megabytes": "{{size}} MB",
+    "openInEditor": "Im Editor öffnen",
+    "openInEditorFile": "{{file}} im Editor öffnen"
   },
   "level": {
     "error": "FEHLER",
@@ -462,6 +464,68 @@
     "referenceHint": "Dateien in {{folder}} werden aufgelistet, hier aber nicht geöffnet.",
     "empty": "Noch keine Notizen.",
     "emptyHint": "Notizen liegen in {{folder}}."
+  },
+  "book": {
+    "unavailable": "Die Angaben zum Buch sind nicht verfügbar, solange config.yaml nicht gelesen werden kann.",
+    "details": "Angaben",
+    "typography": "Typografie",
+    "typographyHint": "Vorgaben des Projekttyps, geändert durch {{file}} → {{key}}.",
+    "printLayout": "Drucklayout",
+    "noPreset": "Die Druckvorlage konnte nicht ermittelt werden.",
+    "overrides": "Anpassungen in {{file}}",
+    "printPresetHint": "Festgelegt mit {{key}} in {{file}}.",
+    "options": "Optionen",
+    "cover": "Cover",
+    "coverAlt": "Cover von {{title}}",
+    "noCover": "Kein Coverbild. Lege {{key}} in {{file}} fest.",
+    "themeAndFormats": "Theme und Formate",
+    "theme": "Theme",
+    "formats": "Formate",
+    "extensions": "Erweiterungen",
+    "kinds": {
+      "type": "Typen",
+      "format": "Formate",
+      "preset": "Vorlagen",
+      "theme": "Themes"
+    },
+    "builtIn": "Integriert ({{count}})",
+    "inUse": "in Verwendung",
+    "extensionsHint": "Erweiterungen stammen aus den Ordnern des Projekts oder aus npm-Paketen.",
+    "source": {
+      "builtin": "integriert",
+      "project": "dieses Projekt",
+      "package": "npm-Paket"
+    }
+  },
+  "translations": {
+    "languages_one": "{{count}} Sprache",
+    "languages_other": "{{count}} Sprachen",
+    "translationOf": "Übersetzung von {{project}}",
+    "isTranslation": "Dieses Projekt ist eine Übersetzung",
+    "sourceProject": "Ausgangsprojekt",
+    "sourceLanguage": "Ausgangssprache",
+    "targetLanguage": "Zielsprache",
+    "followFromSource": "Öffne das Dashboard des Ausgangsprojekts, um alle Übersetzungen zu verfolgen.",
+    "choose": "Übersetzung wählen",
+    "ofTotal": "{{done}} von {{total}}",
+    "status": {
+      "translated": "Übersetzt",
+      "outdated": "Veraltet",
+      "untranslated": "Nicht übersetzt",
+      "missingSource": "Quelle fehlt"
+    },
+    "glossary": "Glossar",
+    "glossaryTerms_one": "{{done}} von {{count}} Begriff",
+    "glossaryTerms_other": "{{done}} von {{count}} Begriffen",
+    "noGlossary": "Kein Glossar",
+    "files": "Dateien",
+    "noFiles": "Noch keine Kapiteldateien.",
+    "all": "Alle",
+    "filterByState": "Nach Status filtern",
+    "showing": "{{shown}} von {{total}} angezeigt",
+    "commands": "Führe in {{folder}} {{commands}} aus.",
+    "empty": "Noch keine Übersetzungen.",
+    "emptyHint": "{{command}} legt eine in {{folder}} an."
   },
   "section": {
     "dedication": "Widmung",

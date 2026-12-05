@@ -35,3 +35,15 @@
 .issue-line__link {
     flex: none;
 }
+
+.issue-line__links {
+    flex: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-6);
+}
+
+.issue-line__links:empty {
+    display: none;
+}

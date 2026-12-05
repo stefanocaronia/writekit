@@ -1,5 +1,5 @@
 import type { PlanningDocument } from "../../data/index.ts";
-import { Card, CardTitle, Chip, Markdown, StructuredData } from "../../components/index.ts";
+import { Card, CardTitle, Chip, EditorLink, Markdown, StructuredData } from "../../components/index.ts";
 import { formatRelativeTime } from "../../format/index.ts";
 import { useTranslator } from "../../i18n/index.ts";
 import { documentActs, documentAnchor, documentIcon, documentName, type Act } from "./documents.ts";
@@ -24,6 +24,7 @@ export function DocumentCard({ planningDocument, now }: DocumentCardProps)
         <div class="document-card__chips">
             {format === "markdown" && <Chip>{translate("common.words", { count: words })}</Chip>}
             {edited && <Chip icon="clock">{translate("common.edited", { when: edited })}</Chip>}
+            {state !== "missing" && <EditorLink path={path} />}
         </div>
     );
 

@@ -27,7 +27,9 @@
     "needsAttention": "İlgilenilmeli",
     "seeInProblems": "Sorunlar'da gör",
     "kilobytes": "{{size}} KB",
-    "megabytes": "{{size}} MB"
+    "megabytes": "{{size}} MB",
+    "openInEditor": "Düzenleyicide aç",
+    "openInEditorFile": "{{file}} dosyasını düzenleyicide aç"
   },
   "level": {
     "error": "HATA",
@@ -462,6 +464,68 @@
     "referenceHint": "{{folder}} içindeki dosyalar burada listelenir, açılmaz.",
     "empty": "Henüz not yok.",
     "emptyHint": "Notlar {{folder}} klasöründe durur."
+  },
+  "book": {
+    "unavailable": "config.yaml okunamadığı sürece kitabın ayrıntıları gösterilemez.",
+    "details": "Ayrıntılar",
+    "typography": "Tipografi",
+    "typographyHint": "Proje türünün varsayılanları, {{file}} → {{key}} ile değiştirilmiş.",
+    "printLayout": "Baskı düzeni",
+    "noPreset": "Baskı hazır ayarı belirlenemedi.",
+    "overrides": "{{file}} içindeki ayarlamalar",
+    "printPresetHint": "{{file}} içinde {{key}} ile ayarlanır.",
+    "options": "Seçenekler",
+    "cover": "Kapak",
+    "coverAlt": "{{title}} kapağı",
+    "noCover": "Kapak görseli yok. {{file}} içinde {{key}} değerini ayarlayın.",
+    "themeAndFormats": "Tema ve biçimler",
+    "theme": "Tema",
+    "formats": "Biçimler",
+    "extensions": "Uzantılar",
+    "kinds": {
+      "type": "Türler",
+      "format": "Biçimler",
+      "preset": "Hazır ayarlar",
+      "theme": "Temalar"
+    },
+    "builtIn": "Yerleşik ({{count}})",
+    "inUse": "kullanımda",
+    "extensionsHint": "Uzantılar projenin kendi klasörlerinden veya npm paketlerinden gelir.",
+    "source": {
+      "builtin": "yerleşik",
+      "project": "bu proje",
+      "package": "npm paketi"
+    }
+  },
+  "translations": {
+    "languages_one": "{{count}} dil",
+    "languages_other": "{{count}} dil",
+    "translationOf": "{{project}} projesinin çevirisi",
+    "isTranslation": "Bu proje bir çeviridir",
+    "sourceProject": "Kaynak proje",
+    "sourceLanguage": "Kaynak dil",
+    "targetLanguage": "Hedef dil",
+    "followFromSource": "Tüm çevirileri izlemek için kaynak projenin panosunu açın.",
+    "choose": "Bir çeviri seçin",
+    "ofTotal": "{{done}} / {{total}}",
+    "status": {
+      "translated": "Çevrildi",
+      "outdated": "Güncel değil",
+      "untranslated": "Çevrilmedi",
+      "missingSource": "Kaynak eksik"
+    },
+    "glossary": "Sözlük",
+    "glossaryTerms_one": "{{count}} terimden {{done}}",
+    "glossaryTerms_other": "{{count}} terimden {{done}}",
+    "noGlossary": "Sözlük yok",
+    "files": "Dosyalar",
+    "noFiles": "Henüz bölüm dosyası yok.",
+    "all": "Tümü",
+    "filterByState": "Duruma göre filtrele",
+    "showing": "{{total}} dosyadan {{shown}} gösteriliyor",
+    "commands": "{{folder}} içinde {{commands}} çalıştırın.",
+    "empty": "Henüz çeviri yok.",
+    "emptyHint": "{{command}}, {{folder}} içinde bir çeviri oluşturur."
   },
   "section": {
     "dedication": "İthaf",

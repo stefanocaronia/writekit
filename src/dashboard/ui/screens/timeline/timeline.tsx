@@ -72,7 +72,7 @@ function AttentionCard({ issues }: { issues: Issue[] })
         <Card>
             <CardTitle icon="problems">{translate("common.needsAttention")}</CardTitle>
             <div class="issue-lines">
-                {issues.map((issue, index) => <IssueLine key={index} level={issue.level} message={issueMessage(issue)} linkToProblems layout="stacked" />)}
+                {issues.map((issue, index) => <IssueLine key={index} level={issue.level} message={issueMessage(issue)} linkToProblems file={issue.file} line={issue.line} layout="stacked" />)}
             </div>
             {issues.some((issue) => issue.code === "timeline.order") && (
                 <p class="timeline__note">

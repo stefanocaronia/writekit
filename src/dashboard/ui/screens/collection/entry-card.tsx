@@ -1,5 +1,5 @@
 import type { Collection, CollectionEntry, Issue } from "../../data/index.ts";
-import { Card, Chip, Icon, IssueLine, StructuredData } from "../../components/index.ts";
+import { Card, Chip, EditorLink, Icon, IssueLine, StructuredData } from "../../components/index.ts";
 import { useTranslator } from "../../i18n/index.ts";
 import { entryLink } from "../../navigation/index.ts";
 import { fileIssues } from "../outline/index.ts";
@@ -30,10 +30,13 @@ export function EntryCard({ entry, collection, collections, issues }: EntryCardP
                 <h2 class="entry-card__name" dir="auto">{entry.key}</h2>
                 {attribute && <Chip><span dir="auto">{attribute.value}</span></Chip>}
             </div>
-            <span class="entry-card__path">
-                <Icon name="file" size={13} />
-                <span class="entry-card__file" dir="ltr">{entry.path}</span>
-            </span>
+            <div class="file-line">
+                <span class="entry-card__path">
+                    <Icon name="file" size={13} />
+                    <span class="entry-card__file" dir="ltr">{entry.path}</span>
+                </span>
+                <EditorLink path={entry.path} />
+            </div>
             {Object.keys(fields).length > 0 && <StructuredData data={fields} linkFor={(text) => entryLink(text, collections)} />}
             {ownIssues.length > 0 && (
                 <div class="issue-lines">

@@ -27,7 +27,9 @@
     "needsAttention": "Θέλει προσοχή",
     "seeInProblems": "Δείτε στα Προβλήματα",
     "kilobytes": "{{size}} KB",
-    "megabytes": "{{size}} MB"
+    "megabytes": "{{size}} MB",
+    "openInEditor": "Άνοιγμα στον επεξεργαστή",
+    "openInEditorFile": "Άνοιγμα του {{file}} στον επεξεργαστή"
   },
   "level": {
     "error": "ΣΦΑΛΜΑ",
@@ -462,6 +464,68 @@
     "referenceHint": "Τα αρχεία του {{folder}} απλώς παρατίθενται, δεν ανοίγουν εδώ.",
     "empty": "Δεν υπάρχουν σημειώσεις ακόμη.",
     "emptyHint": "Οι σημειώσεις βρίσκονται στο {{folder}}."
+  },
+  "book": {
+    "unavailable": "Τα στοιχεία του βιβλίου δεν είναι διαθέσιμα όσο το config.yaml δεν μπορεί να διαβαστεί.",
+    "details": "Στοιχεία",
+    "typography": "Τυπογραφία",
+    "typographyHint": "Προεπιλογές του τύπου έργου, αλλαγμένες από το {{file}} → {{key}}.",
+    "printLayout": "Διάταξη εκτύπωσης",
+    "noPreset": "Δεν ήταν δυνατό να προσδιοριστεί η προρύθμιση εκτύπωσης.",
+    "overrides": "Προσαρμογές στο {{file}}",
+    "printPresetHint": "Ορίζεται με το {{key}} στο {{file}}.",
+    "options": "Επιλογές",
+    "cover": "Εξώφυλλο",
+    "coverAlt": "Εξώφυλλο του {{title}}",
+    "noCover": "Καμία εικόνα εξωφύλλου. Ορίστε το {{key}} στο {{file}}.",
+    "themeAndFormats": "Θέμα και μορφές",
+    "theme": "Θέμα",
+    "formats": "Μορφές",
+    "extensions": "Επεκτάσεις",
+    "kinds": {
+      "type": "Τύποι",
+      "format": "Μορφές",
+      "preset": "Προρυθμίσεις",
+      "theme": "Θέματα"
+    },
+    "builtIn": "Ενσωματωμένα ({{count}})",
+    "inUse": "σε χρήση",
+    "extensionsHint": "Οι επεκτάσεις προέρχονται από τους φακέλους του έργου ή από πακέτα npm.",
+    "source": {
+      "builtin": "ενσωματωμένο",
+      "project": "αυτό το έργο",
+      "package": "πακέτο npm"
+    }
+  },
+  "translations": {
+    "languages_one": "{{count}} γλώσσα",
+    "languages_other": "{{count}} γλώσσες",
+    "translationOf": "Μετάφραση του {{project}}",
+    "isTranslation": "Αυτό το έργο είναι μετάφραση",
+    "sourceProject": "Έργο προέλευσης",
+    "sourceLanguage": "Γλώσσα προέλευσης",
+    "targetLanguage": "Γλώσσα προορισμού",
+    "followFromSource": "Ανοίξτε τον πίνακα ελέγχου του έργου προέλευσης για να παρακολουθείτε όλες τις μεταφράσεις.",
+    "choose": "Επιλογή μετάφρασης",
+    "ofTotal": "{{done}} από {{total}}",
+    "status": {
+      "translated": "Μεταφρασμένο",
+      "outdated": "Παλιό",
+      "untranslated": "Αμετάφραστο",
+      "missingSource": "Λείπει το πρωτότυπο"
+    },
+    "glossary": "Γλωσσάρι",
+    "glossaryTerms_one": "{{done}} από {{count}} όρο",
+    "glossaryTerms_other": "{{done}} από {{count}} όρους",
+    "noGlossary": "Χωρίς γλωσσάρι",
+    "files": "Αρχεία",
+    "noFiles": "Δεν υπάρχουν ακόμη αρχεία κεφαλαίων.",
+    "all": "Όλα",
+    "filterByState": "Φίλτρο κατά κατάσταση",
+    "showing": "Εμφανίζονται {{shown}} από {{total}}",
+    "commands": "Στο {{folder}}, εκτελέστε {{commands}}.",
+    "empty": "Δεν υπάρχουν ακόμη μεταφράσεις.",
+    "emptyHint": "Το {{command}} δημιουργεί μία στο {{folder}}."
   },
   "section": {
     "dedication": "Αφιέρωση",

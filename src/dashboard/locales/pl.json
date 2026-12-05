@@ -35,7 +35,9 @@
     "needsAttention": "Wymaga uwagi",
     "seeInProblems": "Zobacz w Problemach",
     "kilobytes": "{{size}} KB",
-    "megabytes": "{{size}} MB"
+    "megabytes": "{{size}} MB",
+    "openInEditor": "Otwórz w edytorze",
+    "openInEditorFile": "Otwórz {{file}} w edytorze"
   },
   "level": {
     "error": "BŁĄD",
@@ -536,6 +538,72 @@
     "referenceHint": "Pliki z {{folder}} są tu tylko wymienione, nie otwierane.",
     "empty": "Na razie brak notatek.",
     "emptyHint": "Notatki znajdują się w {{folder}}."
+  },
+  "book": {
+    "unavailable": "Szczegóły książki są niedostępne, dopóki nie można odczytać config.yaml.",
+    "details": "Szczegóły",
+    "typography": "Typografia",
+    "typographyHint": "Wartości domyślne typu projektu, zmienione przez {{file}} → {{key}}.",
+    "printLayout": "Układ do druku",
+    "noPreset": "Nie udało się ustalić ustawienia druku.",
+    "overrides": "Zmiany w {{file}}",
+    "printPresetHint": "Ustawia się przez {{key}} w {{file}}.",
+    "options": "Opcje",
+    "cover": "Okładka",
+    "coverAlt": "Okładka „{{title}}”",
+    "noCover": "Brak obrazu okładki. Ustaw {{key}} w {{file}}.",
+    "themeAndFormats": "Motyw i formaty",
+    "theme": "Motyw",
+    "formats": "Formaty",
+    "extensions": "Rozszerzenia",
+    "kinds": {
+      "type": "Typy",
+      "format": "Formaty",
+      "preset": "Ustawienia druku",
+      "theme": "Motywy"
+    },
+    "builtIn": "Wbudowane ({{count}})",
+    "inUse": "w użyciu",
+    "extensionsHint": "Rozszerzenia pochodzą z folderów samego projektu lub z pakietów npm.",
+    "source": {
+      "builtin": "wbudowane",
+      "project": "ten projekt",
+      "package": "pakiet npm"
+    }
+  },
+  "translations": {
+    "languages_one": "{{count}} język",
+    "languages_few": "{{count}} języki",
+    "languages_many": "{{count}} języków",
+    "languages_other": "{{count}} języka",
+    "translationOf": "Tłumaczenie projektu {{project}}",
+    "isTranslation": "Ten projekt jest tłumaczeniem",
+    "sourceProject": "Projekt źródłowy",
+    "sourceLanguage": "Język źródłowy",
+    "targetLanguage": "Język docelowy",
+    "followFromSource": "Otwórz panel projektu źródłowego, aby śledzić wszystkie tłumaczenia.",
+    "choose": "Wybierz tłumaczenie",
+    "ofTotal": "{{done}} z {{total}}",
+    "status": {
+      "translated": "Przetłumaczone",
+      "outdated": "Nieaktualne",
+      "untranslated": "Nieprzetłumaczone",
+      "missingSource": "Brak oryginału"
+    },
+    "glossary": "Glosariusz",
+    "glossaryTerms_one": "{{done}} z {{count}} terminu",
+    "glossaryTerms_few": "{{done}} z {{count}} terminów",
+    "glossaryTerms_many": "{{done}} z {{count}} terminów",
+    "glossaryTerms_other": "{{done}} z {{count}} terminu",
+    "noGlossary": "Brak glosariusza",
+    "files": "Pliki",
+    "noFiles": "Nie ma jeszcze plików rozdziałów.",
+    "all": "Wszystkie",
+    "filterByState": "Filtruj według stanu",
+    "showing": "Wyświetlono {{shown}} z {{total}}",
+    "commands": "W {{folder}} uruchom {{commands}}.",
+    "empty": "Nie ma jeszcze tłumaczeń.",
+    "emptyHint": "{{command}} tworzy tłumaczenie w {{folder}}."
   },
   "section": {
     "dedication": "Dedykacja",

@@ -1,5 +1,5 @@
 import type { ProjectSnapshot } from "../../data/index.ts";
-import { Chip, Cover, LinkButton, StatusPill } from "../../components/index.ts";
+import { BookCover, Chip, LinkButton, StatusPill } from "../../components/index.ts";
 import { joinNames, languageName, projectTitle, projectTypeIcon, projectTypeLabel } from "../../format/index.ts";
 import { useTranslator } from "../../i18n/index.ts";
 import { routeHref } from "../../navigation/index.ts";
@@ -26,7 +26,7 @@ export function OverviewHeader({ snapshot, live, building, onBuild }: OverviewHe
     return (
         <header class="overview__header">
             <div class="overview__identity">
-                <Cover size="large" title={title} author={authors} />
+                <BookCover size="large" cover={snapshot.book?.cover} live={live} version={snapshot.generatedAt} title={title} author={authors} />
                 <div class="overview__titles">
                     <div class="overview__chips">
                         <Chip icon={projectTypeIcon(project)}>{projectTypeLabel(project, translator)}</Chip>

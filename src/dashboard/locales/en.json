@@ -27,7 +27,9 @@
     "needsAttention": "Needs attention",
     "seeInProblems": "See in Problems",
     "kilobytes": "{{size}} KB",
-    "megabytes": "{{size}} MB"
+    "megabytes": "{{size}} MB",
+    "openInEditor": "Open in editor",
+    "openInEditorFile": "Open {{file}} in the editor"
   },
   "level": {
     "error": "ERROR",
@@ -462,6 +464,68 @@
     "referenceHint": "Files in {{folder}} are listed, not opened here.",
     "empty": "No notes yet.",
     "emptyHint": "Notes live in {{folder}}."
+  },
+  "book": {
+    "unavailable": "The book's details are not available while config.yaml cannot be read.",
+    "details": "Details",
+    "typography": "Typography",
+    "typographyHint": "Defaults of the project type, changed by {{file}} → {{key}}.",
+    "printLayout": "Print layout",
+    "noPreset": "The print preset could not be resolved.",
+    "overrides": "Overrides in {{file}}",
+    "printPresetHint": "Set with {{key}} in {{file}}.",
+    "options": "Options",
+    "cover": "Cover",
+    "coverAlt": "Cover of {{title}}",
+    "noCover": "No cover image. Set {{key}} in {{file}}.",
+    "themeAndFormats": "Theme and formats",
+    "theme": "Theme",
+    "formats": "Formats",
+    "extensions": "Extensions",
+    "kinds": {
+      "type": "Types",
+      "format": "Formats",
+      "preset": "Presets",
+      "theme": "Themes"
+    },
+    "builtIn": "Built in ({{count}})",
+    "inUse": "in use",
+    "extensionsHint": "Extensions come from the project's own folders or from npm packages.",
+    "source": {
+      "builtin": "built in",
+      "project": "this project",
+      "package": "npm package"
+    }
+  },
+  "translations": {
+    "languages_one": "{{count}} language",
+    "languages_other": "{{count}} languages",
+    "translationOf": "Translation of {{project}}",
+    "isTranslation": "This project is a translation",
+    "sourceProject": "Source project",
+    "sourceLanguage": "Source language",
+    "targetLanguage": "Target language",
+    "followFromSource": "Open the source project's dashboard to follow every translation.",
+    "choose": "Choose a translation",
+    "ofTotal": "{{done}} of {{total}}",
+    "status": {
+      "translated": "Translated",
+      "outdated": "Out of date",
+      "untranslated": "Not translated",
+      "missingSource": "Missing source"
+    },
+    "glossary": "Glossary",
+    "glossaryTerms_one": "{{done}} of {{count}} term",
+    "glossaryTerms_other": "{{done}} of {{count}} terms",
+    "noGlossary": "No glossary",
+    "files": "Files",
+    "noFiles": "No chapter files yet.",
+    "all": "All",
+    "filterByState": "Filter by status",
+    "showing": "Showing {{shown}} of {{total}}",
+    "commands": "In {{folder}}, run {{commands}}.",
+    "empty": "No translations yet.",
+    "emptyHint": "{{command}} creates one in {{folder}}."
   },
   "section": {
     "dedication": "Dedication",

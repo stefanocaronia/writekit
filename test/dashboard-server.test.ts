@@ -493,3 +493,82 @@ describe("dashboard server", () => {
         expect(await portIsFree(port)).toBe(true);
     });
 });
+
+describe("dashboard server with a translation", () => {
+    const projectName = "test-dashboard-server-translated";
+    const projectDir = join(SANDBOX, projectName);
+    let server: DashboardServer | null = null;
+    let translationDir = "";
+
+    beforeAll(async () => {
+        mkdirSync(SANDBOX, { recursive: true });
+        rmSync(projectDir, { recursive: true, force: true });
+        execSync(`${CLI} init ${projectName} --yes --type novel`, { cwd: SANDBOX, encoding: "utf-8", timeout: 60_000 });
+        // The new project takes the system's language: translate into another one.
+        const language = /^language:\s*(\S+)/m.exec(readFileSync(join(projectDir, "config.yaml"), "utf-8"))?.[1];
+        const target = language === "en" ? "it" : "en";
+        execSync(`${CLI} translate init --to ${target}`, { cwd: projectDir, encoding: "utf-8", timeout: 60_000 });
+        translationDir = join(projectDir, "translations", target);
+        server = await startDashboardServer(projectDir, { port: 0, debounceMilliseconds: 100 });
+    }, 120_000);
+
+    afterAll(async () => {
+        await server?.close();
+        rmSync(projectDir, { recursive: true, force: true });
+    });
+
+    /** The snapshots pushed until `done` holds for one; fails if the book's preview is marked stale meanwhile. */
+    async function untilSnapshot(stream: Awaited<ReturnType<typeof openEventStream>>, done: (snapshot: ProjectSnapshot) => boolean): Promise<ProjectSnapshot> {
+        while (true) {
+            const message = await stream.next();
+
+            expect(message.event).not.toBe("preview");
+
+            if (message.event === "message") {
+                const snapshot = JSON.parse(message.data) as ProjectSnapshot;
+
+                if (done(snapshot)) {
+                    return snapshot;
+                }
+            }
+        }
+    }
+
+    it("pushes a new snapshot when a translated chapter changes, without making the preview stale", async () => {
+        const stream = await openEventStream(server!.port);
+
+        try {
+            const initial = JSON.parse((await stream.next()).data) as ProjectSnapshot;
+            expect((await stream.next()).event).toBe("preview");
+            expect(initial.translations[0].files.translated).toBe(0);
+
+            const chapter = join(translationDir, "manuscript", "01-chapter-one.md");
+            writeFileSync(chapter, `${readFileSync(chapter, "utf-8")}\nThe first translated line.\n`, "utf-8");
+
+            const snapshot = await untilSnapshot(stream, (next) => next.translations[0].files.translated === 1);
+            expect(snapshot.translations[0].items[0].status).toBe("translated");
+        } finally {
+            stream.close();
+        }
+    }, 20_000);
+
+    it("pushes a new snapshot when the glossary changes, without making the preview stale", async () => {
+        const stream = await openEventStream(server!.port);
+
+        try {
+            const initial = JSON.parse((await stream.next()).data) as ProjectSnapshot;
+            expect((await stream.next()).event).toBe("preview");
+            const glossary = initial.translations[0].glossary!;
+            expect(glossary.total).toBeGreaterThan(0);
+            expect(glossary.translated).toBe(0);
+
+            const file = join(translationDir, "translation-glossary.yaml");
+            writeFileSync(file, readFileSync(file, "utf-8").replace("translation: \"\"", "translation: \"Translated\""), "utf-8");
+
+            const snapshot = await untilSnapshot(stream, (next) => next.translations[0].glossary?.translated === 1);
+            expect(snapshot.translations[0].glossary!.total).toBe(glossary.total);
+        } finally {
+            stream.close();
+        }
+    }, 20_000);
+});

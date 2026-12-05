@@ -1,5 +1,5 @@
 import type { NavigationItem, ProjectSnapshot } from "../data/index.ts";
-import { CountBadge, Cover, Icon } from "../components/index.ts";
+import { BookCover, CountBadge, Icon } from "../components/index.ts";
 import { formatClock, formatDateTime, formatNumber, languageName, projectTitle, projectTypeIcon, projectTypeLabel } from "../format/index.ts";
 import { useTranslator, type LanguageOption } from "../i18n/index.ts";
 import { navigationGroups } from "./groups.ts";
@@ -37,7 +37,7 @@ export function Sidebar({ snapshot, route, live, languages = [], onLanguageChang
                 <span class="sidebar__version">{snapshot.writekitVersion}</span>
             </div>
             <div class="sidebar__project">
-                <Cover size="small" title={projectTitle(project, translator)} />
+                <BookCover size="small" cover={snapshot.book?.cover} live={live} version={snapshot.generatedAt} title={projectTitle(project, translator)} />
                 <div class="sidebar__project-text">
                     <span class="sidebar__project-title">{projectTitle(project, translator)}</span>
                     <span class="sidebar__project-type">

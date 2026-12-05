@@ -1,7 +1,6 @@
-import type { ComponentChildren } from "preact";
 import { useEffect, useState } from "preact/hooks";
 import type { Issue, ProjectSnapshot } from "../../data/index.ts";
-import { Button, Card, CardTitle, Icon, IconChip, StatCard } from "../../components/index.ts";
+import { Button, Card, CardTitle, FilterPill, Icon, IconChip, StatCard } from "../../components/index.ts";
 import { formatNumber, formatRelativeTime } from "../../format/index.ts";
 import { useTranslator } from "../../i18n/index.ts";
 import { areaLabel, areasWithIssues, areasWithoutIssues, checkedAreas } from "./areas.ts";
@@ -148,25 +147,6 @@ function IssueFilters({ issues, filter, onChange }: { issues: Issue[]; filter: I
                 ))}
             </div>
         </>
-    );
-}
-
-interface FilterPillProps
-{
-    icon?: string;
-    small?: boolean;
-    pressed: boolean;
-    onClick: () => void;
-    children: ComponentChildren;
-}
-
-function FilterPill({ icon, small = false, pressed, onClick, children }: FilterPillProps)
-{
-    return (
-        <button type="button" class={`filter-pill${small ? " filter-pill--small" : ""}`} aria-pressed={pressed ? "true" : "false"} onClick={onClick}>
-            {icon && <Icon name={icon} size={14} />}
-            {children}
-        </button>
     );
 }
 

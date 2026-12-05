@@ -1,5 +1,5 @@
 import type { ChapterEntry, Collection, Issue } from "../../data/index.ts";
-import { Card, CardTitle, Icon, IssueLine, StructuredData } from "../../components/index.ts";
+import { Card, CardTitle, EditorLink, Icon, IssueLine, StructuredData } from "../../components/index.ts";
 import { formatNumber, formatPercent, formatReadingTime } from "../../format/index.ts";
 import { useTranslator } from "../../i18n/index.ts";
 import { fileIssues } from "../outline/index.ts";
@@ -24,7 +24,7 @@ export function ChapterCard({ chapter, chapters, collections, issues }: ChapterC
 
     return (
         <Card className="manuscript-chapter">
-            <CardTitle icon="file">{title}</CardTitle>
+            <CardTitle icon="file" action={<EditorLink path={chapter.path} />}>{title}</CardTitle>
             <span class="manuscript-chapter__path" dir="ltr">{chapter.path}</span>
             {Object.keys(chapter.frontmatter).length > 0 && (
                 <StructuredData data={chapter.frontmatter} linkFor={(text) => collectionLink(text, collections)} />

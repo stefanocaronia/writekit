@@ -20,12 +20,14 @@ interface StructuredDataProps
     data: Record<string, unknown>;
     /** Text values it returns a link for become linked chips. */
     linkFor?: LinkFinder;
+    /** Lays the top-level rows out in two columns where there is room, for a long list of short settings. */
+    columns?: boolean;
 }
 
 /** A mapping as rows of key and value, keys as the file writes them; nested data indented, up to three levels. */
-export function StructuredData({ data, linkFor }: StructuredDataProps)
+export function StructuredData({ data, linkFor, columns = false }: StructuredDataProps)
 {
-    return <MappingRows mapping={data} level={1} linkFor={linkFor} />;
+    return <MappingRows mapping={data} level={1} linkFor={linkFor} columns={columns} />;
 }
 
 /** Strings, numbers and booleans as written; null, "" and empty lists or mappings as an em dash. */
@@ -43,12 +45,13 @@ interface RowsProps
     mapping: Record<string, unknown>;
     level: number;
     linkFor?: LinkFinder;
+    columns?: boolean;
 }
 
-function MappingRows({ mapping, level, linkFor }: RowsProps)
+function MappingRows({ mapping, level, linkFor, columns = false }: RowsProps)
 {
     return (
-        <dl class={`data-view${level > 1 ? " data-view--nested" : ""}`}>
+        <dl class={`data-view${level > 1 ? " data-view--nested" : ""}${columns ? " data-view--columns" : ""}`}>
             {Object.entries(mapping).map(([key, value]) => (
                 <div class="data-view__row" key={key}>
                     <dt class="data-view__key" dir="auto">{key}</dt>

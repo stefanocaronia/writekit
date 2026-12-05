@@ -23,7 +23,9 @@
     "needsAttention": "要確認",
     "seeInProblems": "「問題」で見る",
     "kilobytes": "{{size}} KB",
-    "megabytes": "{{size}} MB"
+    "megabytes": "{{size}} MB",
+    "openInEditor": "エディターで開く",
+    "openInEditorFile": "{{file}} をエディターで開く"
   },
   "level": {
     "error": "エラー",
@@ -425,6 +427,66 @@
     "referenceHint": "{{folder}} のファイルは一覧に載せるだけで、ここでは開きません。",
     "empty": "まだメモはありません。",
     "emptyHint": "メモは {{folder}} に置きます。"
+  },
+  "book": {
+    "unavailable": "config.yaml を読み込めない間は、本の詳細を表示できません。",
+    "details": "詳細",
+    "typography": "組版",
+    "typographyHint": "プロジェクトの種類の既定値を {{file}} → {{key}} で変更しています。",
+    "printLayout": "印刷レイアウト",
+    "noPreset": "印刷プリセットを特定できませんでした。",
+    "overrides": "{{file}} での上書き",
+    "printPresetHint": "{{file}} の {{key}} で設定します。",
+    "options": "オプション",
+    "cover": "表紙",
+    "coverAlt": "『{{title}}』の表紙",
+    "noCover": "表紙画像がありません。{{file}} で {{key}} を設定してください。",
+    "themeAndFormats": "テーマと形式",
+    "theme": "テーマ",
+    "formats": "形式",
+    "extensions": "拡張機能",
+    "kinds": {
+      "type": "種類",
+      "format": "形式",
+      "preset": "プリセット",
+      "theme": "テーマ"
+    },
+    "builtIn": "組み込み（{{count}}）",
+    "inUse": "使用中",
+    "extensionsHint": "拡張機能は、プロジェクト自身のフォルダーか npm パッケージから読み込まれます。",
+    "source": {
+      "builtin": "組み込み",
+      "project": "このプロジェクト",
+      "package": "npm パッケージ"
+    }
+  },
+  "translations": {
+    "languages_other": "{{count}} 言語",
+    "translationOf": "{{project}} の翻訳",
+    "isTranslation": "このプロジェクトは翻訳です",
+    "sourceProject": "原作のプロジェクト",
+    "sourceLanguage": "原語",
+    "targetLanguage": "翻訳先の言語",
+    "followFromSource": "すべての翻訳を追うには、原作のプロジェクトのダッシュボードを開いてください。",
+    "choose": "翻訳を選択",
+    "ofTotal": "{{total}} 件中 {{done}} 件",
+    "status": {
+      "translated": "翻訳済み",
+      "outdated": "古い",
+      "untranslated": "未翻訳",
+      "missingSource": "原文なし"
+    },
+    "glossary": "用語集",
+    "glossaryTerms_other": "{{count}} 語中 {{done}} 語",
+    "noGlossary": "用語集なし",
+    "files": "ファイル",
+    "noFiles": "章のファイルはまだありません。",
+    "all": "すべて",
+    "filterByState": "状態で絞り込み",
+    "showing": "{{total}} 件中 {{shown}} 件を表示",
+    "commands": "{{folder}} で {{commands}} を実行します。",
+    "empty": "翻訳はまだありません。",
+    "emptyHint": "{{command}} で {{folder}} に作成できます。"
   },
   "section": {
     "dedication": "献辞",

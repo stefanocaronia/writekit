@@ -1,4 +1,4 @@
-import { Card, CardTitle, Chip, Icon, Markdown, StructuredData } from "../../components/index.ts";
+import { Card, CardTitle, Chip, EditorLink, Icon, Markdown, StructuredData } from "../../components/index.ts";
 import { formatRelativeTime } from "../../format/index.ts";
 import { useTranslator } from "../../i18n/index.ts";
 import type { Note } from "./notes-list.ts";
@@ -20,10 +20,13 @@ export function NoteCard({ note, now }: { note: Note; now: Date })
             <CardTitle icon="notes" action={chips}>
                 <span dir="auto">{note.title}</span>
             </CardTitle>
-            <span class="note-card__path">
-                <Icon name="file" size={13} />
-                <span class="note-card__file" dir="ltr">{note.path}</span>
-            </span>
+            <div class="file-line">
+                <span class="note-card__path">
+                    <Icon name="file" size={13} />
+                    <span class="note-card__file" dir="ltr">{note.path}</span>
+                </span>
+                <EditorLink path={note.path} />
+            </div>
             {Object.keys(frontmatter).length > 0 && <StructuredData data={frontmatter} />}
             <Markdown source={note.body} title={[note.title]} empty={translate("common.nothingWritten")} />
         </Card>

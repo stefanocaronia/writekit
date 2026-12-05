@@ -27,7 +27,9 @@
     "needsAttention": "Aandacht nodig",
     "seeInProblems": "Bekijk in Problemen",
     "kilobytes": "{{size}} KB",
-    "megabytes": "{{size}} MB"
+    "megabytes": "{{size}} MB",
+    "openInEditor": "Openen in editor",
+    "openInEditorFile": "{{file}} openen in de editor"
   },
   "level": {
     "error": "FOUT",
@@ -462,6 +464,68 @@
     "referenceHint": "Bestanden in {{folder}} worden hier opgesomd, niet geopend.",
     "empty": "Nog geen notities.",
     "emptyHint": "Notities staan in {{folder}}."
+  },
+  "book": {
+    "unavailable": "De gegevens van het boek zijn niet beschikbaar zolang config.yaml niet gelezen kan worden.",
+    "details": "Gegevens",
+    "typography": "Typografie",
+    "typographyHint": "Standaardwaarden van het projecttype, aangepast door {{file}} → {{key}}.",
+    "printLayout": "Drukopmaak",
+    "noPreset": "De drukvoorinstelling kon niet worden bepaald.",
+    "overrides": "Aanpassingen in {{file}}",
+    "printPresetHint": "In te stellen met {{key}} in {{file}}.",
+    "options": "Opties",
+    "cover": "Omslag",
+    "coverAlt": "Omslag van {{title}}",
+    "noCover": "Geen omslagafbeelding. Stel {{key}} in in {{file}}.",
+    "themeAndFormats": "Thema en formaten",
+    "theme": "Thema",
+    "formats": "Formaten",
+    "extensions": "Uitbreidingen",
+    "kinds": {
+      "type": "Typen",
+      "format": "Formaten",
+      "preset": "Voorinstellingen",
+      "theme": "Thema's"
+    },
+    "builtIn": "Ingebouwd ({{count}})",
+    "inUse": "in gebruik",
+    "extensionsHint": "Uitbreidingen komen uit de eigen mappen van het project of uit npm-pakketten.",
+    "source": {
+      "builtin": "ingebouwd",
+      "project": "dit project",
+      "package": "npm-pakket"
+    }
+  },
+  "translations": {
+    "languages_one": "{{count}} taal",
+    "languages_other": "{{count}} talen",
+    "translationOf": "Vertaling van {{project}}",
+    "isTranslation": "Dit project is een vertaling",
+    "sourceProject": "Bronproject",
+    "sourceLanguage": "Brontaal",
+    "targetLanguage": "Doeltaal",
+    "followFromSource": "Open het dashboard van het bronproject om alle vertalingen te volgen.",
+    "choose": "Kies een vertaling",
+    "ofTotal": "{{done}} van {{total}}",
+    "status": {
+      "translated": "Vertaald",
+      "outdated": "Verouderd",
+      "untranslated": "Niet vertaald",
+      "missingSource": "Bron ontbreekt"
+    },
+    "glossary": "Woordenlijst",
+    "glossaryTerms_one": "{{done}} van {{count}} term",
+    "glossaryTerms_other": "{{done}} van {{count}} termen",
+    "noGlossary": "Geen woordenlijst",
+    "files": "Bestanden",
+    "noFiles": "Nog geen hoofdstukbestanden.",
+    "all": "Alle",
+    "filterByState": "Filteren op status",
+    "showing": "{{shown}} van {{total}} getoond",
+    "commands": "Voer in {{folder}} {{commands}} uit.",
+    "empty": "Nog geen vertalingen.",
+    "emptyHint": "{{command}} maakt er een aan in {{folder}}."
   },
   "section": {
     "dedication": "Opdracht",

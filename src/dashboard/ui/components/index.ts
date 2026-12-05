@@ -10,6 +10,7 @@ export { Avatar, AvatarGroup } from "./avatar.tsx";
 export { Meter } from "./meter.tsx";
 export { StatusPill } from "./status-pill.tsx";
 export { Cover } from "./cover.tsx";
+export { BookCover } from "./book-cover.tsx";
 export { SummaryTile } from "./summary-tile.tsx";
 export { ChapterChip } from "./chapter-chip.tsx";
 export { Markdown, parseMarkdown, parseInline, plainText, type MarkdownBlock, type MarkdownInline } from "./markdown.tsx";
@@ -17,4 +18,6 @@ export { StructuredData, scalarText, type DataLink } from "./structured-data.tsx
 export { IssueLine } from "./issue-line.tsx";
 export { ScreenHeader } from "./screen-header.tsx";
 export { FilterField } from "./filter-field.tsx";
+export { FilterPill } from "./filter-pill.tsx";
+export { EditorLink } from "./editor-link.tsx";
 export { EmptyState } from "./empty-state.tsx";

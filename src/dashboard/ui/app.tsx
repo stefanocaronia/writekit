@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "preact/hooks";
 import { requestBuild, requestRefresh, subscribeToSnapshots, type ProjectSnapshot } from "./data/index.ts";
 import { TranslatorContext, applyDocumentLanguage, createTranslator, storeLanguage, useTranslator, type EmbeddedLocales } from "./i18n/index.ts";
-import { Sidebar, collectionHref, entryHref, manuscriptHref, notesHref, parseRoute, routeItem, type EntryInCollection, type Route } from "./navigation/index.ts";
+import { Sidebar, collectionHref, entryHref, manuscriptHref, notesHref, parseRoute, routeItem, translationsHref, type EntryInCollection, type Route } from "./navigation/index.ts";
 import { Overview } from "./screens/overview/index.ts";
 import { Problems } from "./screens/problems/index.ts";
 import { Plan } from "./screens/plan/index.ts";
@@ -12,6 +12,8 @@ import { CollectionScreen } from "./screens/collection/index.ts";
 import { Statistics } from "./screens/statistics/index.ts";
 import { Builds } from "./screens/builds/index.ts";
 import { Notes } from "./screens/notes/index.ts";
+import { Book } from "./screens/book/index.ts";
+import { Translations } from "./screens/translations/index.ts";
 import { Placeholder } from "./screens/placeholder/index.ts";
 import { projectTitle } from "./format/index.ts";
 
@@ -91,6 +93,12 @@ export function App({ initialSnapshot, live, locales, initialLanguage }: AppProp
         setRoute({ kind: "notes", note });
     };
 
+    // Likewise the selected translation.
+    const selectTranslation = (translation: string) => {
+        window.history.replaceState(null, "", translationsHref(translation));
+        setRoute({ kind: "translations", language: translation });
+    };
+
     const openEntry = (target: EntryInCollection) => {
         window.location.hash = entryHref(target);
     };
@@ -110,6 +118,7 @@ export function App({ initialSnapshot, live, locales, initialLanguage }: AppProp
                         onSelectChapter={selectChapter}
                         onSelectEntry={selectEntry}
                         onSelectNote={selectNote}
+                        onSelectTranslation={selectTranslation}
                         onOpenEntry={openEntry}
                     />
                 </main>
@@ -128,11 +137,13 @@ interface ScreenProps
     onSelectChapter: (anchor: string) => void;
     onSelectEntry: (folder: string, entry: string) => void;
     onSelectNote: (note: string) => void;
+    onSelectTranslation: (translation: string) => void;
     onOpenEntry: (target: EntryInCollection) => void;
 }
 
-function Screen({ snapshot, route, live, building, onBuild, onSelectChapter, onSelectEntry, onSelectNote, onOpenEntry }: ScreenProps)
+function Screen(props: ScreenProps)
 {
+    const { snapshot, route, live, building, onBuild, onSelectChapter, onSelectEntry, onSelectNote, onSelectTranslation, onOpenEntry } = props;
     const now = new Date();
 
     if (route.kind === "overview") {
@@ -165,6 +176,15 @@ function Screen({ snapshot, route, live, building, onBuild, onSelectChapter, onS
 
     if (route.kind === "builds") {
         return <Builds snapshot={snapshot} live={live} now={now} building={building} onBuild={onBuild} />;
+    }
+
+    // The Book screen also says why there is nothing to show when config.yaml stops being readable while it is open.
+    if (route.kind === "book") {
+        return <Book snapshot={snapshot} live={live} />;
+    }
+
+    if (route.kind === "translations" && snapshot.navigation.some((item) => item.kind === "translations")) {
+        return <Translations snapshot={snapshot} language={route.language} onSelect={onSelectTranslation} />;
     }
 
     if (route.kind === "notes" && snapshot.navigation.some((item) => item.kind === "notes")) {
