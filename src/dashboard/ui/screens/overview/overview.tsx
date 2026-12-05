@@ -26,7 +26,7 @@ export function Overview({ snapshot, live, now, building, onBuild }: OverviewPro
             <OverviewHeader snapshot={snapshot} live={live} building={building} onBuild={onBuild} />
             <KeyFigures snapshot={snapshot} />
             <div class="overview__main-row">
-                <ChapterChart stats={snapshot.stats} chapters={snapshot.chapters} />
+                <ChapterChart stats={snapshot.stats} chapters={snapshot.chapters} linkToStatistics={snapshot.navigation.some((item) => item.kind === "statistics")} />
                 <ProblemsCard issues={snapshot.check.issues} />
             </div>
             <div class="overview__card-grid">

@@ -34,3 +34,8 @@
     font-variant-numeric: tabular-nums;
     unicode-bidi: isolate;
 }
+
+.summary-tile__note {
+    font-size: 12px;
+    color: var(--color-text-muted);
+}

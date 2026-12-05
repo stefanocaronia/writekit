@@ -1,6 +1,6 @@
 import type { NavigationItem, NavigationKind } from "../data/index.ts";
 
-/** A screen of the dashboard: a navigation kind, the folder and entry for a collection, the chapter's anchor for the manuscript. */
+/** A screen of the dashboard: a navigation kind, the folder and entry for a collection, the chapter's anchor for the manuscript, the note for the notes. */
 export interface Route
 {
     kind: NavigationKind;
@@ -8,6 +8,8 @@ export interface Route
     /** A collection entry's file name without extension, `mara-voss`. */
     entry?: string;
     anchor?: string;
+    /** A note's file name without extension, `big-idea`. */
+    note?: string;
 }
 
 const DEFAULT_ROUTE: Route = { kind: "overview" };
@@ -15,7 +17,7 @@ const KINDS: NavigationKind[] = ["overview", "plan", "book", "manuscript", "outl
 
 /**
  * The route of a location hash: `#/problems`, `#/collection/characters`, `#/collection/characters/mara-voss`,
- * `#/manuscript/chapter-3`; anything else is the overview.
+ * `#/manuscript/chapter-3`, `#/notes/big-idea`; anything else is the overview.
  */
 export function parseRoute(hash: string): Route
 {
@@ -36,6 +38,11 @@ export function parseRoute(hash: string): Route
     if (kind === "manuscript") {
         const anchor = safeDecode(rest.join("/"));
         return anchor ? { kind, anchor } : { kind };
+    }
+
+    if (kind === "notes") {
+        const note = safeDecode(rest.join("/"));
+        return note ? { kind, note } : { kind };
     }
 
     if ((KINDS as string[]).includes(kind)) {
@@ -73,6 +80,12 @@ export function entryName(path: string): string
 export function manuscriptHref(anchor: string): string
 {
     return `#/manuscript/${encodeURIComponent(anchor)}`;
+}
+
+/** The link to one note in the Notes screen, by its file name without extension. */
+export function notesHref(note: string): string
+{
+    return `#/notes/${encodeURIComponent(note)}`;
 }
 
 /** The navigation item a route shows, if the project has it. */

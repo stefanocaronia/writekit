@@ -427,6 +427,79 @@
     "sheet": "Ficha",
     "emptySection": "vazia"
   },
+  "statistics": {
+    "unavailable": "As estatísticas não estão disponíveis enquanto o projeto não puder ser lido.",
+    "tiles": {
+      "words": "Palavras",
+      "readingTime": "Tempo de leitura",
+      "chapters": "Capítulos",
+      "average": "Capítulo médio",
+      "balance": "Equilíbrio"
+    },
+    "variation": "{{percent}} de variação",
+    "parts": {
+      "title": "Palavras por parte",
+      "noPart": "Sem parte",
+      "matter_one": "Elementos pré e pós-textuais: {{count}} palavra",
+      "matter_many": "Elementos pré e pós-textuais: {{count}} de palavras",
+      "matter_other": "Elementos pré e pós-textuais: {{count}} palavras"
+    },
+    "drafts": {
+      "title": "Versões"
+    },
+    "frequent": {
+      "title": "Palavras mais usadas",
+      "note": "As palavras comuns ficam de fora."
+    },
+    "extremes": {
+      "title": "Os mais longos e os mais curtos",
+      "longest": "Mais longos",
+      "shortest": "Mais curtos",
+      "above": "{{percent}} acima da média",
+      "below": "{{percent}} abaixo da média",
+      "atAverage": "na média"
+    },
+    "holdings": {
+      "title": "O que o projeto contém"
+    }
+  },
+  "builds": {
+    "count_one": "{{count}} saída",
+    "count_many": "{{count}} de saídas",
+    "count_other": "{{count}} saídas",
+    "nothingYet": "Nada gerado ainda",
+    "outputs": "Saídas",
+    "open": "Abrir",
+    "openFile": "Abrir {{file}}",
+    "formats": "Formatos configurados",
+    "formatBuilt": "{{format}} · gerado",
+    "formatNotBuilt": "{{format}} · ainda não gerado",
+    "noFormats": "Nenhum formato está configurado.",
+    "formatsHint": "{{command}} gera estes formatos. Altere-os em {{file}} → {{key}}.",
+    "lastBuild": "Última geração",
+    "succeeded": "Gerado {{when}}",
+    "failed": "A última geração falhou (código de saída {{code}})",
+    "failedNoCode": "A última geração falhou",
+    "showOutput": "Mostrar a saída",
+    "noBuildYet": "Nenhuma geração desde que o painel foi aberto.",
+    "staticCopy": "{{command}} também grava este painel como uma página que você pode abrir ou compartilhar: {{path}}."
+  },
+  "notes": {
+    "count_one": "{{count}} nota",
+    "count_many": "{{count}} de notas",
+    "count_other": "{{count}} notas",
+    "referenceCount_one": "{{count}} arquivo de referência",
+    "referenceCount_many": "{{count}} de arquivos de referência",
+    "referenceCount_other": "{{count}} arquivos de referência",
+    "filterLabel": "Filtrar as notas",
+    "filterPlaceholder": "Filtrar por título ou arquivo",
+    "noMatch": "Nenhuma nota corresponde.",
+    "selected": "Nota selecionada",
+    "reference": "Material de referência",
+    "referenceHint": "Os arquivos em {{folder}} são listados, mas não abertos aqui.",
+    "empty": "Ainda não há notas.",
+    "emptyHint": "As notas ficam em {{folder}}."
+  },
   "section": {
     "dedication": "Dedicatória",
     "epigraph": "Epígrafe",

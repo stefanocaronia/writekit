@@ -526,6 +526,91 @@
     "sheet": "البطاقة",
     "emptySection": "فارغ"
   },
+  "statistics": {
+    "unavailable": "الإحصاءات غير متاحة ما دام المشروع تتعذّر قراءته.",
+    "tiles": {
+      "words": "الكلمات",
+      "readingTime": "مدة القراءة",
+      "chapters": "الفصول",
+      "average": "متوسط الفصل",
+      "balance": "التوازن"
+    },
+    "variation": "تفاوت بنسبة {{percent}}",
+    "parts": {
+      "title": "الكلمات حسب الجزء",
+      "noPart": "خارج الأجزاء",
+      "matter_zero": "الصفحات التمهيدية والختامية: {{count}} كلمة",
+      "matter_one": "الصفحات التمهيدية والختامية: كلمة واحدة",
+      "matter_two": "الصفحات التمهيدية والختامية: كلمتان",
+      "matter_few": "الصفحات التمهيدية والختامية: {{count}} كلمات",
+      "matter_many": "الصفحات التمهيدية والختامية: {{count}} كلمة",
+      "matter_other": "الصفحات التمهيدية والختامية: {{count}} كلمة"
+    },
+    "drafts": {
+      "title": "المسودات"
+    },
+    "frequent": {
+      "title": "الكلمات الأكثر استخدامًا",
+      "note": "الكلمات الشائعة مستبعدة."
+    },
+    "extremes": {
+      "title": "الأطول والأقصر",
+      "longest": "الأطول",
+      "shortest": "الأقصر",
+      "above": "أعلى من المتوسط بنسبة {{percent}}",
+      "below": "أدنى من المتوسط بنسبة {{percent}}",
+      "atAverage": "عند المتوسط"
+    },
+    "holdings": {
+      "title": "ما يحتويه المشروع"
+    }
+  },
+  "builds": {
+    "count_zero": "لا مخرجات",
+    "count_one": "مُخرَج واحد",
+    "count_two": "مُخرَجان",
+    "count_few": "{{count}} مخرجات",
+    "count_many": "{{count}} مُخرَجًا",
+    "count_other": "{{count}} مُخرَج",
+    "nothingYet": "لم يُبنَ شيء بعد",
+    "outputs": "المخرجات",
+    "open": "فتح",
+    "openFile": "فتح {{file}}",
+    "formats": "الصيغ المضبوطة",
+    "formatBuilt": "{{format}} · مبنيّة",
+    "formatNotBuilt": "{{format}} · لم تُبنَ بعد",
+    "noFormats": "لا توجد صيغة مضبوطة.",
+    "formatsHint": "يُنتج {{command}} هذه الصيغ. غيّرها في {{file}} ← {{key}}.",
+    "lastBuild": "آخر بناء",
+    "succeeded": "بُني {{when}}",
+    "failed": "فشل آخر بناء (رمز الخروج {{code}})",
+    "failedNoCode": "فشل آخر بناء",
+    "showOutput": "عرض المخرجات النصية",
+    "noBuildYet": "لم يُشغَّل أي بناء منذ بدء لوحة التحكم.",
+    "staticCopy": "يكتب {{command}} أيضًا لوحة التحكم هذه صفحةً يمكنك فتحها أو مشاركتها: {{path}}."
+  },
+  "notes": {
+    "count_zero": "لا ملاحظات",
+    "count_one": "ملاحظة واحدة",
+    "count_two": "ملاحظتان",
+    "count_few": "{{count}} ملاحظات",
+    "count_many": "{{count}} ملاحظةً",
+    "count_other": "{{count}} ملاحظة",
+    "referenceCount_zero": "لا ملفات مرجعية",
+    "referenceCount_one": "ملف مرجعي واحد",
+    "referenceCount_two": "ملفان مرجعيان",
+    "referenceCount_few": "{{count}} ملفات مرجعية",
+    "referenceCount_many": "{{count}} ملفًا مرجعيًا",
+    "referenceCount_other": "{{count}} ملف مرجعي",
+    "filterLabel": "تصفية الملاحظات",
+    "filterPlaceholder": "التصفية حسب العنوان أو الملف",
+    "noMatch": "لا تطابق أي ملاحظة.",
+    "selected": "الملاحظة المحددة",
+    "reference": "المواد المرجعية",
+    "referenceHint": "تُسرد الملفات الموجودة في {{folder}} ولا تُفتح هنا.",
+    "empty": "لا ملاحظات بعد.",
+    "emptyHint": "توجد الملاحظات في {{folder}}."
+  },
   "section": {
     "dedication": "إهداء",
     "epigraph": "صدر الكتاب",

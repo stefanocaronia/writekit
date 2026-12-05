@@ -394,6 +394,75 @@
     "sheet": "Datenblatt",
     "emptySection": "leer"
   },
+  "statistics": {
+    "unavailable": "Die Statistik ist nicht verfügbar, solange das Projekt nicht gelesen werden kann.",
+    "tiles": {
+      "words": "Wörter",
+      "readingTime": "Lesezeit",
+      "chapters": "Kapitel",
+      "average": "Durchschnittliches Kapitel",
+      "balance": "Ausgewogenheit"
+    },
+    "variation": "{{percent}} Abweichung",
+    "parts": {
+      "title": "Wörter nach Teil",
+      "noPart": "Ohne Teil",
+      "matter_one": "Vorspann und Nachspann: {{count}} Wort",
+      "matter_other": "Vorspann und Nachspann: {{count}} Wörter"
+    },
+    "drafts": {
+      "title": "Fassungen"
+    },
+    "frequent": {
+      "title": "Häufigste Wörter",
+      "note": "Häufige Füllwörter sind ausgenommen."
+    },
+    "extremes": {
+      "title": "Längste und kürzeste",
+      "longest": "Längste",
+      "shortest": "Kürzeste",
+      "above": "{{percent}} über dem Durchschnitt",
+      "below": "{{percent}} unter dem Durchschnitt",
+      "atAverage": "im Durchschnitt"
+    },
+    "holdings": {
+      "title": "Was das Projekt enthält"
+    }
+  },
+  "builds": {
+    "count_one": "{{count}} Ausgabe",
+    "count_other": "{{count}} Ausgaben",
+    "nothingYet": "Noch nichts erstellt",
+    "outputs": "Ausgaben",
+    "open": "Öffnen",
+    "openFile": "{{file}} öffnen",
+    "formats": "Konfigurierte Formate",
+    "formatBuilt": "{{format}} · erstellt",
+    "formatNotBuilt": "{{format}} · noch nicht erstellt",
+    "noFormats": "Es ist kein Format konfiguriert.",
+    "formatsHint": "{{command}} erstellt diese Formate. Ändern lassen sie sich in {{file}} → {{key}}.",
+    "lastBuild": "Letzter Build",
+    "succeeded": "Erstellt {{when}}",
+    "failed": "Der letzte Build ist fehlgeschlagen (Exit-Code {{code}})",
+    "failedNoCode": "Der letzte Build ist fehlgeschlagen",
+    "showOutput": "Ausgabe anzeigen",
+    "noBuildYet": "Seit dem Start des Dashboards lief noch kein Build.",
+    "staticCopy": "{{command}} schreibt dieses Dashboard auch als Seite, die du öffnen oder weitergeben kannst: {{path}}."
+  },
+  "notes": {
+    "count_one": "{{count}} Notiz",
+    "count_other": "{{count}} Notizen",
+    "referenceCount_one": "{{count}} Referenzdatei",
+    "referenceCount_other": "{{count}} Referenzdateien",
+    "filterLabel": "Notizen filtern",
+    "filterPlaceholder": "Nach Titel oder Datei filtern",
+    "noMatch": "Keine Notiz passt.",
+    "selected": "Ausgewählte Notiz",
+    "reference": "Referenzmaterial",
+    "referenceHint": "Dateien in {{folder}} werden aufgelistet, hier aber nicht geöffnet.",
+    "empty": "Noch keine Notizen.",
+    "emptyHint": "Notizen liegen in {{folder}}."
+  },
   "section": {
     "dedication": "Widmung",
     "epigraph": "Epigraph",

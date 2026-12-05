@@ -394,6 +394,75 @@
     "sheet": "Fiche",
     "emptySection": "leeg"
   },
+  "statistics": {
+    "unavailable": "Statistieken zijn niet beschikbaar zolang het project niet gelezen kan worden.",
+    "tiles": {
+      "words": "Woorden",
+      "readingTime": "Leestijd",
+      "chapters": "Hoofdstukken",
+      "average": "Gemiddeld hoofdstuk",
+      "balance": "Balans"
+    },
+    "variation": "{{percent}} spreiding",
+    "parts": {
+      "title": "Woorden per deel",
+      "noPart": "Geen deel",
+      "matter_one": "Voorwerk en nawerk: {{count}} woord",
+      "matter_other": "Voorwerk en nawerk: {{count}} woorden"
+    },
+    "drafts": {
+      "title": "Versies"
+    },
+    "frequent": {
+      "title": "Meest gebruikte woorden",
+      "note": "Veelvoorkomende woorden zijn weggelaten."
+    },
+    "extremes": {
+      "title": "Langste en kortste",
+      "longest": "Langste",
+      "shortest": "Kortste",
+      "above": "{{percent}} boven het gemiddelde",
+      "below": "{{percent}} onder het gemiddelde",
+      "atAverage": "op het gemiddelde"
+    },
+    "holdings": {
+      "title": "Wat het project bevat"
+    }
+  },
+  "builds": {
+    "count_one": "{{count}} uitvoerbestand",
+    "count_other": "{{count}} uitvoerbestanden",
+    "nothingYet": "Nog niets gebouwd",
+    "outputs": "Uitvoerbestanden",
+    "open": "Openen",
+    "openFile": "{{file}} openen",
+    "formats": "Ingestelde formaten",
+    "formatBuilt": "{{format}} · gebouwd",
+    "formatNotBuilt": "{{format}} · nog niet gebouwd",
+    "noFormats": "Er is geen formaat ingesteld.",
+    "formatsHint": "{{command}} maakt deze formaten. Wijzig ze in {{file}} → {{key}}.",
+    "lastBuild": "Laatste build",
+    "succeeded": "Gebouwd {{when}}",
+    "failed": "De laatste build is mislukt (afsluitcode {{code}})",
+    "failedNoCode": "De laatste build is mislukt",
+    "showOutput": "Uitvoer tonen",
+    "noBuildYet": "Er is nog geen build gedraaid sinds het dashboard is gestart.",
+    "staticCopy": "{{command}} schrijft dit dashboard ook als pagina die je kunt openen of delen: {{path}}."
+  },
+  "notes": {
+    "count_one": "{{count}} notitie",
+    "count_other": "{{count}} notities",
+    "referenceCount_one": "{{count}} referentiebestand",
+    "referenceCount_other": "{{count}} referentiebestanden",
+    "filterLabel": "Notities filteren",
+    "filterPlaceholder": "Filteren op titel of bestand",
+    "noMatch": "Geen enkele notitie komt overeen.",
+    "selected": "Geselecteerde notitie",
+    "reference": "Referentiemateriaal",
+    "referenceHint": "Bestanden in {{folder}} worden hier opgesomd, niet geopend.",
+    "empty": "Nog geen notities.",
+    "emptyHint": "Notities staan in {{folder}}."
+  },
   "section": {
     "dedication": "Opdracht",
     "epigraph": "Epigraaf",

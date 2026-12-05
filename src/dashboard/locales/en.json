@@ -394,6 +394,75 @@
     "sheet": "Sheet",
     "emptySection": "empty"
   },
+  "statistics": {
+    "unavailable": "Statistics are not available while the project cannot be read.",
+    "tiles": {
+      "words": "Words",
+      "readingTime": "Reading time",
+      "chapters": "Chapters",
+      "average": "Average chapter",
+      "balance": "Balance"
+    },
+    "variation": "{{percent}} variation",
+    "parts": {
+      "title": "Words by part",
+      "noPart": "No part",
+      "matter_one": "Front and back matter: {{count}} word",
+      "matter_other": "Front and back matter: {{count}} words"
+    },
+    "drafts": {
+      "title": "Drafts"
+    },
+    "frequent": {
+      "title": "Most used words",
+      "note": "Common words are left out."
+    },
+    "extremes": {
+      "title": "Longest and shortest",
+      "longest": "Longest",
+      "shortest": "Shortest",
+      "above": "{{percent}} above average",
+      "below": "{{percent}} below average",
+      "atAverage": "at the average"
+    },
+    "holdings": {
+      "title": "What the project holds"
+    }
+  },
+  "builds": {
+    "count_one": "{{count}} output",
+    "count_other": "{{count}} outputs",
+    "nothingYet": "Nothing built yet",
+    "outputs": "Outputs",
+    "open": "Open",
+    "openFile": "Open {{file}}",
+    "formats": "Configured formats",
+    "formatBuilt": "{{format}} · built",
+    "formatNotBuilt": "{{format}} · not built yet",
+    "noFormats": "No format is configured.",
+    "formatsHint": "{{command}} produces these. Change them in {{file}} → {{key}}.",
+    "lastBuild": "Last build",
+    "succeeded": "Built {{when}}",
+    "failed": "The last build failed (exit code {{code}})",
+    "failedNoCode": "The last build failed",
+    "showOutput": "Show output",
+    "noBuildYet": "No build has run since the dashboard started.",
+    "staticCopy": "{{command}} also writes this dashboard as a page you can open or share: {{path}}."
+  },
+  "notes": {
+    "count_one": "{{count}} note",
+    "count_other": "{{count}} notes",
+    "referenceCount_one": "{{count}} reference file",
+    "referenceCount_other": "{{count}} reference files",
+    "filterLabel": "Filter the notes",
+    "filterPlaceholder": "Filter by title or file",
+    "noMatch": "No note matches.",
+    "selected": "Selected note",
+    "reference": "Reference material",
+    "referenceHint": "Files in {{folder}} are listed, not opened here.",
+    "empty": "No notes yet.",
+    "emptyHint": "Notes live in {{folder}}."
+  },
   "section": {
     "dedication": "Dedication",
     "epigraph": "Epigraph",

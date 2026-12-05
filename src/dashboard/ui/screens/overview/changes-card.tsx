@@ -4,6 +4,7 @@ import { formatDateTime, formatWordDelta } from "../../format/index.ts";
 import { useTranslator } from "../../i18n/index.ts";
 import { changeRows, type ChangeKind } from "./changes.ts";
 
+// The Overview shows the first five changes; a screen with room passes its own limit.
 const SHOWN_ROWS = 5;
 const KIND_ICONS: Record<ChangeKind, string> = {
     added: "plus",
@@ -11,20 +12,28 @@ const KIND_ICONS: Record<ChangeKind, string> = {
     modified: "pen",
 };
 
+interface ChangesCardProps
+{
+    changes: BuildChanges | null;
+    chapters: ChapterEntry[];
+    /** Rows shown before "and N more". */
+    limit?: number;
+}
+
 /** What changed in the chapters since the last build. */
-export function ChangesCard({ changes, chapters }: { changes: BuildChanges | null; chapters: ChapterEntry[] })
+export function ChangesCard({ changes, chapters, limit = SHOWN_ROWS }: ChangesCardProps)
 {
     const { translate } = useTranslator();
 
     return (
         <Card>
             <CardTitle icon="clock">{translate("overview.changes.title")}</CardTitle>
-            <ChangesBody changes={changes} chapters={chapters} />
+            <ChangesBody changes={changes} chapters={chapters} limit={limit} />
         </Card>
     );
 }
 
-function ChangesBody({ changes, chapters }: { changes: BuildChanges | null; chapters: ChapterEntry[] })
+function ChangesBody({ changes, chapters, limit }: Required<ChangesCardProps>)
 {
     const translator = useTranslator();
     const { translate, language } = translator;
@@ -39,12 +48,12 @@ function ChangesBody({ changes, chapters }: { changes: BuildChanges | null; chap
         return <p class="card__quiet">{translate("overview.changes.nothingChanged")}</p>;
     }
 
-    const hidden = rows.length - SHOWN_ROWS;
+    const hidden = rows.length - limit;
     const compared = formatDateTime(changes.comparedWith, language);
 
     return (
         <>
-            {rows.slice(0, SHOWN_ROWS).map((row, index) => (
+            {rows.slice(0, limit).map((row, index) => (
                 <div class="change-row" key={index}>
                     <Icon name={KIND_ICONS[row.kind]} size={16} className={`change-row__icon change-row--${row.kind}`} />
                     <span class={`change-row__kind change-row--${row.kind}`}>{translate(`overview.changes.${row.kind}`)}</span>

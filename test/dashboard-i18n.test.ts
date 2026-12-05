@@ -10,12 +10,19 @@ import { Outline } from "../src/dashboard/ui/screens/outline/index.ts";
 import { Timeline } from "../src/dashboard/ui/screens/timeline/index.ts";
 import { Manuscript, PreviewCard, outputFileName, outputViews } from "../src/dashboard/ui/screens/manuscript/index.ts";
 import { CollectionScreen } from "../src/dashboard/ui/screens/collection/index.ts";
+import { Statistics } from "../src/dashboard/ui/screens/statistics/index.ts";
+import { Builds, LastBuildCard, configuredFormats } from "../src/dashboard/ui/screens/builds/index.ts";
+import { Notes, noteFile, noteName } from "../src/dashboard/ui/screens/notes/index.ts";
+import { formatLabel } from "../src/dashboard/ui/screens/overview/index.ts";
 import { Sidebar, entryName } from "../src/dashboard/ui/navigation/index.ts";
 import { DisconnectedBanner } from "../src/dashboard/ui/app.tsx";
 import { initials } from "../src/dashboard/ui/format/index.ts";
-import { argumentSnapshot, collectionSnapshot, emptySnapshot, essaySnapshot, manuscriptSnapshot, novelSnapshot, planningSnapshot } from "./fixtures/dashboard-snapshots";
+import {
+    argumentSnapshot, buildsSnapshot, collectionSnapshot, emptySnapshot, essaySnapshot, manuscriptSnapshot, notesSnapshot, novelSnapshot, planningSnapshot, statisticsSnapshot,
+} from "./fixtures/dashboard-snapshots";
 import { catalogs, inLanguage, translatorFor } from "./fixtures/dashboard-translations";
 import type { ProjectSnapshot } from "../src/snapshot/index";
+import type { BuildStatus } from "../src/dashboard/ui/data/index.ts";
 
 const NOW = new Date("2026-12-04T18:00:00");
 
@@ -211,6 +218,16 @@ describe("dashboard text coverage", () => {
 
     const pseudo = createTranslator("ja", { ja: marked(catalogs.en) });
 
+    // The output of a build as the server sends it: shown as written.
+    const BUILD_OUTPUT = "Wrote build/salt-road.epub";
+    const buildStates: (BuildStatus | null)[] = [
+        null,
+        { state: "running", startedAt: "2026-12-04T17:59:00" },
+        { state: "succeeded", startedAt: "2026-12-04T17:00:00", finishedAt: "2026-12-04T17:01:00", exitCode: 0, output: BUILD_OUTPUT },
+        { state: "failed", startedAt: "2026-12-04T17:00:00", exitCode: 1, output: BUILD_OUTPUT },
+        { state: "failed", startedAt: "2026-12-04T17:00:00" },
+    ];
+
     /** The texts that come from the project or are names: titles, names, paths, the check's messages, commands, formats. */
     function userContent(snapshot: ProjectSnapshot): string[] {
         const strings: string[] = [];
@@ -246,6 +263,13 @@ describe("dashboard text coverage", () => {
         snapshot.outline.forEach((entry) => [entry.pov ?? "", ...entry.characters].forEach((name) => strings.push(initials(name))));
         strings.push("outline/chapters", "timeline.yaml");
 
+        // The Statistics screen names a folder without a screen by its name; the Notes and Builds screens show file names,
+        // the folders they live in, the formats config.yaml asks for and where to change them.
+        Object.keys(snapshot.stats?.folders ?? {}).forEach((folder) => strings.push(folder));
+        snapshot.notes.forEach((note) => strings.push(noteFile(note)));
+        configuredFormats(snapshot.book?.buildFormats ?? [], snapshot.builds).forEach(({ format }) => strings.push(formatLabel(format)));
+        strings.push("notes/", "reference/", "config.yaml", "build_formats", "build/dashboard/index.html", BUILD_OUTPUT);
+
         return [...strings, "wk dashboard", "wk build html", "wk build", "wk check", "writekit", "wk"].filter((value) => value.length > 0);
     }
 
@@ -258,6 +282,8 @@ describe("dashboard text coverage", () => {
             ...snapshot.chapters.map((chapter) => JSON.stringify(chapter.frontmatter)),
             // The collection screens show each entry's frontmatter and its Markdown.
             ...snapshot.collections.flatMap((collection) => collection.entries.map((entry) => `${entry.body} ${JSON.stringify(entry.data)}`)),
+            // The Notes screen shows each note's frontmatter and its Markdown.
+            ...snapshot.notes.map((note) => `${note.body} ${JSON.stringify(note.frontmatter)}`),
         ].join(" ");
 
         return [...new Set(written.match(/[A-Za-z]+/g) ?? [])];
@@ -288,7 +314,8 @@ describe("dashboard text coverage", () => {
         return renderToString(inLanguage(pseudo, node));
     }
 
-    for (const [name, snapshot] of [["novel", novelSnapshot], ["empty", emptySnapshot], ["planning", planningSnapshot], ["essay", essaySnapshot], ["manuscript", manuscriptSnapshot], ["collection", collectionSnapshot], ["argument", argumentSnapshot]] as const) {
+    for (const [name, snapshot] of [["novel", novelSnapshot], ["empty", emptySnapshot], ["planning", planningSnapshot], ["essay", essaySnapshot], ["manuscript", manuscriptSnapshot], ["collection", collectionSnapshot], ["argument", argumentSnapshot],
+        ["statistics", statisticsSnapshot], ["builds", buildsSnapshot], ["notes", notesSnapshot]] as const) {
         for (const live of [true, false]) {
             it(`leaves no English text in the ${name} project's screens (${live ? "live" : "static"})`, () => {
                 const languages = [{ code: "ja", name: "日本語" }, { code: "ko", name: "한국어" }];
@@ -312,6 +339,10 @@ describe("dashboard text coverage", () => {
                     ...snapshot.collections.flatMap((collection) => [undefined, ...collection.entries.map((entry) => entryName(entry.path))].map((entry) => rendered(h(CollectionScreen, {
                         snapshot, collection, entry, onSelect: () => {}, onOpen: () => {},
                     })))),
+                    rendered(h(Statistics, { snapshot })),
+                    rendered(h(Builds, { snapshot, live, now: NOW, building: false, onBuild: () => {} })),
+                    ...buildStates.map((status) => rendered(h(LastBuildCard, { status, now: NOW }))),
+                    ...[undefined, ...snapshot.notes.map(noteName)].map((note) => rendered(h(Notes, { snapshot, now: NOW, note, onSelect: () => {} }))),
                 ].join(" ");
 
                 expect(unmarked(html, snapshot)).not.toMatch(/[A-Za-z]/);

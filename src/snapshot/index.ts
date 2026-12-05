@@ -80,6 +80,8 @@ export interface SnapshotNote {
     path: string;
     title: string;
     words: number;
+    /** The note's frontmatter as written; empty when it has none. */
+    frontmatter: Record<string, unknown>;
     /** The Markdown under any frontmatter. */
     body: string;
     modifiedAt: string;
@@ -315,12 +317,13 @@ async function loadNotes(projectDir: string): Promise<SnapshotNote[]> {
 
     for (const file of await markdownFiles(join(projectDir, NOTES_FOLDER))) {
         const path = `${NOTES_FOLDER}/${file}`;
-        const { body } = await readMarkdown(projectDir, path);
+        const { data, body } = await readMarkdown(projectDir, path);
         const heading = body.match(/^# (.+)$/m);
         notes.push({
             path,
             title: heading ? heading[1].trim() : basename(file, ".md"),
             words: countWords(body),
+            frontmatter: data,
             body,
             modifiedAt: (await stat(join(projectDir, path))).mtime.toISOString(),
         });

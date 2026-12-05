@@ -460,6 +460,83 @@
     "sheet": "Karta",
     "emptySection": "pusta"
   },
+  "statistics": {
+    "unavailable": "Statystyki są niedostępne, dopóki nie da się odczytać projektu.",
+    "tiles": {
+      "words": "Słowa",
+      "readingTime": "Czas czytania",
+      "chapters": "Rozdziały",
+      "average": "Średni rozdział",
+      "balance": "Równowaga"
+    },
+    "variation": "zmienność {{percent}}",
+    "parts": {
+      "title": "Słowa według części",
+      "noPart": "Poza częściami",
+      "matter_one": "Część wstępna i końcowa: {{count}} słowo",
+      "matter_few": "Część wstępna i końcowa: {{count}} słowa",
+      "matter_many": "Część wstępna i końcowa: {{count}} słów",
+      "matter_other": "Część wstępna i końcowa: {{count}} słowa"
+    },
+    "drafts": {
+      "title": "Wersje"
+    },
+    "frequent": {
+      "title": "Najczęstsze słowa",
+      "note": "Pospolite słowa są pominięte."
+    },
+    "extremes": {
+      "title": "Najdłuższe i najkrótsze",
+      "longest": "Najdłuższe",
+      "shortest": "Najkrótsze",
+      "above": "{{percent}} powyżej średniej",
+      "below": "{{percent}} poniżej średniej",
+      "atAverage": "na poziomie średniej"
+    },
+    "holdings": {
+      "title": "Co zawiera projekt"
+    }
+  },
+  "builds": {
+    "count_one": "{{count}} wynik",
+    "count_few": "{{count}} wyniki",
+    "count_many": "{{count}} wyników",
+    "count_other": "{{count}} wyniku",
+    "nothingYet": "Jeszcze nic nie skompilowano",
+    "outputs": "Wyniki",
+    "open": "Otwórz",
+    "openFile": "Otwórz {{file}}",
+    "formats": "Skonfigurowane formaty",
+    "formatBuilt": "{{format}} · skompilowano",
+    "formatNotBuilt": "{{format}} · jeszcze nieskompilowany",
+    "noFormats": "Nie skonfigurowano żadnego formatu.",
+    "formatsHint": "{{command}} tworzy te formaty. Zmienisz je w {{file}} → {{key}}.",
+    "lastBuild": "Ostatnia kompilacja",
+    "succeeded": "Skompilowano {{when}}",
+    "failed": "Ostatnia kompilacja nie powiodła się (kod wyjścia {{code}})",
+    "failedNoCode": "Ostatnia kompilacja nie powiodła się",
+    "showOutput": "Pokaż komunikaty",
+    "noBuildYet": "Od uruchomienia panelu nie było żadnej kompilacji.",
+    "staticCopy": "{{command}} zapisuje też ten panel jako stronę, którą można otworzyć lub udostępnić: {{path}}."
+  },
+  "notes": {
+    "count_one": "{{count}} notatka",
+    "count_few": "{{count}} notatki",
+    "count_many": "{{count}} notatek",
+    "count_other": "{{count}} notatki",
+    "referenceCount_one": "{{count}} plik źródłowy",
+    "referenceCount_few": "{{count}} pliki źródłowe",
+    "referenceCount_many": "{{count}} plików źródłowych",
+    "referenceCount_other": "{{count}} pliku źródłowego",
+    "filterLabel": "Filtruj notatki",
+    "filterPlaceholder": "Filtruj po tytule lub pliku",
+    "noMatch": "Żadna notatka nie pasuje.",
+    "selected": "Wybrana notatka",
+    "reference": "Materiały źródłowe",
+    "referenceHint": "Pliki z {{folder}} są tu tylko wymienione, nie otwierane.",
+    "empty": "Na razie brak notatek.",
+    "emptyHint": "Notatki znajdują się w {{folder}}."
+  },
   "section": {
     "dedication": "Dedykacja",
     "epigraph": "Epigraf",

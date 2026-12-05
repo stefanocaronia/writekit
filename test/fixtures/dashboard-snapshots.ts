@@ -511,3 +511,73 @@ export const argumentSnapshot: ProjectSnapshot = {
         ],
     },
 };
+
+/** A manuscript in parts whose statistics count it: drafts with a chapter untracked, the most used words, folders and contributors. */
+export const statisticsSnapshot: ProjectSnapshot = {
+    ...manuscriptSnapshot,
+    stats: {
+        ...(novelSnapshot.stats as NonNullable<ProjectSnapshot["stats"]>),
+        chapters: manuscriptSnapshot.chapters.map(({ frontmatter, issues: chapterIssues, anchor, pov, partNumber, ...stats }) => stats),
+        totalWords: 21212,
+        readingMinutes: 85,
+        averageWords: 4040,
+        variation: 72,
+        balance: "very-uneven",
+        drafts: { tracked: 4, total: 5, latest: 2, average: 1.8, distribution: { "1": 1, "2": 3 } },
+        folders: { characters: 2, world: 1, notes: 3, research: 4, drafts: 0 },
+        contributors: 2,
+        frequentWords: [
+            { word: "harbour", count: 40 },
+            { word: "salt", count: 30 },
+            { word: "rope", count: 20 },
+            { word: "tide", count: 10 },
+            { word: "storm", count: 5 },
+        ],
+    },
+};
+
+/** Builds and the formats config.yaml asks for: three built, one never built. */
+export const buildsSnapshot: ProjectSnapshot = {
+    ...manuscriptSnapshot,
+    book: {
+        config: { title: "The Salt Road" },
+        cover: null,
+        typography: null,
+        theme: { name: "default", source: "builtin" },
+        printPreset: null,
+        buildFormats: ["html", "epub", "pdf", "markdown"],
+        plugins: [],
+    },
+};
+
+type SnapshotNote = ProjectSnapshot["notes"][number];
+
+function note(file: string, title: string, modifiedAt: string, fields: Partial<SnapshotNote> = {}): SnapshotNote {
+    return { path: `notes/${file}`, title, words: 30, frontmatter: {}, body: "", modifiedAt, ...fields };
+}
+
+/** Ten notes edited at different moments, one with frontmatter and a heading repeating its title, and two reference files. */
+export const notesSnapshot: ProjectSnapshot = {
+    ...novelSnapshot,
+    navigation: novelSnapshot.navigation.map((item) => (item.kind === "notes" ? { ...item, count: 10 } : item)),
+    notes: [
+        note("old-map.md", "Old map", "2026-11-01T09:00:00"),
+        note("ferry-times.md", "Ferry times", "2026-12-04T09:00:00", {
+            words: 42,
+            frontmatter: { source: "Harbour office", tags: ["ferry", "schedule"] },
+            body: "# Ferry times\n\nThe first ferry leaves at **six**.\n\n- Monday\n- Thursday",
+        }),
+        note("cafe-scene.md", "Café scene", "2026-12-03T09:00:00", { body: "Mara waits in the cafe." }),
+        note("names.md", "Names", "2026-12-02T09:00:00"),
+        note("weather.md", "Weather", "2026-12-01T09:00:00"),
+        note("songs.md", "Songs", "2026-11-30T09:00:00"),
+        note("boats.md", "Boats", "2026-11-29T09:00:00"),
+        note("food.md", "Food", "2026-11-28T09:00:00"),
+        note("letters.md", "Letters", "2026-11-27T09:00:00"),
+        note("empty.md", "Empty", "2026-11-26T09:00:00", { words: 0 }),
+    ],
+    reference: [
+        { path: "reference/harbour-plan.pdf", name: "harbour-plan.pdf", sizeBytes: 2_400_000, modifiedAt: "2026-11-15T09:00:00" },
+        { path: "reference/tides.csv", name: "tides.csv", sizeBytes: 12_000, modifiedAt: "2026-12-04T08:00:00" },
+    ],
+};

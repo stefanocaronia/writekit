@@ -1,0 +1,11 @@
+/* A screen with nothing to show yet: a centred icon, a line and a hint. */
+.empty-state {
+    align-items: center;
+    padding-block: var(--space-12);
+    text-align: center;
+}
+
+.empty-state__title {
+    font-size: 16px;
+    font-weight: 600;
+}

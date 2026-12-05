@@ -361,6 +361,71 @@
     "sheet": "設定資料",
     "emptySection": "空"
   },
+  "statistics": {
+    "unavailable": "プロジェクトを読み込めない間は統計を表示できません。",
+    "tiles": {
+      "words": "語数",
+      "readingTime": "読了時間",
+      "chapters": "章",
+      "average": "章の平均",
+      "balance": "バランス"
+    },
+    "variation": "ばらつき {{percent}}",
+    "parts": {
+      "title": "部ごとの語数",
+      "noPart": "部なし",
+      "matter_other": "前付けと後付け：{{count}} 語"
+    },
+    "drafts": {
+      "title": "稿"
+    },
+    "frequent": {
+      "title": "よく使われている語",
+      "note": "ありふれた語は除いています。"
+    },
+    "extremes": {
+      "title": "最も長い章と短い章",
+      "longest": "最も長い",
+      "shortest": "最も短い",
+      "above": "平均より {{percent}} 長い",
+      "below": "平均より {{percent}} 短い",
+      "atAverage": "平均どおり"
+    },
+    "holdings": {
+      "title": "プロジェクトの中身"
+    }
+  },
+  "builds": {
+    "count_other": "出力 {{count}} 件",
+    "nothingYet": "まだ何もビルドしていません",
+    "outputs": "出力",
+    "open": "開く",
+    "openFile": "{{file}} を開く",
+    "formats": "設定済みの形式",
+    "formatBuilt": "{{format}} · ビルド済み",
+    "formatNotBuilt": "{{format}} · 未ビルド",
+    "noFormats": "形式が設定されていません。",
+    "formatsHint": "{{command}} がこれらの形式を出力します。変更は {{file}} → {{key}} で行います。",
+    "lastBuild": "前回のビルド",
+    "succeeded": "{{when}}にビルド",
+    "failed": "前回のビルドは失敗しました（終了コード {{code}}）",
+    "failedNoCode": "前回のビルドは失敗しました",
+    "showOutput": "出力を表示",
+    "noBuildYet": "ダッシュボードの起動後、ビルドはまだ実行されていません。",
+    "staticCopy": "{{command}} はこのダッシュボードを、開いたり共有したりできるページとしても書き出します：{{path}}。"
+  },
+  "notes": {
+    "count_other": "メモ {{count}} 件",
+    "referenceCount_other": "参考ファイル {{count}} 件",
+    "filterLabel": "メモを絞り込む",
+    "filterPlaceholder": "タイトルやファイル名で絞り込む",
+    "noMatch": "一致するメモはありません。",
+    "selected": "選択中のメモ",
+    "reference": "参考資料",
+    "referenceHint": "{{folder}} のファイルは一覧に載せるだけで、ここでは開きません。",
+    "empty": "まだメモはありません。",
+    "emptyHint": "メモは {{folder}} に置きます。"
+  },
   "section": {
     "dedication": "献辞",
     "epigraph": "題辞",

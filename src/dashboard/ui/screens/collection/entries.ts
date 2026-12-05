@@ -1,5 +1,8 @@
 import type { ChapterEntry, Collection, CollectionEntry, OutlineEntry } from "../../data/index.ts";
+import { matchable } from "../../format/index.ts";
 import { entryName } from "../../navigation/index.ts";
+
+export { matchable };
 
 /** The order of the entry list. */
 export type EntryOrder = "presence" | "name";
@@ -154,11 +157,6 @@ export function sortEntries(entries: CollectionEntry[], order: EntryOrder, langu
     return [...entries].sort((a, b) => entryChapters(b).length - entryChapters(a).length || byName(a, b));
 }
 
-/** Text as the filter compares it: without accents and case, "Élodie" → "elodie". */
-export function matchable(text: string): string
-{
-    return text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
-}
 
 /** The entries whose name or primary attribute contains the query, ignoring case and accents; all of them for an empty query. */
 export function filterEntries(entries: CollectionEntry[], query: string, keyField: string | null): CollectionEntry[]

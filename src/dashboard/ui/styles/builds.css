@@ -1,0 +1,153 @@
+.builds__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    align-items: start;
+    gap: var(--space-6);
+}
+
+.builds__footnote {
+    font-size: 12px;
+    color: var(--color-text-muted);
+}
+
+/* The outputs: format, file, status and link; the rows share the list's columns. */
+.build-list {
+    display: grid;
+    grid-template-columns: 80px minmax(0, 1fr) auto auto;
+    align-items: center;
+    column-gap: var(--space-6);
+    font-size: 13px;
+}
+
+.build-list__row {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    align-items: center;
+    min-height: 52px;
+    padding-block: var(--space-3);
+    border-block-start: 1px solid var(--color-border);
+}
+
+.build-list__row:first-child {
+    border-block-start: 0;
+}
+
+.build-list__format {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-weight: 600;
+}
+
+.build-list__icon {
+    color: var(--color-text-muted);
+}
+
+.build-list__file {
+    min-inline-size: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.build-list__name {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+    unicode-bidi: isolate;
+    text-align: start;
+}
+
+.build-list__facts {
+    font-size: 12px;
+    color: var(--color-text-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.build-list__status {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.build-list__open {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    white-space: nowrap;
+}
+
+/* On a narrow screen the status and the link go under the file. */
+@media (max-width: 640px) {
+    .build-list {
+        grid-template-columns: 64px minmax(0, 1fr);
+    }
+
+    .build-list__status,
+    .build-list__open {
+        grid-column: 2;
+    }
+}
+
+/* Configured formats */
+
+.format-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+
+/* The last build */
+
+.build-state {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-weight: 600;
+}
+
+.build-state__spinner {
+    flex: none;
+    inline-size: 14px;
+    block-size: 14px;
+    border: 2px solid var(--color-accent-light);
+    border-block-start-color: var(--color-accent);
+    border-radius: 50%;
+    animation: build-spin 1s linear infinite;
+}
+
+@keyframes build-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .build-state__spinner {
+        animation: none;
+    }
+}
+
+.build-output__summary {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-accent-strong);
+    cursor: pointer;
+}
+
+.build-output__text {
+    margin: var(--space-3) 0 0;
+    max-block-size: 320px;
+    overflow: auto;
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-medium);
+    background: var(--color-page);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    text-align: start;
+}

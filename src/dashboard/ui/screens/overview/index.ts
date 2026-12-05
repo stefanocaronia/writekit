@@ -1,6 +1,8 @@
 export { Overview } from "./overview.tsx";
 export { DraftLegend } from "./draft-legend.tsx";
 export { BuildAllButton } from "./build-button.tsx";
+export { ChapterChart } from "./chapter-chart.tsx";
+export { ChangesCard } from "./changes-card.tsx";
 export {
     gridlineStep,
     gridlineValues,

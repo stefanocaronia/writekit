@@ -427,6 +427,79 @@
     "sheet": "Fiche",
     "emptySection": "vide"
   },
+  "statistics": {
+    "unavailable": "Les statistiques ne sont pas disponibles tant que le projet ne peut pas être lu.",
+    "tiles": {
+      "words": "Mots",
+      "readingTime": "Temps de lecture",
+      "chapters": "Chapitres",
+      "average": "Chapitre moyen",
+      "balance": "Équilibre"
+    },
+    "variation": "{{percent}} de variation",
+    "parts": {
+      "title": "Mots par partie",
+      "noPart": "Hors partie",
+      "matter_one": "Pages liminaires et de fin : {{count}} mot",
+      "matter_many": "Pages liminaires et de fin : {{count}} de mots",
+      "matter_other": "Pages liminaires et de fin : {{count}} mots"
+    },
+    "drafts": {
+      "title": "Versions"
+    },
+    "frequent": {
+      "title": "Mots les plus utilisés",
+      "note": "Les mots courants sont exclus."
+    },
+    "extremes": {
+      "title": "Les plus longs et les plus courts",
+      "longest": "Les plus longs",
+      "shortest": "Les plus courts",
+      "above": "{{percent}} au-dessus de la moyenne",
+      "below": "{{percent}} en dessous de la moyenne",
+      "atAverage": "dans la moyenne"
+    },
+    "holdings": {
+      "title": "Ce que contient le projet"
+    }
+  },
+  "builds": {
+    "count_one": "{{count}} sortie",
+    "count_many": "{{count}} de sorties",
+    "count_other": "{{count}} sorties",
+    "nothingYet": "Rien de généré pour l'instant",
+    "outputs": "Sorties",
+    "open": "Ouvrir",
+    "openFile": "Ouvrir {{file}}",
+    "formats": "Formats configurés",
+    "formatBuilt": "{{format}} · généré",
+    "formatNotBuilt": "{{format}} · pas encore généré",
+    "noFormats": "Aucun format n'est configuré.",
+    "formatsHint": "{{command}} produit ces formats. Modifiez-les dans {{file}} → {{key}}.",
+    "lastBuild": "Dernière génération",
+    "succeeded": "Généré {{when}}",
+    "failed": "La dernière génération a échoué (code de sortie {{code}})",
+    "failedNoCode": "La dernière génération a échoué",
+    "showOutput": "Afficher la sortie",
+    "noBuildYet": "Aucune génération depuis le lancement du tableau de bord.",
+    "staticCopy": "{{command}} écrit aussi ce tableau de bord sous forme de page à ouvrir ou à partager : {{path}}."
+  },
+  "notes": {
+    "count_one": "{{count}} note",
+    "count_many": "{{count}} de notes",
+    "count_other": "{{count}} notes",
+    "referenceCount_one": "{{count}} fichier de référence",
+    "referenceCount_many": "{{count}} de fichiers de référence",
+    "referenceCount_other": "{{count}} fichiers de référence",
+    "filterLabel": "Filtrer les notes",
+    "filterPlaceholder": "Filtrer par titre ou fichier",
+    "noMatch": "Aucune note ne correspond.",
+    "selected": "Note sélectionnée",
+    "reference": "Documentation",
+    "referenceHint": "Les fichiers de {{folder}} sont listés, pas ouverts ici.",
+    "empty": "Aucune note pour l'instant.",
+    "emptyHint": "Les notes se trouvent dans {{folder}}."
+  },
   "section": {
     "dedication": "Dédicace",
     "epigraph": "Épigraphe",

@@ -72,7 +72,7 @@ describe("loadProjectSnapshot", () => {
             "outline/chapters/03.md": markdown("chapter: 3\ntitle: Return\ncharacters: [Bob]"),
             "timeline.yaml": "events:\n  - date: \"1900\"\n    description: Arrival\n    chapter: 1\n  - date: \"1901\"\n    description: Storm\n    chapter: 2\n",
             "notes/idea.md": "# Big idea\n\nThe sea remembers.\n",
-            "notes/raw.md": "just words\n",
+            "notes/raw.md": "---\nmood: calm\n---\njust words\n",
         });
 
         writeFiles(PARTS_DIR, {
@@ -215,8 +215,8 @@ describe("loadProjectSnapshot", () => {
         ]);
         expect(snapshot.timeline.map((event) => event.description)).toEqual(["Arrival", "Storm"]);
         expect(snapshot.notes).toEqual([
-            { path: "notes/idea.md", title: "Big idea", words: 6, body: "# Big idea\n\nThe sea remembers.\n", modifiedAt: expect.any(String) },
-            { path: "notes/raw.md", title: "raw", words: 2, body: "just words\n", modifiedAt: expect.any(String) },
+            { path: "notes/idea.md", title: "Big idea", words: 6, frontmatter: {}, body: "# Big idea\n\nThe sea remembers.\n", modifiedAt: expect.any(String) },
+            { path: "notes/raw.md", title: "raw", words: 2, frontmatter: { mood: "calm" }, body: "just words\n", modifiedAt: expect.any(String) },
         ]);
         expect(snapshot.notes[0].modifiedAt).toBe(statSync(join(NOVEL_DIR, "notes", "idea.md")).mtime.toISOString());
         expect(snapshot.reference).toEqual([]);

@@ -4,15 +4,16 @@ import { formatRelativeTime } from "../../format/index.ts";
 import { useTranslator } from "../../i18n/index.ts";
 import { buildStatus, formatLabel } from "./output.ts";
 
-/** One row per built output: format, when it was built, and whether it is current. */
+/** One row per built output: format, when it was built, and whether it is current; the title row leads to the Builds screen. */
 export function OutputCard({ builds, now }: { builds: BuildOutput[]; now: Date })
 {
     const translator = useTranslator();
     const { translate, translateParts, language } = translator;
+    const action = <a class="card__link" href="#/builds">{translate("navigation.builds")}</a>;
 
     return (
         <Card>
-            <CardTitle icon="builds">{translate("overview.output.title")}</CardTitle>
+            <CardTitle icon="builds" action={action}>{translate("overview.output.title")}</CardTitle>
             {builds.length === 0
                 ? (
                     <p class="card__quiet">

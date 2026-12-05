@@ -394,6 +394,75 @@
     "sheet": "विवरण पत्र",
     "emptySection": "खाली"
   },
+  "statistics": {
+    "unavailable": "जब तक प्रोजेक्ट पढ़ा नहीं जा सकता, आँकड़े उपलब्ध नहीं हैं।",
+    "tiles": {
+      "words": "शब्द",
+      "readingTime": "पढ़ने का समय",
+      "chapters": "अध्याय",
+      "average": "औसत अध्याय",
+      "balance": "संतुलन"
+    },
+    "variation": "{{percent}} विचलन",
+    "parts": {
+      "title": "भाग के अनुसार शब्द",
+      "noPart": "किसी भाग में नहीं",
+      "matter_one": "प्रारंभिक और अंतिम पृष्ठ: {{count}} शब्द",
+      "matter_other": "प्रारंभिक और अंतिम पृष्ठ: {{count}} शब्द"
+    },
+    "drafts": {
+      "title": "ड्राफ़्ट"
+    },
+    "frequent": {
+      "title": "सबसे ज़्यादा इस्तेमाल हुए शब्द",
+      "note": "आम शब्द शामिल नहीं किए गए हैं।"
+    },
+    "extremes": {
+      "title": "सबसे लंबे और सबसे छोटे",
+      "longest": "सबसे लंबे",
+      "shortest": "सबसे छोटे",
+      "above": "औसत से {{percent}} ज़्यादा",
+      "below": "औसत से {{percent}} कम",
+      "atAverage": "औसत के बराबर"
+    },
+    "holdings": {
+      "title": "प्रोजेक्ट में क्या है"
+    }
+  },
+  "builds": {
+    "count_one": "{{count}} आउटपुट",
+    "count_other": "{{count}} आउटपुट",
+    "nothingYet": "अभी कुछ बिल्ड नहीं हुआ",
+    "outputs": "आउटपुट",
+    "open": "खोलें",
+    "openFile": "{{file}} खोलें",
+    "formats": "कॉन्फ़िगर किए गए फ़ॉर्मैट",
+    "formatBuilt": "{{format}} · बिल्ड हुआ",
+    "formatNotBuilt": "{{format}} · अभी बिल्ड नहीं हुआ",
+    "noFormats": "कोई फ़ॉर्मैट कॉन्फ़िगर नहीं है।",
+    "formatsHint": "{{command}} ये फ़ॉर्मैट बनाता है। इन्हें {{file}} → {{key}} में बदलें।",
+    "lastBuild": "पिछला बिल्ड",
+    "succeeded": "{{when}} बिल्ड हुआ",
+    "failed": "पिछला बिल्ड विफल रहा (एग्ज़िट कोड {{code}})",
+    "failedNoCode": "पिछला बिल्ड विफल रहा",
+    "showOutput": "आउटपुट दिखाएँ",
+    "noBuildYet": "डैशबोर्ड शुरू होने के बाद से कोई बिल्ड नहीं चला।",
+    "staticCopy": "{{command}} इस डैशबोर्ड को एक पेज के रूप में भी लिखता है, जिसे आप खोल या साझा कर सकते हैं: {{path}}।"
+  },
+  "notes": {
+    "count_one": "{{count}} नोट",
+    "count_other": "{{count}} नोट्स",
+    "referenceCount_one": "{{count}} संदर्भ फ़ाइल",
+    "referenceCount_other": "{{count}} संदर्भ फ़ाइलें",
+    "filterLabel": "नोट्स फ़िल्टर करें",
+    "filterPlaceholder": "शीर्षक या फ़ाइल से फ़िल्टर करें",
+    "noMatch": "कोई नोट मेल नहीं खाता।",
+    "selected": "चुना गया नोट",
+    "reference": "संदर्भ सामग्री",
+    "referenceHint": "{{folder}} की फ़ाइलें सूचीबद्ध हैं, यहाँ खोली नहीं जातीं।",
+    "empty": "अभी कोई नोट नहीं है।",
+    "emptyHint": "नोट्स {{folder}} में रहते हैं।"
+  },
   "section": {
     "dedication": "समर्पण",
     "epigraph": "अधिवचन",

@@ -1,0 +1,152 @@
+/* Cards side by side; the long ones take the full width. */
+.statistics__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    align-items: start;
+    gap: var(--space-6);
+}
+
+.statistics__wide {
+    grid-column: 1 / -1;
+}
+
+/* Bar lists: label, bar and figure; every row shares the list's columns, so the bars start and end together. */
+.bar-list {
+    display: grid;
+    grid-template-columns: minmax(0, max-content) minmax(80px, 1fr) max-content;
+    align-items: center;
+    gap: var(--space-3) var(--space-5);
+    font-size: 13px;
+}
+
+.bar-list__row {
+    display: contents;
+}
+
+.bar-list__label {
+    min-inline-size: 0;
+    max-inline-size: 16rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.bar-list__quiet {
+    color: var(--color-text-muted);
+}
+
+.bar-list__swatched {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.bar-list__figure {
+    color: var(--color-text-muted);
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+    unicode-bidi: isolate;
+}
+
+/* The most used words: one column, two on a wide screen, read down the first and then the second. */
+.bar-list--words {
+    grid-template-columns: minmax(0, 9rem) minmax(80px, 1fr) max-content;
+}
+
+@media (min-width: 1100px) {
+    .bar-list--words {
+        grid-template-columns: minmax(0, 9rem) minmax(80px, 1fr) max-content minmax(0, 9rem) minmax(80px, 1fr) max-content;
+        grid-template-rows: repeat(var(--rows), auto);
+        grid-auto-flow: column;
+        column-gap: var(--space-5);
+    }
+
+    /* Each row keeps its three cells together in one half. */
+    .bar-list--words .bar-list__row {
+        display: grid;
+        grid-column: span 3;
+        grid-template-columns: subgrid;
+        align-items: center;
+    }
+}
+
+/* Longest and shortest */
+
+.extremes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--space-6);
+}
+
+.extremes__list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-inline-size: 0;
+}
+
+.extremes__label {
+    padding-block-end: var(--space-1);
+    font-size: 11px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+}
+
+.extremes__row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    min-height: 44px;
+    padding: var(--space-2) var(--space-3);
+    margin-inline: calc(-1 * var(--space-3));
+    border-radius: var(--radius-medium);
+}
+
+a.extremes__row:hover {
+    opacity: 1;
+    background: var(--color-page);
+}
+
+.extremes__number {
+    flex: none;
+    inline-size: 22px;
+    font-size: 12px;
+    color: var(--color-text-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.extremes__text {
+    min-inline-size: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.extremes__title {
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.extremes__figures {
+    font-size: 12px;
+    color: var(--color-text-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.extremes__difference--above {
+    color: var(--color-accent-strong);
+}
+
+/* What the project holds: flat tiles inside the card. */
+.holdings {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: var(--space-4);
+}
+
+.holdings .summary-tile {
+    padding: var(--space-5) var(--space-6);
+    box-shadow: none;
+}

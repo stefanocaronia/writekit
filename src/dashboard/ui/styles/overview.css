@@ -65,6 +65,10 @@
     gap: var(--space-6);
 }
 
+.chapter-chart-card {
+    gap: var(--space-6);
+}
+
 .overview__problems {
     flex: 1 1 320px;
     gap: var(--space-5);
@@ -130,6 +134,11 @@
     border-bottom: 1px solid var(--color-border-strong);
     padding-top: var(--space-7);
     padding-inline-start: 30px;
+}
+
+/* The Statistics screen's chart: a 240px plot under the same 16px of headroom. */
+.chapter-chart--tall {
+    height: 256px;
 }
 
 .chapter-chart--dense {

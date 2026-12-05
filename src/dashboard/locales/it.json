@@ -427,6 +427,79 @@
     "sheet": "Scheda",
     "emptySection": "vuota"
   },
+  "statistics": {
+    "unavailable": "Le statistiche non sono disponibili finché il progetto non si può leggere.",
+    "tiles": {
+      "words": "Parole",
+      "readingTime": "Tempo di lettura",
+      "chapters": "Capitoli",
+      "average": "Capitolo medio",
+      "balance": "Equilibrio"
+    },
+    "variation": "variazione del {{percent}}",
+    "parts": {
+      "title": "Parole per parte",
+      "noPart": "Senza parte",
+      "matter_one": "Pagine iniziali e finali: {{count}} parola",
+      "matter_many": "Pagine iniziali e finali: {{count}} di parole",
+      "matter_other": "Pagine iniziali e finali: {{count}} parole"
+    },
+    "drafts": {
+      "title": "Stesure"
+    },
+    "frequent": {
+      "title": "Parole più usate",
+      "note": "Le parole comuni sono escluse."
+    },
+    "extremes": {
+      "title": "I più lunghi e i più corti",
+      "longest": "Più lunghi",
+      "shortest": "Più corti",
+      "above": "{{percent}} sopra la media",
+      "below": "{{percent}} sotto la media",
+      "atAverage": "nella media"
+    },
+    "holdings": {
+      "title": "Cosa contiene il progetto"
+    }
+  },
+  "builds": {
+    "count_one": "{{count}} output",
+    "count_many": "{{count}} di output",
+    "count_other": "{{count}} output",
+    "nothingYet": "Ancora nulla di generato",
+    "outputs": "Output",
+    "open": "Apri",
+    "openFile": "Apri {{file}}",
+    "formats": "Formati configurati",
+    "formatBuilt": "{{format}} · generato",
+    "formatNotBuilt": "{{format}} · non ancora generato",
+    "noFormats": "Nessun formato configurato.",
+    "formatsHint": "{{command}} genera questi formati. Si cambiano in {{file}} → {{key}}.",
+    "lastBuild": "Ultima generazione",
+    "succeeded": "Generato {{when}}",
+    "failed": "L'ultima generazione non è riuscita (codice di uscita {{code}})",
+    "failedNoCode": "L'ultima generazione non è riuscita",
+    "showOutput": "Mostra l'output",
+    "noBuildYet": "Nessuna generazione dall'avvio della dashboard.",
+    "staticCopy": "{{command}} scrive anche questa dashboard come pagina da aprire o condividere: {{path}}."
+  },
+  "notes": {
+    "count_one": "{{count}} nota",
+    "count_many": "{{count}} di note",
+    "count_other": "{{count}} note",
+    "referenceCount_one": "{{count}} file di riferimento",
+    "referenceCount_many": "{{count}} di file di riferimento",
+    "referenceCount_other": "{{count}} file di riferimento",
+    "filterLabel": "Filtra le note",
+    "filterPlaceholder": "Filtra per titolo o file",
+    "noMatch": "Nessuna nota corrisponde.",
+    "selected": "Nota selezionata",
+    "reference": "Materiale di riferimento",
+    "referenceHint": "I file in {{folder}} sono elencati, non aperti qui.",
+    "empty": "Ancora nessuna nota.",
+    "emptyHint": "Le note stanno in {{folder}}."
+  },
   "section": {
     "dedication": "Dedica",
     "epigraph": "Epigrafe",

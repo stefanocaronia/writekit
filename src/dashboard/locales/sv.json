@@ -394,6 +394,75 @@
     "sheet": "Faktablad",
     "emptySection": "tom"
   },
+  "statistics": {
+    "unavailable": "Statistiken är inte tillgänglig så länge projektet inte kan läsas.",
+    "tiles": {
+      "words": "Ord",
+      "readingTime": "Lästid",
+      "chapters": "Kapitel",
+      "average": "Genomsnittligt kapitel",
+      "balance": "Balans"
+    },
+    "variation": "{{percent}} variation",
+    "parts": {
+      "title": "Ord per del",
+      "noPart": "Utanför delar",
+      "matter_one": "Inledande och avslutande sidor: {{count}} ord",
+      "matter_other": "Inledande och avslutande sidor: {{count}} ord"
+    },
+    "drafts": {
+      "title": "Utkast"
+    },
+    "frequent": {
+      "title": "Mest använda ord",
+      "note": "Vanliga småord räknas inte."
+    },
+    "extremes": {
+      "title": "Längst och kortast",
+      "longest": "Längst",
+      "shortest": "Kortast",
+      "above": "{{percent}} över genomsnittet",
+      "below": "{{percent}} under genomsnittet",
+      "atAverage": "på genomsnittet"
+    },
+    "holdings": {
+      "title": "Vad projektet innehåller"
+    }
+  },
+  "builds": {
+    "count_one": "{{count}} utdatafil",
+    "count_other": "{{count}} utdatafiler",
+    "nothingYet": "Inget byggt ännu",
+    "outputs": "Utdatafiler",
+    "open": "Öppna",
+    "openFile": "Öppna {{file}}",
+    "formats": "Inställda format",
+    "formatBuilt": "{{format}} · byggt",
+    "formatNotBuilt": "{{format}} · inte byggt än",
+    "noFormats": "Inget format är inställt.",
+    "formatsHint": "{{command}} bygger de här formaten. Ändra dem i {{file}} → {{key}}.",
+    "lastBuild": "Senaste bygget",
+    "succeeded": "Byggt {{when}}",
+    "failed": "Senaste bygget misslyckades (slutkod {{code}})",
+    "failedNoCode": "Senaste bygget misslyckades",
+    "showOutput": "Visa utdata",
+    "noBuildYet": "Inget bygge har körts sedan instrumentpanelen startade.",
+    "staticCopy": "{{command}} skriver också den här instrumentpanelen som en sida du kan öppna eller dela: {{path}}."
+  },
+  "notes": {
+    "count_one": "{{count}} anteckning",
+    "count_other": "{{count}} anteckningar",
+    "referenceCount_one": "{{count}} referensfil",
+    "referenceCount_other": "{{count}} referensfiler",
+    "filterLabel": "Filtrera anteckningarna",
+    "filterPlaceholder": "Filtrera på titel eller fil",
+    "noMatch": "Ingen anteckning matchar.",
+    "selected": "Vald anteckning",
+    "reference": "Referensmaterial",
+    "referenceHint": "Filerna i {{folder}} listas men öppnas inte här.",
+    "empty": "Inga anteckningar än.",
+    "emptyHint": "Anteckningarna ligger i {{folder}}."
+  },
   "section": {
     "dedication": "Dedikation",
     "epigraph": "Epigraf",

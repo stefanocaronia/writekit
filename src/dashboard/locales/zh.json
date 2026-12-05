@@ -361,6 +361,71 @@
     "sheet": "资料卡",
     "emptySection": "空"
   },
+  "statistics": {
+    "unavailable": "项目无法读取时，统计不可用。",
+    "tiles": {
+      "words": "字数",
+      "readingTime": "阅读时间",
+      "chapters": "章节",
+      "average": "平均每章",
+      "balance": "均衡度"
+    },
+    "variation": "差异 {{percent}}",
+    "parts": {
+      "title": "各部分字数",
+      "noPart": "不属于任何部分",
+      "matter_other": "前置与后置部分：{{count}} 字"
+    },
+    "drafts": {
+      "title": "稿次"
+    },
+    "frequent": {
+      "title": "最常用的词",
+      "note": "常见虚词不计在内。"
+    },
+    "extremes": {
+      "title": "最长与最短",
+      "longest": "最长",
+      "shortest": "最短",
+      "above": "高于平均 {{percent}}",
+      "below": "低于平均 {{percent}}",
+      "atAverage": "与平均持平"
+    },
+    "holdings": {
+      "title": "项目包含的内容"
+    }
+  },
+  "builds": {
+    "count_other": "{{count}} 个输出",
+    "nothingYet": "尚未构建",
+    "outputs": "输出",
+    "open": "打开",
+    "openFile": "打开 {{file}}",
+    "formats": "已配置的格式",
+    "formatBuilt": "{{format}} · 已构建",
+    "formatNotBuilt": "{{format}} · 尚未构建",
+    "noFormats": "未配置任何格式。",
+    "formatsHint": "{{command}} 会生成这些格式。可在 {{file}} → {{key}} 中更改。",
+    "lastBuild": "上次构建",
+    "succeeded": "构建于 {{when}}",
+    "failed": "上次构建失败（退出码 {{code}}）",
+    "failedNoCode": "上次构建失败",
+    "showOutput": "显示输出",
+    "noBuildYet": "仪表盘启动以来尚未运行过构建。",
+    "staticCopy": "{{command}} 还会把这个仪表盘写成一个可以打开或分享的页面：{{path}}。"
+  },
+  "notes": {
+    "count_other": "{{count}} 条笔记",
+    "referenceCount_other": "{{count}} 个参考文件",
+    "filterLabel": "筛选笔记",
+    "filterPlaceholder": "按标题或文件筛选",
+    "noMatch": "没有匹配的笔记。",
+    "selected": "所选笔记",
+    "reference": "参考资料",
+    "referenceHint": "{{folder}} 中的文件只在此列出，不会打开。",
+    "empty": "还没有笔记。",
+    "emptyHint": "笔记存放在 {{folder}} 中。"
+  },
   "section": {
     "dedication": "献词",
     "epigraph": "题词",

@@ -17,50 +17,64 @@ import { DraftLegend } from "./draft-legend.tsx";
 
 type ChapterStats = ProjectStats["chapters"][number];
 
+type ChartSize = "regular" | "tall";
+
 interface ChapterChartProps
 {
     stats: ProjectStats | null;
     /** Used when the statistics could not be computed. */
     chapters: ChapterEntry[];
+    /** "tall" is the Statistics screen's chart: full width, a taller plot, a number under every bar of up to 60 chapters. */
+    size?: ChartSize;
+    /** A link to the Statistics screen on the title row. */
+    linkToStatistics?: boolean;
 }
 
-const PLOT_HEIGHT = 160;
+/** The plot's height in pixels, and how many chapters still get a number under every bar. */
+const CHART_SIZES: Record<ChartSize, { plotHeight: number; denseAbove: number }> = {
+    regular: { plotHeight: 160, denseAbove: 30 },
+    tall: { plotHeight: 240, denseAbove: 60 },
+};
 const AXIS_LABEL_OFFSET = 9;
 const AVERAGE_LABEL_OFFSET = 4;
-const DENSE_CHAPTERS = 30;
 const LABEL_EVERY = 5;
 
 /** Words per numbered chapter as bars coloured by draft, with gridlines, the average and the balance verdict. */
-export function ChapterChart({ stats, chapters }: ChapterChartProps)
+export function ChapterChart({ stats, chapters, size = "regular", linkToStatistics = false }: ChapterChartProps)
 {
     const { translate } = useTranslator();
     const bars: ChapterStats[] = numberedChapters(stats?.chapters ?? chapters);
     const drafts = presentDrafts(bars.map((bar) => bar.draft));
     const hasUntracked = bars.some((bar) => draftShade(bar.draft, drafts) === "untracked");
+    const legend = bars.length > 0 ? <DraftLegend drafts={drafts} hasUntracked={hasUntracked} /> : null;
+    const link = linkToStatistics ? <a class="card__link" href="#/statistics">{translate("navigation.statistics")}</a> : null;
+    const action = legend || link ? <div class="card__actions">{legend}{link}</div> : undefined;
 
     return (
-        <Card className="overview__chart">
-            <CardTitle icon="statistics" action={bars.length > 0 ? <DraftLegend drafts={drafts} hasUntracked={hasUntracked} /> : undefined}>
+        <Card className={size === "tall" ? "chapter-chart-card" : "overview__chart"}>
+            <CardTitle icon="statistics" action={action}>
                 {translate("overview.chart.title")}
             </CardTitle>
-            {bars.length > 0 ? <ChartBody bars={bars} drafts={drafts} stats={stats} /> : <p class="card__empty">{translate("overview.chart.empty")}</p>}
+            {bars.length > 0 ? <ChartBody bars={bars} drafts={drafts} stats={stats} size={size} /> : <p class="card__empty">{translate("overview.chart.empty")}</p>}
         </Card>
     );
 }
 
-function ChartBody({ bars, drafts, stats }: { bars: ChapterStats[]; drafts: number[]; stats: ProjectStats | null })
+function ChartBody({ bars, drafts, stats, size }: { bars: ChapterStats[]; drafts: number[]; stats: ProjectStats | null; size: ChartSize })
 {
     const translator = useTranslator();
     const { translate, language } = translator;
+    const { plotHeight, denseAbove } = CHART_SIZES[size];
     const longest = longestChapter(bars);
     const largest = Math.max(longest.words, 1);
     const average = averageWords(bars);
-    const heightOf = (words: number) => Math.round((words / largest) * PLOT_HEIGHT);
-    const dense = bars.length > DENSE_CHAPTERS;
+    const heightOf = (words: number) => Math.round((words / largest) * plotHeight);
+    const dense = bars.length > denseAbove;
+    const classes = `chapter-chart${size === "tall" ? " chapter-chart--tall" : ""}${dense ? " chapter-chart--dense" : ""}`;
 
     return (
         <>
-            <div class={`chapter-chart${dense ? " chapter-chart--dense" : ""}`} role="img" aria-label={chartDescription(bars, average, translator)}>
+            <div class={classes} role="img" aria-label={chartDescription(bars, average, translator)}>
                 {gridlineValues(largest).map((value) => (
                     <Fragment key={value}>
                         <span class="chapter-chart__gridline" style={{ bottom: `${heightOf(value)}px` }} />

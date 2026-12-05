@@ -394,6 +394,75 @@
     "sheet": "Kart",
     "emptySection": "boş"
   },
+  "statistics": {
+    "unavailable": "Proje okunamadığı sürece istatistikler kullanılamaz.",
+    "tiles": {
+      "words": "Kelime",
+      "readingTime": "Okuma süresi",
+      "chapters": "Bölümler",
+      "average": "Ortalama bölüm",
+      "balance": "Denge"
+    },
+    "variation": "{{percent}} sapma",
+    "parts": {
+      "title": "Kısımlara göre kelime",
+      "noPart": "Kısım dışı",
+      "matter_one": "Ön ve son sayfalar: {{count}} kelime",
+      "matter_other": "Ön ve son sayfalar: {{count}} kelime"
+    },
+    "drafts": {
+      "title": "Taslaklar"
+    },
+    "frequent": {
+      "title": "En çok kullanılan kelimeler",
+      "note": "Yaygın kelimeler dahil edilmez."
+    },
+    "extremes": {
+      "title": "En uzun ve en kısa",
+      "longest": "En uzun",
+      "shortest": "En kısa",
+      "above": "ortalamanın {{percent}} üzerinde",
+      "below": "ortalamanın {{percent}} altında",
+      "atAverage": "ortalamada"
+    },
+    "holdings": {
+      "title": "Projede neler var"
+    }
+  },
+  "builds": {
+    "count_one": "{{count}} çıktı",
+    "count_other": "{{count}} çıktı",
+    "nothingYet": "Henüz hiçbir şey derlenmedi",
+    "outputs": "Çıktılar",
+    "open": "Aç",
+    "openFile": "{{file}} dosyasını aç",
+    "formats": "Yapılandırılmış biçimler",
+    "formatBuilt": "{{format}} · derlendi",
+    "formatNotBuilt": "{{format}} · henüz derlenmedi",
+    "noFormats": "Yapılandırılmış biçim yok.",
+    "formatsHint": "{{command}} bu biçimleri üretir. Bunları {{file}} → {{key}} içinde değiştirin.",
+    "lastBuild": "Son derleme",
+    "succeeded": "{{when}} derlendi",
+    "failed": "Son derleme başarısız oldu (çıkış kodu {{code}})",
+    "failedNoCode": "Son derleme başarısız oldu",
+    "showOutput": "Çıktıyı göster",
+    "noBuildYet": "Pano başladığından beri hiç derleme çalışmadı.",
+    "staticCopy": "{{command}} bu panoyu açabileceğiniz veya paylaşabileceğiniz bir sayfa olarak da yazar: {{path}}."
+  },
+  "notes": {
+    "count_one": "{{count}} not",
+    "count_other": "{{count}} not",
+    "referenceCount_one": "{{count}} kaynak dosya",
+    "referenceCount_other": "{{count}} kaynak dosya",
+    "filterLabel": "Notları filtrele",
+    "filterPlaceholder": "Başlığa veya dosyaya göre filtrele",
+    "noMatch": "Eşleşen not yok.",
+    "selected": "Seçili not",
+    "reference": "Kaynak malzeme",
+    "referenceHint": "{{folder}} içindeki dosyalar burada listelenir, açılmaz.",
+    "empty": "Henüz not yok.",
+    "emptyHint": "Notlar {{folder}} klasöründe durur."
+  },
   "section": {
     "dedication": "İthaf",
     "epigraph": "Epigraf",

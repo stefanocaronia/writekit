@@ -18,6 +18,14 @@
     gap: var(--space-4);
 }
 
+/* More than one thing on the right of a title: a legend and a link. */
+.card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4) var(--space-7);
+}
+
 .card__title {
     display: flex;
     align-items: center;

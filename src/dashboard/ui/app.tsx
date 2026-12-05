@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "preact/hooks";
 import { requestBuild, requestRefresh, subscribeToSnapshots, type ProjectSnapshot } from "./data/index.ts";
 import { TranslatorContext, applyDocumentLanguage, createTranslator, storeLanguage, useTranslator, type EmbeddedLocales } from "./i18n/index.ts";
-import { Sidebar, collectionHref, entryHref, manuscriptHref, parseRoute, routeItem, type EntryInCollection, type Route } from "./navigation/index.ts";
+import { Sidebar, collectionHref, entryHref, manuscriptHref, notesHref, parseRoute, routeItem, type EntryInCollection, type Route } from "./navigation/index.ts";
 import { Overview } from "./screens/overview/index.ts";
 import { Problems } from "./screens/problems/index.ts";
 import { Plan } from "./screens/plan/index.ts";
@@ -9,6 +9,9 @@ import { Outline } from "./screens/outline/index.ts";
 import { Timeline } from "./screens/timeline/index.ts";
 import { Manuscript } from "./screens/manuscript/index.ts";
 import { CollectionScreen } from "./screens/collection/index.ts";
+import { Statistics } from "./screens/statistics/index.ts";
+import { Builds } from "./screens/builds/index.ts";
+import { Notes } from "./screens/notes/index.ts";
 import { Placeholder } from "./screens/placeholder/index.ts";
 import { projectTitle } from "./format/index.ts";
 
@@ -82,6 +85,12 @@ export function App({ initialSnapshot, live, locales, initialLanguage }: AppProp
         setRoute({ kind: "collection", folder, entry });
     };
 
+    // Likewise the selected note.
+    const selectNote = (note: string) => {
+        window.history.replaceState(null, "", notesHref(note));
+        setRoute({ kind: "notes", note });
+    };
+
     const openEntry = (target: EntryInCollection) => {
         window.location.hash = entryHref(target);
     };
@@ -100,6 +109,7 @@ export function App({ initialSnapshot, live, locales, initialLanguage }: AppProp
                         onBuild={build}
                         onSelectChapter={selectChapter}
                         onSelectEntry={selectEntry}
+                        onSelectNote={selectNote}
                         onOpenEntry={openEntry}
                     />
                 </main>
@@ -117,10 +127,11 @@ interface ScreenProps
     onBuild: () => void;
     onSelectChapter: (anchor: string) => void;
     onSelectEntry: (folder: string, entry: string) => void;
+    onSelectNote: (note: string) => void;
     onOpenEntry: (target: EntryInCollection) => void;
 }
 
-function Screen({ snapshot, route, live, building, onBuild, onSelectChapter, onSelectEntry, onOpenEntry }: ScreenProps)
+function Screen({ snapshot, route, live, building, onBuild, onSelectChapter, onSelectEntry, onSelectNote, onOpenEntry }: ScreenProps)
 {
     const now = new Date();
 
@@ -146,6 +157,18 @@ function Screen({ snapshot, route, live, building, onBuild, onSelectChapter, onS
 
     if (route.kind === "timeline") {
         return <Timeline snapshot={snapshot} />;
+    }
+
+    if (route.kind === "statistics") {
+        return <Statistics snapshot={snapshot} />;
+    }
+
+    if (route.kind === "builds") {
+        return <Builds snapshot={snapshot} live={live} now={now} building={building} onBuild={onBuild} />;
+    }
+
+    if (route.kind === "notes" && snapshot.navigation.some((item) => item.kind === "notes")) {
+        return <Notes snapshot={snapshot} now={now} note={route.note} onSelect={onSelectNote} />;
     }
 
     const collection = route.kind === "collection" ? snapshot.collections.find((candidate) => candidate.folder === route.folder) : undefined;

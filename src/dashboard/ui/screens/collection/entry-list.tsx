@@ -1,6 +1,6 @@
 import { useRef } from "preact/hooks";
 import type { Collection, CollectionEntry, Issue } from "../../data/index.ts";
-import { Card, CardTitle, Chip, Icon, LevelBadge } from "../../components/index.ts";
+import { Card, CardTitle, Chip, FilterField, LevelBadge } from "../../components/index.ts";
 import { collectionLabel, formatNumber } from "../../format/index.ts";
 import { useTranslator } from "../../i18n/index.ts";
 import { entryName } from "../../navigation/index.ts";
@@ -60,20 +60,14 @@ export function EntryList({ collection, rows, stripChapters, issues, selected, o
         <Card className="collection__list">
             <CardTitle icon={collection.icon} action={sortControl || undefined}>{collectionLabel(collection, translator)}</CardTitle>
             {total > FILTER_THRESHOLD && (
-                <div class="entry-filter">
-                    <label class="entry-filter__field">
-                        <span class="visually-hidden">{translate("collections.filterLabel")}</span>
-                        <Icon name="search" size={16} className="entry-filter__icon" />
-                        <input
-                            type="search"
-                            class="entry-filter__input"
-                            placeholder={translate("collections.filterPlaceholder")}
-                            value={query}
-                            onInput={(event) => onQueryChange((event.currentTarget as HTMLInputElement).value)}
-                        />
-                    </label>
-                    <span class="entry-filter__showing" aria-live="polite">{translate("collections.showing", { shown: rows.length, total })}</span>
-                </div>
+                <FilterField
+                    label={translate("collections.filterLabel")}
+                    placeholder={translate("collections.filterPlaceholder")}
+                    query={query}
+                    onQueryChange={onQueryChange}
+                    shown={rows.length}
+                    total={total}
+                />
             )}
             <div class="entry-list">
                 <div class="entry-list__grid" style={{ gridTemplateColumns: columns.template }}>

@@ -361,6 +361,71 @@
     "sheet": "자료 카드",
     "emptySection": "비어 있음"
   },
+  "statistics": {
+    "unavailable": "프로젝트를 읽을 수 없는 동안에는 통계를 볼 수 없습니다.",
+    "tiles": {
+      "words": "단어 수",
+      "readingTime": "읽는 시간",
+      "chapters": "장",
+      "average": "장 평균",
+      "balance": "균형"
+    },
+    "variation": "편차 {{percent}}",
+    "parts": {
+      "title": "부별 단어 수",
+      "noPart": "부 없음",
+      "matter_other": "앞부분과 뒷부분: {{count}}단어"
+    },
+    "drafts": {
+      "title": "초안"
+    },
+    "frequent": {
+      "title": "가장 많이 쓴 단어",
+      "note": "흔한 단어는 제외했습니다."
+    },
+    "extremes": {
+      "title": "가장 긴 장과 짧은 장",
+      "longest": "가장 긴 장",
+      "shortest": "가장 짧은 장",
+      "above": "평균보다 {{percent}} 김",
+      "below": "평균보다 {{percent}} 짧음",
+      "atAverage": "평균 수준"
+    },
+    "holdings": {
+      "title": "프로젝트에 담긴 것"
+    }
+  },
+  "builds": {
+    "count_other": "출력 {{count}}개",
+    "nothingYet": "아직 빌드한 것이 없습니다",
+    "outputs": "출력",
+    "open": "열기",
+    "openFile": "{{file}} 열기",
+    "formats": "설정된 형식",
+    "formatBuilt": "{{format}} · 빌드됨",
+    "formatNotBuilt": "{{format}} · 아직 빌드 안 됨",
+    "noFormats": "설정된 형식이 없습니다.",
+    "formatsHint": "{{command}} 명령이 이 형식들을 만듭니다. {{file}} → {{key}}에서 바꿀 수 있습니다.",
+    "lastBuild": "마지막 빌드",
+    "succeeded": "{{when}} 빌드됨",
+    "failed": "마지막 빌드가 실패했습니다(종료 코드 {{code}})",
+    "failedNoCode": "마지막 빌드가 실패했습니다",
+    "showOutput": "출력 보기",
+    "noBuildYet": "대시보드를 시작한 뒤로 실행된 빌드가 없습니다.",
+    "staticCopy": "{{command}} 명령은 이 대시보드를 열거나 공유할 수 있는 페이지로도 씁니다: {{path}}."
+  },
+  "notes": {
+    "count_other": "메모 {{count}}개",
+    "referenceCount_other": "참고 파일 {{count}}개",
+    "filterLabel": "메모 필터",
+    "filterPlaceholder": "제목이나 파일로 필터",
+    "noMatch": "일치하는 메모가 없습니다.",
+    "selected": "선택한 메모",
+    "reference": "참고 자료",
+    "referenceHint": "{{folder}}의 파일은 목록만 보여 주고 여기서 열지 않습니다.",
+    "empty": "아직 메모가 없습니다.",
+    "emptyHint": "메모는 {{folder}}에 있습니다."
+  },
   "section": {
     "dedication": "헌사",
     "epigraph": "제사",

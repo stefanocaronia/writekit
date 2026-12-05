@@ -460,6 +460,83 @@
     "sheet": "Карточка",
     "emptySection": "пусто"
   },
+  "statistics": {
+    "unavailable": "Статистика недоступна, пока проект не удаётся прочитать.",
+    "tiles": {
+      "words": "Слова",
+      "readingTime": "Время чтения",
+      "chapters": "Главы",
+      "average": "Средняя глава",
+      "balance": "Баланс"
+    },
+    "variation": "разброс {{percent}}",
+    "parts": {
+      "title": "Слова по частям",
+      "noPart": "Вне частей",
+      "matter_one": "Вводные и заключительные разделы: {{count}} слово",
+      "matter_few": "Вводные и заключительные разделы: {{count}} слова",
+      "matter_many": "Вводные и заключительные разделы: {{count}} слов",
+      "matter_other": "Вводные и заключительные разделы: {{count}} слова"
+    },
+    "drafts": {
+      "title": "Редакции"
+    },
+    "frequent": {
+      "title": "Самые частые слова",
+      "note": "Служебные слова не учитываются."
+    },
+    "extremes": {
+      "title": "Самые длинные и самые короткие",
+      "longest": "Самые длинные",
+      "shortest": "Самые короткие",
+      "above": "на {{percent}} выше среднего",
+      "below": "на {{percent}} ниже среднего",
+      "atAverage": "на уровне среднего"
+    },
+    "holdings": {
+      "title": "Что есть в проекте"
+    }
+  },
+  "builds": {
+    "count_one": "{{count}} результат",
+    "count_few": "{{count}} результата",
+    "count_many": "{{count}} результатов",
+    "count_other": "{{count}} результата",
+    "nothingYet": "Пока ничего не собрано",
+    "outputs": "Результаты",
+    "open": "Открыть",
+    "openFile": "Открыть {{file}}",
+    "formats": "Настроенные форматы",
+    "formatBuilt": "{{format}} · собрано",
+    "formatNotBuilt": "{{format}} · ещё не собрано",
+    "noFormats": "Ни один формат не настроен.",
+    "formatsHint": "{{command}} собирает эти форматы. Изменить их можно в {{file}} → {{key}}.",
+    "lastBuild": "Последняя сборка",
+    "succeeded": "Собрано {{when}}",
+    "failed": "Последняя сборка завершилась ошибкой (код выхода {{code}})",
+    "failedNoCode": "Последняя сборка завершилась ошибкой",
+    "showOutput": "Показать вывод",
+    "noBuildYet": "С момента запуска панели сборок не было.",
+    "staticCopy": "{{command}} также сохраняет эту панель как страницу, которую можно открыть или передать: {{path}}."
+  },
+  "notes": {
+    "count_one": "{{count}} заметка",
+    "count_few": "{{count}} заметки",
+    "count_many": "{{count}} заметок",
+    "count_other": "{{count}} заметки",
+    "referenceCount_one": "{{count}} справочный файл",
+    "referenceCount_few": "{{count}} справочных файла",
+    "referenceCount_many": "{{count}} справочных файлов",
+    "referenceCount_other": "{{count}} справочного файла",
+    "filterLabel": "Фильтр заметок",
+    "filterPlaceholder": "Фильтр по названию или файлу",
+    "noMatch": "Нет подходящих заметок.",
+    "selected": "Выбранная заметка",
+    "reference": "Справочные материалы",
+    "referenceHint": "Файлы из {{folder}} только перечислены, здесь они не открываются.",
+    "empty": "Заметок пока нет.",
+    "emptyHint": "Заметки хранятся в {{folder}}."
+  },
   "section": {
     "dedication": "Посвящение",
     "epigraph": "Эпиграф",

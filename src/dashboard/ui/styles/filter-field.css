@@ -1,0 +1,39 @@
+/* The field that filters a long list, and how many rows it shows. */
+
+.entry-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-5);
+}
+
+.entry-filter__field {
+    flex: 1 1 220px;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.entry-filter__icon {
+    position: absolute;
+    inset-inline-start: var(--space-4);
+    color: var(--color-text-muted);
+    pointer-events: none;
+}
+
+.entry-filter__input {
+    inline-size: 100%;
+    min-height: var(--control-height);
+    padding-block: 0;
+    padding-inline: calc(var(--space-4) + 16px + var(--space-3)) var(--space-4);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-medium);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font: inherit;
+}
+
+.entry-filter__showing {
+    font-size: 12px;
+    color: var(--color-text-muted);
+}

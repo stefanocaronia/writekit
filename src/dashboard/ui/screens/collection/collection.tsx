@@ -1,6 +1,6 @@
 import { useState } from "preact/hooks";
 import type { Collection, ProjectSnapshot } from "../../data/index.ts";
-import { Card, IconChip, ScreenHeader } from "../../components/index.ts";
+import { EmptyState, ScreenHeader } from "../../components/index.ts";
 import { collectionLabel } from "../../format/index.ts";
 import { useTranslator } from "../../i18n/index.ts";
 import { entryName, type EntryInCollection } from "../../navigation/index.ts";
@@ -78,10 +78,10 @@ function EmptyCollection({ collection }: { collection: Collection })
     const { translate, translateParts } = useTranslator();
 
     return (
-        <Card className="collection__empty">
-            <IconChip icon={collection.icon ?? "collection"} size="large" />
-            <p class="collection__empty-title">{translate("collections.emptyTitle")}</p>
-            <p class="card__quiet">{translateParts("collections.emptyHint", { folder: <code class="code">{`${collection.folder}/`}</code> })}</p>
-        </Card>
+        <EmptyState
+            icon={collection.icon ?? "collection"}
+            title={translate("collections.emptyTitle")}
+            hint={translateParts("collections.emptyHint", { folder: <code class="code">{`${collection.folder}/`}</code> })}
+        />
     );
 }
