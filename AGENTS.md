@@ -6,8 +6,8 @@ The code follows Stefano's shared guidelines in `F:\sviluppo\shared\coding`: `RE
 - **Plugins**: [PLUGINS.md](PLUGINS.md) is the contract for type, format and preset plugins; change it in the same change as the API.
 - **Layers**: `support` ← `project` ← `formats` ← `check`, `snapshot` ← `dashboard` ← `commands`. A lower layer never imports a higher one; the dashboard UI (`src/dashboard/ui`) imports only the snapshot's types.
 - **Core stays type-agnostic**: no `config.type === "…"` in the core. Type-specific behaviour lives in `src/types/<type>/type.yaml` (data) or in a `TypePlugin` hook.
-- **Released software**: `main` is what the next npm release ships. Every fix gets a test; `npm run build` and `npm test` must pass.
-- **Release**: bump `version` in `package.json` (the CLI reads it from there), commit, tag `vX.Y.Z` and push the tag. The `Publish to npm` workflow builds, tests and publishes with npm's Trusted Publisher, no token.
+- **Released software**: `main` is what the next npm release ships. Every fix gets a test; `npm run build` and `npm test` must pass. CI runs them on Linux, Windows and macOS for every push and pull request to `main`; Dependabot proposes dependency updates weekly.
+- **Release**: bump `version` in `package.json` (the CLI reads it from there), commit, tag `vX.Y.Z` and push the tag. The `Publish to npm` workflow checks that the tag equals the version, builds, tests and publishes with npm's Trusted Publisher, no token. Each release gets its notes on GitHub (`gh release create vX.Y.Z --verify-tag`), written for who uses writekit: what is new, what changed, how to update; never the list of commits.
 - **Issues**: labels are by kind (`bug`, `enhancement`, `question`…), status (`needs info`, `confirmed`, `regression`, `breaking`), `format: *`, `type: *` and `area: *`. Questions go to Discussions.
 - **Local git**: the checkout on F: needs `git -c safe.directory=F:/sviluppo/npm/write-kit` (or a global `safe.directory` entry).
 

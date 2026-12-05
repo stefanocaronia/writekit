@@ -1,5 +1,6 @@
 name: Publish to npm
 
+# A tag v<version>, equal to package.json's version, publishes that version. Nothing else does.
 on:
   push:
     tags:
@@ -13,18 +14,27 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
           registry-url: https://registry.npmjs.org
 
-      # Trusted publishing needs npm 11.5.1 or later; Node 22 ships npm 10.
+      # Trusted publishing needs npm 11.5.1 or later, newer than some of Node 24's own.
       - run: npm install -g npm@11
+
+      - name: Check the tag against package.json
+        run: |
+          version=$(node -p "require('./package.json').version")
+          if [ "${GITHUB_REF_NAME}" != "v${version}" ]; then
+            echo "The tag ${GITHUB_REF_NAME} does not match package.json's version ${version}: tag v${version}, or change the version first."
+            exit 1
+          fi
 
       - run: npm ci
       - run: npm run build
       - run: npm test
-      # npm's Trusted Publisher for this workflow: no token, the job's OIDC identity publishes, with provenance.
+
+      # npm's Trusted Publisher for this workflow and its release environment: no token, the job's OIDC identity publishes, with provenance.
       - run: npm publish --provenance --access public

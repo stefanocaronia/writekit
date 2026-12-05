@@ -11,7 +11,7 @@ writekit is a TypeScript CLI (`wk`, `writekit`) and a Node API, compiled from `s
 | `scripts/` | `build.mjs` (the build, see above) and maintainer tools: `preflight-layout.mjs` checks PDF/DOCX page size, margins and headers against the print presets; `layout-review.mjs` renders pages for a visual review. |
 | `docs/` | Docs for users and contributors: `examples.md` (publishing recipes), `dashboard-translations.md` (how to translate the dashboard), this file. |
 | `assets/` | Images used by the README. |
-| `.github/` | CI and npm publish workflows, issue and discussion templates. |
+| `.github/` | CI and npm publish workflows, Dependabot's configuration, issue and discussion templates. |
 | `PLUGINS.md` | The plugin API, shipped in the npm package. |
 | `sandbox/`, `tmp/`, `dist/` | Generated, gitignored. |
 
