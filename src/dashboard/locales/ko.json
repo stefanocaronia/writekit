@@ -1,0 +1,516 @@
+{
+  "common": {
+    "untitledProject": "제목 없는 프로젝트",
+    "language": "언어",
+    "live": "실시간 · {{time}} 업데이트",
+    "snapshot": "스냅샷 · {{date}}",
+    "disconnected": "대시보드가 더 이상 실행되고 있지 않습니다. 프로젝트 폴더에서 {{command}} 명령을 실행하면 다시 열립니다.",
+    "notFound": "찾을 수 없음",
+    "wordDelta_other": "{{delta}}단어",
+    "readingMinutes": "{{minutes}}분",
+    "readingHours": "{{hours}}시간",
+    "readingHoursMinutes": "{{hours}}시간 {{minutes}}분",
+    "summary": "요약",
+    "words_other": "{{count}}단어",
+    "chapters_other": "{{count}}장",
+    "events_other": "사건 {{count}}개",
+    "edited": "{{when}} 수정",
+    "chapterNumber": "{{number}}장",
+    "chapterChip": "{{number}}장 · {{title}}",
+    "chapterChipUntitled": "{{number}}장",
+    "notWrittenYet": "아직 쓰지 않음",
+    "nothingWritten": "아직 쓴 내용이 없습니다.",
+    "needsAttention": "확인 필요",
+    "seeInProblems": "문제에서 보기",
+    "kilobytes": "{{size}} KB",
+    "megabytes": "{{size}} MB",
+    "openInEditor": "편집기에서 열기",
+    "openInEditorFile": "편집기에서 {{file}} 열기"
+  },
+  "level": {
+    "error": "오류",
+    "warning": "경고"
+  },
+  "navigation": {
+    "label": "프로젝트",
+    "groups": {
+      "project": "프로젝트",
+      "world": "세계관",
+      "quality": "품질",
+      "output": "출력"
+    },
+    "overview": "개요",
+    "plan": "계획",
+    "book": "책",
+    "manuscript": "원고",
+    "outline": "아웃라인",
+    "timeline": "타임라인",
+    "notes": "메모",
+    "problems": "문제",
+    "statistics": "통계",
+    "translations": "번역",
+    "builds": "빌드"
+  },
+  "projectType": {
+    "novel": "소설",
+    "essay": "에세이",
+    "paper": "논문",
+    "collection": "작품집"
+  },
+  "collection": {
+    "characters": "등장인물",
+    "world": "장소",
+    "arguments": "논점",
+    "concepts": "개념",
+    "contributors": "기여자"
+  },
+  "collectionUnit": {
+    "characters_other": "명의 등장인물",
+    "world_other": "곳의 장소",
+    "arguments_other": "개의 논점",
+    "concepts_other": "개의 개념",
+    "contributors_other": "명의 기여자"
+  },
+  "area": {
+    "structure": "구조",
+    "syntax": "구문",
+    "config": "설정",
+    "frontmatter": "프런트매터",
+    "references": "참조",
+    "timeline": "타임라인",
+    "drafts": "초안",
+    "text": "텍스트",
+    "plugins": "플러그인",
+    "other": "기타"
+  },
+  "overview": {
+    "theme": "테마 {{theme}}",
+    "preset": "프리셋 {{preset}}",
+    "by": "저자: {{authors}}",
+    "buildAll": "모두 빌드",
+    "building": "빌드 중…",
+    "openPreview": "미리보기 열기",
+    "keyFigures": "주요 지표",
+    "words": {
+      "label": "단어 수",
+      "readingTime": "읽는 시간 {{time}}",
+      "unavailable": "통계를 사용할 수 없음"
+    },
+    "chapters": {
+      "label": "작성한 장",
+      "ofOutlined_other": "/ 아웃라인 {{count}}장",
+      "unit_other": "장"
+    },
+    "drafts": {
+      "label": "초안 추적",
+      "notUsed": "사용 안 함",
+      "noDraftNumbers": "초안 번호가 있는 장이 없음",
+      "ofChapters_other": "/ 전체 {{count}}장",
+      "latest": "최신 초안 {{draft}}",
+      "average": "평균 {{average}}"
+    },
+    "world": {
+      "label": "세계관",
+      "entries": "{{count}}{{collection}}",
+      "timelineEvents_other": "타임라인 사건 {{count}}개"
+    },
+    "problems": {
+      "none": "문제 없음",
+      "nothingFound": "wk check에서 고칠 것을 찾지 못했습니다",
+      "errors_other": "개 오류",
+      "warnings_other": "경고 {{count}}개 · 모두 보기",
+      "viewAll": "모두 보기({{count}})",
+      "nothingToFix": "고칠 것이 없습니다"
+    },
+    "chart": {
+      "title": "장 길이",
+      "empty": "아직 장이 없습니다",
+      "average": "평균 {{words}}",
+      "draft": "초안 {{draft}}",
+      "draftRange": "초안 {{from}}–{{to}}",
+      "notTracked": "추적 안 함",
+      "description": "장별 단어 수, {{first}}장부터 {{last}}장까지. 가장 긴 장은 {{longest}}장({{longestWords}}단어), 가장 짧은 장은 {{shortest}}장({{shortestWords}}단어). 평균 {{average}}단어.",
+      "wellBalanced": "균형 잡힘",
+      "somewhatUneven": "다소 고르지 않음",
+      "veryUneven": "매우 고르지 않음",
+      "balance": "{{verdict}} — 편차 {{variation}}.",
+      "longest_other": "{{chapter}}장이 가장 깁니다({{count}}단어)."
+    },
+    "changes": {
+      "title": "마지막 빌드 이후",
+      "noBuild": "아직 빌드하지 않음",
+      "nothingChanged": "마지막 빌드 이후 변경 사항 없음",
+      "added": "추가됨",
+      "removed": "삭제됨",
+      "modified": "수정됨",
+      "more_other": "외 {{count}}개",
+      "comparedWith": "{{date}} 빌드와 비교"
+    },
+    "mostPresent": {
+      "title": "가장 많이 등장 · {{collection}}",
+      "chapters": "{{count}}장"
+    },
+    "output": {
+      "title": "출력",
+      "nothingBuilt": "아직 빌드한 것이 없습니다 — {{command}} 실행",
+      "upToDate": "최신",
+      "outOfDate": "오래됨",
+      "behind_other": "{{count}}장 뒤처짐"
+    }
+  },
+  "problems": {
+    "kicker": "품질 · wk check · 마지막 실행 {{when}}",
+    "copy": "텍스트로 복사",
+    "copied": "복사됨",
+    "copyFailed": "복사 실패",
+    "checkAgain": "다시 검사",
+    "issues": "문제 목록",
+    "showing": "{{total}}개 중 {{shown}}개 표시",
+    "noMatch": "이 필터에 맞는 항목이 없습니다.",
+    "summary": "요약",
+    "errors": "오류",
+    "errorsNote": "정상적인 빌드를 막음",
+    "warnings": "경고",
+    "warningsNote": "빌드는 계속 진행됨",
+    "filesAffected": "영향받는 파일",
+    "filesNote": "문제가 하나 이상 있음",
+    "filesClean": "모든 파일이 정상",
+    "cleanAreas": "문제 없는 영역",
+    "ofAreas": "/ {{total}}",
+    "areasReporting_other": "{{count}}개 영역에 문제 있음",
+    "allClean": "모든 영역이 정상",
+    "all": "전체",
+    "filterByLevel": "수준별 필터",
+    "filterByArea": "영역별 필터",
+    "byArea": "영역별",
+    "byAreaDescription": "영역별 문제: {{list}}.",
+    "areaIssues_other": "{{area}} 문제 {{count}}개",
+    "everyAreaReports": "모든 영역에서 문제가 보고되었습니다.",
+    "footnote": "경고는 빌드를 막지 않지만 오류는 막습니다.",
+    "noProblems": "문제가 없습니다. {{command}}에서 고칠 것을 찾지 못했습니다.",
+    "run": "{{command}} 실행",
+    "theFile": "해당 파일",
+    "theField": "해당 필드"
+  },
+  "placeholder": {
+    "later": "이 화면은 대시보드의 이후 버전에서 제공됩니다.",
+    "noSuchScreen": "이 프로젝트에는 해당 화면이 없습니다."
+  },
+  "hints": {
+    "structure": {
+      "file": {
+        "missing": "프로젝트 폴더에 {{file}} 파일을 만드세요. 이 프로젝트 유형에 필요합니다."
+      },
+      "directory": {
+        "missing": "프로젝트 폴더에 {{folder}} 폴더를 만드세요. 이 프로젝트 유형은 그곳에 파일을 보관합니다."
+      },
+      "naming": {
+        "manuscript": "장 파일 이름은 NN-slug.md 형식입니다. 번호를 다시 매기면 순서대로 이름이 바뀝니다.",
+        "outline": "아웃라인 파일 이름은 NN.md 형식입니다. 번호를 다시 매기면 순서대로 이름이 바뀝니다."
+      }
+    },
+    "syntax": {
+      "yaml": {
+        "invalid": "{{line}}행의 YAML을 고치세요. 제대로 읽힐 때까지 {{file}} 파일은 무시됩니다.",
+        "invalidNoLine": "YAML을 고치세요. 제대로 읽힐 때까지 {{file}} 파일은 무시됩니다."
+      }
+    },
+    "frontmatter": {
+      "missing": "파일 맨 위, 두 개의 --- 줄 사이에 프런트매터 블록을 추가하세요.",
+      "field": {
+        "missing": "프런트매터에 {{field}} 필드를 추가하세요.",
+        "unknown": "{{field}} 필드를 확인하세요. 오타이거나 이 프로젝트 유형에서 알 수 없는 필드입니다."
+      }
+    },
+    "references": {
+      "missing": "항목을 추가하거나 기존 항목의 정확한 이름을 사용하세요.",
+      "contributor": {
+        "no-sheet": "contributors/에 이 기여자의 시트를 config.yaml과 같은 이름으로 추가하세요."
+      }
+    },
+    "drafts": {
+      "missing": "프런트매터에 draft: 1을 추가하세요.",
+      "invalid": "draft를 정수로 설정하세요. 첫 초안은 1, 두 번째는 2와 같은 식입니다."
+    },
+    "timeline": {
+      "chapter": {
+        "missing": "이 사건은 아직 쓰지 않은 장을 가리킵니다. 그대로 두거나 다른 장을 가리키게 하세요."
+      },
+      "order": "의도한 것이라면 괜찮습니다. config.yaml에서 type_options.timeline.allow_non_linear: true를 설정하세요."
+    },
+    "config": {
+      "theme": {
+        "unknown": "config.yaml의 theme을 사용 가능한 테마 중 하나로 설정하세요."
+      },
+      "format": {
+        "unknown": "사용 가능한 형식 중 하나를 쓰거나, 이 형식을 추가하는 플러그인을 설치하세요."
+      },
+      "preset": {
+        "unknown": "config.yaml의 print_preset을 사용 가능한 프리셋 중 하나로 설정하세요."
+      }
+    }
+  },
+  "plan": {
+    "documentCount_other": "계획 문서 {{count}}개",
+    "attention_other": "{{count}}개 확인 필요",
+    "documents": "문서",
+    "chapterOutline": "장 아웃라인",
+    "acts_other": "{{count}}막",
+    "missing": "없음",
+    "cannotBeRead": "읽을 수 없음",
+    "dependsOnType": "프로젝트에 어떤 문서가 있는지는 유형에 따라 다릅니다.",
+    "sample": "아직 writekit이 만든 예시 텍스트입니다.",
+    "act": "{{number}}막",
+    "empty": "이 프로젝트에는 계획 문서가 없습니다."
+  },
+  "outline": {
+    "outlined": "아웃라인",
+    "written": "작성함",
+    "toWrite": "작성 예정",
+    "progress": "진행 상황",
+    "progressCount": "{{total}}장 중 {{written}}장 작성",
+    "progressDescription": "아웃라인에서 작성한 장: {{total}}장 중 {{written}}장.",
+    "chapters": "장",
+    "columns": {
+      "number": "#",
+      "title": "제목",
+      "pov": "시점",
+      "characters": "등장인물",
+      "location": "장소",
+      "state": "상태"
+    },
+    "writtenWords": "작성함 · {{words}}",
+    "charactersLabel": "등장인물: {{names}}",
+    "selectedChapter": "선택한 장",
+    "whatHappens": "줄거리",
+    "writtenDraft_other": "작성함 — {{count}}단어, 초안 {{draft}}",
+    "writtenUntracked_other": "작성함 — {{count}}단어, 초안 추적 안 함",
+    "povAgrees": "아웃라인과 원고의 시점이 같습니다",
+    "povDiffers": "시점이 다릅니다: 아웃라인 {{outline}}, 원고 {{manuscript}}",
+    "empty": "아직 아웃라인에 장이 없습니다."
+  },
+  "timeline": {
+    "events": "사건",
+    "linked": "장과 연결됨",
+    "needAttention": "확인 필요",
+    "noChapter": "아직 장 없음",
+    "chart": {
+      "title": "연대순과 장 순서",
+      "chapterAxis": "장 ↑",
+      "timeAxis": "시간 →",
+      "description": "장과 연결된 사건: {{events}}개, 가로는 시간 순서, 세로는 장 번호입니다. 순서가 어긋남: {{outOfStep}}개.",
+      "tooFew": "이 차트를 보려면 사건을 최소 세 개 장과 연결하세요.",
+      "explanation": "이야기가 순서대로 전개되면 점이 왼쪽에서 오른쪽으로 올라갑니다. 순서가 어긋난 점은 실제보다 앞서거나 늦게 서술된 사건입니다."
+    },
+    "allowNonLinear": "의도한 회상 장면은 {{file}}에서 {{setting}}으로 허용할 수 있습니다.",
+    "empty": "아직 사건이 없습니다.",
+    "emptyHint": "사건은 {{file}}에 적습니다."
+  },
+  "manuscript": {
+    "chapters": "장",
+    "frontMatter": "앞부분",
+    "backMatter": "뒷부분",
+    "part": "{{number}}부 · {{title}}",
+    "partUntitled": "{{number}}부",
+    "issues_other": "문제 {{count}}개",
+    "empty": "아직 장이 없습니다.",
+    "preview": "미리보기",
+    "views": "형식",
+    "book": "책",
+    "bookFrame": "책 미리보기",
+    "fileFrame": "{{file}} 미리보기",
+    "updated": "{{time}} 업데이트",
+    "noHtml": "여기서 읽으려면 책을 HTML로 빌드하세요.",
+    "staleChapters_other": "마지막 빌드입니다 — 그 뒤로 {{count}}개 장이 바뀌었습니다.",
+    "staleBook": "마지막 빌드입니다 — 그 뒤로 책이 바뀌었습니다.",
+    "built": "{{when}} 빌드",
+    "openFile": "파일 열기",
+    "words": "단어 수",
+    "readingTime": "읽는 시간",
+    "checks": "검사",
+    "noProblems": "이 장에는 문제가 없습니다",
+    "longer_other": "평균 {{count}}단어보다 {{percent}} 깁니다",
+    "shorter_other": "평균 {{count}}단어보다 {{percent}} 짧습니다",
+    "openInOutline": "아웃라인에서 열기",
+    "noOutlineEntry": "이 장은 아웃라인에 없습니다."
+  },
+  "collections": {
+    "entries_other": "항목 {{count}}개",
+    "order": "정렬",
+    "byPresence": "많이 등장한 순",
+    "byName": "이름순",
+    "filterLabel": "항목 필터",
+    "filterPlaceholder": "이름으로 필터",
+    "showing": "{{total}}개 중 {{shown}}개 표시",
+    "noMatch": "일치하는 항목이 없습니다.",
+    "chaptersAxis": "{{first}}장 → {{last}}장",
+    "appearsInChapters": "등장하는 장: {{ranges}}",
+    "appearsNowhere": "어느 장에도 등장하지 않음",
+    "chapterRange": "{{from}}–{{to}}",
+    "chapterCount_other": "{{count}}장",
+    "emptyTitle": "아직 아무것도 없습니다.",
+    "emptyHint": "항목은 {{folder}}에 있습니다.",
+    "selected": "선택한 항목",
+    "appearsIn": "등장",
+    "ofChapters_other": "전체 {{count}}장 중 {{present}}장",
+    "relationships": "관계",
+    "graphLabel": "{{name}}의 관계",
+    "moreNeighbours_other": "외 {{count}}개",
+    "reference": "{{relation}} → {{name}}",
+    "notFoundIn": "{{folders}}에서 찾을 수 없음",
+    "notFound": "찾을 수 없음",
+    "referencedBy": "참조하는 항목",
+    "sheet": "자료 카드",
+    "emptySection": "비어 있음"
+  },
+  "statistics": {
+    "unavailable": "프로젝트를 읽을 수 없는 동안에는 통계를 볼 수 없습니다.",
+    "tiles": {
+      "words": "단어 수",
+      "readingTime": "읽는 시간",
+      "chapters": "장",
+      "average": "장 평균",
+      "balance": "균형"
+    },
+    "variation": "편차 {{percent}}",
+    "parts": {
+      "title": "부별 단어 수",
+      "noPart": "부 없음",
+      "matter_other": "앞부분과 뒷부분: {{count}}단어"
+    },
+    "drafts": {
+      "title": "초안"
+    },
+    "frequent": {
+      "title": "가장 많이 쓴 단어",
+      "note": "흔한 단어는 제외했습니다."
+    },
+    "extremes": {
+      "title": "가장 긴 장과 짧은 장",
+      "longest": "가장 긴 장",
+      "shortest": "가장 짧은 장",
+      "above": "평균보다 {{percent}} 김",
+      "below": "평균보다 {{percent}} 짧음",
+      "atAverage": "평균 수준"
+    },
+    "holdings": {
+      "title": "프로젝트에 담긴 것"
+    }
+  },
+  "builds": {
+    "count_other": "출력 {{count}}개",
+    "nothingYet": "아직 빌드한 것이 없습니다",
+    "outputs": "출력",
+    "open": "열기",
+    "openFile": "{{file}} 열기",
+    "formats": "설정된 형식",
+    "formatBuilt": "{{format}} · 빌드됨",
+    "formatNotBuilt": "{{format}} · 아직 빌드 안 됨",
+    "noFormats": "설정된 형식이 없습니다.",
+    "formatsHint": "{{command}} 명령이 이 형식들을 만듭니다. {{file}} → {{key}}에서 바꿀 수 있습니다.",
+    "lastBuild": "마지막 빌드",
+    "succeeded": "{{when}} 빌드됨",
+    "failed": "마지막 빌드가 실패했습니다(종료 코드 {{code}})",
+    "failedNoCode": "마지막 빌드가 실패했습니다",
+    "showOutput": "출력 보기",
+    "noBuildYet": "대시보드를 시작한 뒤로 실행된 빌드가 없습니다.",
+    "staticCopy": "{{command}} 명령은 이 대시보드를 열거나 공유할 수 있는 페이지로도 씁니다: {{path}}."
+  },
+  "notes": {
+    "count_other": "메모 {{count}}개",
+    "referenceCount_other": "참고 파일 {{count}}개",
+    "filterLabel": "메모 필터",
+    "filterPlaceholder": "제목이나 파일로 필터",
+    "noMatch": "일치하는 메모가 없습니다.",
+    "selected": "선택한 메모",
+    "reference": "참고 자료",
+    "referenceHint": "{{folder}}의 파일은 목록만 보여 주고 여기서 열지 않습니다.",
+    "empty": "아직 메모가 없습니다.",
+    "emptyHint": "메모는 {{folder}}에 있습니다."
+  },
+  "book": {
+    "unavailable": "config.yaml을 읽을 수 없는 동안에는 책의 세부 정보를 볼 수 없습니다.",
+    "details": "세부 정보",
+    "typography": "타이포그래피",
+    "typographyHint": "프로젝트 유형의 기본값을 {{file}} → {{key}}에서 바꾼 값입니다.",
+    "printLayout": "인쇄 레이아웃",
+    "noPreset": "인쇄 프리셋을 확인할 수 없습니다.",
+    "overrides": "{{file}}의 재정의",
+    "printPresetHint": "{{file}}의 {{key}}로 설정합니다.",
+    "options": "옵션",
+    "cover": "표지",
+    "coverAlt": "{{title}} 표지",
+    "noCover": "표지 이미지가 없습니다. {{file}}에서 {{key}}를 설정하세요.",
+    "themeAndFormats": "테마와 형식",
+    "theme": "테마",
+    "formats": "형식",
+    "extensions": "확장",
+    "kinds": {
+      "type": "유형",
+      "format": "형식",
+      "preset": "프리셋",
+      "theme": "테마"
+    },
+    "builtIn": "기본 제공 ({{count}})",
+    "inUse": "사용 중",
+    "extensionsHint": "확장은 프로젝트 자체 폴더나 npm 패키지에서 옵니다.",
+    "source": {
+      "builtin": "기본 제공",
+      "project": "이 프로젝트",
+      "package": "npm 패키지"
+    }
+  },
+  "translations": {
+    "languages_other": "{{count}}개 언어",
+    "translationOf": "{{project}}의 번역",
+    "isTranslation": "이 프로젝트는 번역본입니다",
+    "sourceProject": "원본 프로젝트",
+    "sourceLanguage": "원본 언어",
+    "targetLanguage": "대상 언어",
+    "followFromSource": "모든 번역을 확인하려면 원본 프로젝트의 대시보드를 여세요.",
+    "choose": "번역 선택",
+    "ofTotal": "{{total}}개 중 {{done}}개",
+    "status": {
+      "translated": "번역됨",
+      "outdated": "오래됨",
+      "untranslated": "번역 안 됨",
+      "missingSource": "원본 없음"
+    },
+    "glossary": "용어집",
+    "glossaryTerms_other": "{{count}}개 용어 중 {{done}}개",
+    "noGlossary": "용어집 없음",
+    "files": "파일",
+    "noFiles": "아직 장 파일이 없습니다.",
+    "all": "전체",
+    "filterByState": "상태별 필터",
+    "showing": "{{total}}개 중 {{shown}}개 표시",
+    "commands": "{{folder}}에서 {{commands}}을(를) 실행하세요.",
+    "empty": "아직 번역이 없습니다.",
+    "emptyHint": "{{command}}로 {{folder}}에 번역을 만들 수 있습니다."
+  },
+  "section": {
+    "dedication": "헌사",
+    "epigraph": "제사",
+    "preface": "서문",
+    "foreword": "추천사",
+    "prologue": "프롤로그",
+    "epilogue": "에필로그",
+    "afterword": "후기",
+    "appendix": "부록",
+    "author_note": "저자의 말"
+  },
+  "document": {
+    "synopsis": "시놉시스",
+    "backcover": "뒤표지",
+    "thesis": "논지",
+    "abstract": "초록",
+    "outline": {
+      "plot": "플롯",
+      "contents": "목차",
+      "structure": "구조"
+    },
+    "style": "문체",
+    "timeline": "타임라인",
+    "bibliography": "참고 문헌"
+  }
+}

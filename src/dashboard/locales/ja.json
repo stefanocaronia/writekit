@@ -1,0 +1,516 @@
+{
+  "common": {
+    "untitledProject": "無題のプロジェクト",
+    "language": "言語",
+    "live": "ライブ · {{time}} に更新",
+    "snapshot": "スナップショット · {{date}}",
+    "disconnected": "ダッシュボードは停止しています。プロジェクトフォルダーで {{command}} を実行すると再開します。",
+    "notFound": "見つかりません",
+    "wordDelta_other": "{{delta}} 語",
+    "readingMinutes": "{{minutes}} 分",
+    "readingHours": "{{hours}} 時間",
+    "readingHoursMinutes": "{{hours}} 時間 {{minutes}} 分",
+    "summary": "概要",
+    "words_other": "{{count}} 語",
+    "chapters_other": "{{count}} 章",
+    "events_other": "{{count}} 件の出来事",
+    "edited": "{{when}}に編集",
+    "chapterNumber": "第{{number}}章",
+    "chapterChip": "第{{number}}章 · {{title}}",
+    "chapterChipUntitled": "第{{number}}章",
+    "notWrittenYet": "未執筆",
+    "nothingWritten": "まだ何も書かれていません。",
+    "needsAttention": "要確認",
+    "seeInProblems": "「問題」で見る",
+    "kilobytes": "{{size}} KB",
+    "megabytes": "{{size}} MB",
+    "openInEditor": "エディターで開く",
+    "openInEditorFile": "{{file}} をエディターで開く"
+  },
+  "level": {
+    "error": "エラー",
+    "warning": "警告"
+  },
+  "navigation": {
+    "label": "プロジェクト",
+    "groups": {
+      "project": "プロジェクト",
+      "world": "世界観",
+      "quality": "品質",
+      "output": "出力"
+    },
+    "overview": "概要",
+    "plan": "構想",
+    "book": "本",
+    "manuscript": "原稿",
+    "outline": "プロット",
+    "timeline": "タイムライン",
+    "notes": "メモ",
+    "problems": "問題",
+    "statistics": "統計",
+    "translations": "翻訳",
+    "builds": "ビルド"
+  },
+  "projectType": {
+    "novel": "小説",
+    "essay": "エッセイ",
+    "paper": "論文",
+    "collection": "作品集"
+  },
+  "collection": {
+    "characters": "登場人物",
+    "world": "場所",
+    "arguments": "論点",
+    "concepts": "概念",
+    "contributors": "寄稿者"
+  },
+  "collectionUnit": {
+    "characters_other": "人の登場人物",
+    "world_other": "か所",
+    "arguments_other": "件の論点",
+    "concepts_other": "件の概念",
+    "contributors_other": "人の寄稿者"
+  },
+  "area": {
+    "structure": "構成",
+    "syntax": "構文",
+    "config": "設定",
+    "frontmatter": "フロントマター",
+    "references": "参照",
+    "timeline": "タイムライン",
+    "drafts": "稿",
+    "text": "テキスト",
+    "plugins": "プラグイン",
+    "other": "その他"
+  },
+  "overview": {
+    "theme": "テーマ {{theme}}",
+    "preset": "プリセット {{preset}}",
+    "by": "著者: {{authors}}",
+    "buildAll": "すべてビルド",
+    "building": "ビルド中…",
+    "openPreview": "プレビューを開く",
+    "keyFigures": "主な数値",
+    "words": {
+      "label": "語数",
+      "readingTime": "読了時間 {{time}}",
+      "unavailable": "統計を取得できません"
+    },
+    "chapters": {
+      "label": "執筆済みの章",
+      "ofOutlined_other": "/ プロット {{count}} 章",
+      "unit_other": "章"
+    },
+    "drafts": {
+      "label": "稿の管理",
+      "notUsed": "未使用",
+      "noDraftNumbers": "稿番号のある章はありません",
+      "ofChapters_other": "/ 全 {{count}} 章",
+      "latest": "最新は第{{draft}}稿",
+      "average": "平均 {{average}}"
+    },
+    "world": {
+      "label": "世界観",
+      "entries": "{{count}} {{collection}}",
+      "timelineEvents_other": "タイムラインの出来事 {{count}} 件"
+    },
+    "problems": {
+      "none": "問題なし",
+      "nothingFound": "wk check で修正が必要な点は見つかりませんでした",
+      "errors_other": "件のエラー",
+      "warnings_other": "警告 {{count}} 件 · すべて表示",
+      "viewAll": "すべて表示（{{count}}）",
+      "nothingToFix": "修正が必要な点はありません"
+    },
+    "chart": {
+      "title": "章の長さ",
+      "empty": "まだ章がありません",
+      "average": "平均 {{words}}",
+      "draft": "第{{draft}}稿",
+      "draftRange": "第{{from}}–{{to}}稿",
+      "notTracked": "稿番号なし",
+      "description": "章ごとの語数（第{{first}}章〜第{{last}}章）。最長は第{{longest}}章で {{longestWords}} 語、最短は第{{shortest}}章で {{shortestWords}} 語。平均 {{average}} 語。",
+      "wellBalanced": "バランス良好",
+      "somewhatUneven": "ややばらつきあり",
+      "veryUneven": "ばらつきが大きい",
+      "balance": "{{verdict}} — ばらつき {{variation}}。",
+      "longest_other": "最長は第{{chapter}}章です（{{count}} 語）。"
+    },
+    "changes": {
+      "title": "前回のビルド以降",
+      "noBuild": "まだビルドしていません",
+      "nothingChanged": "前回のビルドから変更はありません",
+      "added": "追加",
+      "removed": "削除",
+      "modified": "変更",
+      "more_other": "ほか {{count}} 件",
+      "comparedWith": "{{date}} のビルドとの比較"
+    },
+    "mostPresent": {
+      "title": "登場が多い順 · {{collection}}",
+      "chapters": "{{count}}章"
+    },
+    "output": {
+      "title": "出力",
+      "nothingBuilt": "まだ何もビルドしていません — {{command}} を実行",
+      "upToDate": "最新",
+      "outOfDate": "古い",
+      "behind_other": "{{count}}章遅れ"
+    }
+  },
+  "problems": {
+    "kicker": "品質 · wk check · 最終実行 {{when}}",
+    "copy": "テキストとしてコピー",
+    "copied": "コピーしました",
+    "copyFailed": "コピーできませんでした",
+    "checkAgain": "再チェック",
+    "issues": "問題",
+    "showing": "{{total}} 件中 {{shown}} 件を表示",
+    "noMatch": "この条件に一致する問題はありません。",
+    "summary": "概要",
+    "errors": "エラー",
+    "errorsNote": "正常なビルドを妨げます",
+    "warnings": "警告",
+    "warningsNote": "ビルドは実行できます",
+    "filesAffected": "影響のあるファイル",
+    "filesNote": "問題が 1 件以上あるファイル",
+    "filesClean": "すべてのファイルに問題なし",
+    "cleanAreas": "問題のない領域",
+    "ofAreas": "/ {{total}}",
+    "areasReporting_other": "{{count}} 領域で問題あり",
+    "allClean": "すべての領域で問題なし",
+    "all": "すべて",
+    "filterByLevel": "レベルで絞り込み",
+    "filterByArea": "領域で絞り込み",
+    "byArea": "領域別",
+    "byAreaDescription": "領域別の問題: {{list}}。",
+    "areaIssues_other": "{{area}} {{count}} 件",
+    "everyAreaReports": "すべての領域で問題が報告されています。",
+    "footnote": "警告ではビルドは止まりませんが、エラーでは止まります。",
+    "noProblems": "問題はありません。{{command}} で修正が必要な点は見つかりませんでした。",
+    "run": "{{command}} を実行",
+    "theFile": "このファイル",
+    "theField": "このフィールド"
+  },
+  "placeholder": {
+    "later": "この画面はダッシュボードの今後のバージョンで追加されます。",
+    "noSuchScreen": "このプロジェクトにはこの画面がありません。"
+  },
+  "hints": {
+    "structure": {
+      "file": {
+        "missing": "プロジェクトフォルダーに {{file}} を作成してください。このプロジェクトタイプに必要です。"
+      },
+      "directory": {
+        "missing": "プロジェクトフォルダーにフォルダー {{folder}} を作成してください。このプロジェクトタイプはそこにファイルを置きます。"
+      },
+      "naming": {
+        "manuscript": "章のファイル名は NN-slug.md の形式です。番号を振り直すと順番どおりに名前が変わります。",
+        "outline": "プロットのファイル名は NN.md の形式です。番号を振り直すと順番どおりに名前が変わります。"
+      }
+    },
+    "syntax": {
+      "yaml": {
+        "invalid": "{{line}} 行目の YAML を修正してください。正しく読み込めるまで {{file}} は無視されます。",
+        "invalidNoLine": "YAML を修正してください。正しく読み込めるまで {{file}} は無視されます。"
+      }
+    },
+    "frontmatter": {
+      "missing": "ファイルの先頭に、2 行の --- で囲んだフロントマターを追加してください。",
+      "field": {
+        "missing": "フロントマターに {{field}} を追加してください。",
+        "unknown": "{{field}} を確認してください。入力ミスか、このプロジェクトタイプにないフィールドです。"
+      }
+    },
+    "references": {
+      "missing": "項目を追加するか、既存の項目の正確な名前を使ってください。",
+      "contributor": {
+        "no-sheet": "contributors/ に、この寄稿者のシートを config.yaml と同じ名前で追加してください。"
+      }
+    },
+    "drafts": {
+      "missing": "フロントマターに draft: 1 を追加してください。",
+      "invalid": "draft には整数を指定してください。初稿は 1、第二稿は 2 のようにします。"
+    },
+    "timeline": {
+      "chapter": {
+        "missing": "この出来事はまだ書かれていない章を指しています。そのままでも、別の章を指すように変えてもかまいません。"
+      },
+      "order": "意図どおりなら問題ありません。config.yaml で type_options.timeline.allow_non_linear: true を設定してください。"
+    },
+    "config": {
+      "theme": {
+        "unknown": "config.yaml の theme を、利用できるテーマのいずれかに設定してください。"
+      },
+      "format": {
+        "unknown": "利用できる形式のいずれかを使うか、この形式を追加するプラグインをインストールしてください。"
+      },
+      "preset": {
+        "unknown": "config.yaml の print_preset を、利用できるプリセットのいずれかに設定してください。"
+      }
+    }
+  },
+  "plan": {
+    "documentCount_other": "構想ドキュメント {{count}} 件",
+    "attention_other": "{{count}} 件が要確認",
+    "documents": "ドキュメント",
+    "chapterOutline": "章のプロット",
+    "acts_other": "{{count}} 幕",
+    "missing": "見つかりません",
+    "cannotBeRead": "読み込めません",
+    "dependsOnType": "プロジェクトのドキュメントの種類はプロジェクトの種類で決まります。",
+    "sample": "まだ writekit が作成したサンプルのままです。",
+    "act": "第{{number}}幕",
+    "empty": "このプロジェクトには構想ドキュメントがありません。"
+  },
+  "outline": {
+    "outlined": "プロット済み",
+    "written": "執筆済み",
+    "toWrite": "未執筆",
+    "progress": "進捗",
+    "progressCount": "{{total}} 章中 {{written}} 章執筆済み",
+    "progressDescription": "プロットの章のうち執筆済み：{{total}} 章中 {{written}} 章。",
+    "chapters": "章",
+    "columns": {
+      "number": "#",
+      "title": "タイトル",
+      "pov": "視点",
+      "characters": "登場人物",
+      "location": "場所",
+      "state": "状態"
+    },
+    "writtenWords": "執筆済み · {{words}}",
+    "charactersLabel": "登場人物：{{names}}",
+    "selectedChapter": "選択中の章",
+    "whatHappens": "あらすじ",
+    "writtenDraft_other": "執筆済み — {{count}} 語、第{{draft}}稿",
+    "writtenUntracked_other": "執筆済み — {{count}} 語、稿番号なし",
+    "povAgrees": "プロットと原稿の視点が一致しています",
+    "povDiffers": "視点が異なります：プロットは {{outline}}、原稿は {{manuscript}}",
+    "empty": "プロットにはまだ章がありません。"
+  },
+  "timeline": {
+    "events": "出来事",
+    "linked": "章とリンク済み",
+    "needAttention": "要確認",
+    "noChapter": "章はまだありません",
+    "chart": {
+      "title": "時系列と章の順序",
+      "chapterAxis": "章 ↑",
+      "timeAxis": "時間 →",
+      "description": "章とリンクした出来事：{{events}} 件。横軸は時間の順、縦軸は章番号です。順序のずれ：{{outOfStep}} 件。",
+      "tooFew": "このグラフを見るには、少なくとも3件の出来事を章とリンクしてください。",
+      "explanation": "物語が順番どおりに語られると、点は左から右へ上がっていきます。順序のずれた点は、起きた時点より前か後に語られています。"
+    },
+    "allowNonLinear": "意図した回想は {{file}} の {{setting}} で許可できます。",
+    "empty": "出来事はまだありません。",
+    "emptyHint": "出来事は {{file}} に書きます。"
+  },
+  "manuscript": {
+    "chapters": "章",
+    "frontMatter": "前付け",
+    "backMatter": "後付け",
+    "part": "第{{number}}部 · {{title}}",
+    "partUntitled": "第{{number}}部",
+    "issues_other": "問題 {{count}} 件",
+    "empty": "まだ章がありません。",
+    "preview": "プレビュー",
+    "views": "形式",
+    "book": "本",
+    "bookFrame": "本のプレビュー",
+    "fileFrame": "{{file}} のプレビュー",
+    "updated": "{{time}} に更新",
+    "noHtml": "ここで読むには、本を HTML でビルドしてください。",
+    "staleChapters_other": "これは最後のビルドです — その後 {{count}} 章が変更されています。",
+    "staleBook": "これは最後のビルドです — その後、本が変更されています。",
+    "built": "{{when}}にビルド",
+    "openFile": "ファイルを開く",
+    "words": "語数",
+    "readingTime": "読了時間",
+    "checks": "チェック",
+    "noProblems": "この章に問題はありません",
+    "longer_other": "平均 {{count}} 語より {{percent}} 長い",
+    "shorter_other": "平均 {{count}} 語より {{percent}} 短い",
+    "openInOutline": "プロットで開く",
+    "noOutlineEntry": "この章はプロットにありません。"
+  },
+  "collections": {
+    "entries_other": "{{count}} 件",
+    "order": "並び順",
+    "byPresence": "登場が多い順",
+    "byName": "名前順",
+    "filterLabel": "項目を絞り込む",
+    "filterPlaceholder": "名前で絞り込む",
+    "showing": "{{total}} 件中 {{shown}} 件を表示",
+    "noMatch": "一致する項目はありません。",
+    "chaptersAxis": "第{{first}}章 → 第{{last}}章",
+    "appearsInChapters": "登場する章: {{ranges}}",
+    "appearsNowhere": "どの章にも登場しません",
+    "chapterRange": "{{from}}–{{to}}",
+    "chapterCount_other": "{{count}}章",
+    "emptyTitle": "まだ何もありません。",
+    "emptyHint": "項目は {{folder}} に置きます。",
+    "selected": "選択中の項目",
+    "appearsIn": "登場箇所",
+    "ofChapters_other": "全 {{count}} 章中 {{present}} 章",
+    "relationships": "関係",
+    "graphLabel": "{{name}} の関係",
+    "moreNeighbours_other": "ほか {{count}} 件",
+    "reference": "{{relation}} → {{name}}",
+    "notFoundIn": "{{folders}} に見つかりません",
+    "notFound": "見つかりません",
+    "referencedBy": "参照元",
+    "sheet": "設定資料",
+    "emptySection": "空"
+  },
+  "statistics": {
+    "unavailable": "プロジェクトを読み込めない間は統計を表示できません。",
+    "tiles": {
+      "words": "語数",
+      "readingTime": "読了時間",
+      "chapters": "章",
+      "average": "章の平均",
+      "balance": "バランス"
+    },
+    "variation": "ばらつき {{percent}}",
+    "parts": {
+      "title": "部ごとの語数",
+      "noPart": "部なし",
+      "matter_other": "前付けと後付け：{{count}} 語"
+    },
+    "drafts": {
+      "title": "稿"
+    },
+    "frequent": {
+      "title": "よく使われている語",
+      "note": "ありふれた語は除いています。"
+    },
+    "extremes": {
+      "title": "最も長い章と短い章",
+      "longest": "最も長い",
+      "shortest": "最も短い",
+      "above": "平均より {{percent}} 長い",
+      "below": "平均より {{percent}} 短い",
+      "atAverage": "平均どおり"
+    },
+    "holdings": {
+      "title": "プロジェクトの中身"
+    }
+  },
+  "builds": {
+    "count_other": "出力 {{count}} 件",
+    "nothingYet": "まだ何もビルドしていません",
+    "outputs": "出力",
+    "open": "開く",
+    "openFile": "{{file}} を開く",
+    "formats": "設定済みの形式",
+    "formatBuilt": "{{format}} · ビルド済み",
+    "formatNotBuilt": "{{format}} · 未ビルド",
+    "noFormats": "形式が設定されていません。",
+    "formatsHint": "{{command}} がこれらの形式を出力します。変更は {{file}} → {{key}} で行います。",
+    "lastBuild": "前回のビルド",
+    "succeeded": "{{when}}にビルド",
+    "failed": "前回のビルドは失敗しました（終了コード {{code}}）",
+    "failedNoCode": "前回のビルドは失敗しました",
+    "showOutput": "出力を表示",
+    "noBuildYet": "ダッシュボードの起動後、ビルドはまだ実行されていません。",
+    "staticCopy": "{{command}} はこのダッシュボードを、開いたり共有したりできるページとしても書き出します：{{path}}。"
+  },
+  "notes": {
+    "count_other": "メモ {{count}} 件",
+    "referenceCount_other": "参考ファイル {{count}} 件",
+    "filterLabel": "メモを絞り込む",
+    "filterPlaceholder": "タイトルやファイル名で絞り込む",
+    "noMatch": "一致するメモはありません。",
+    "selected": "選択中のメモ",
+    "reference": "参考資料",
+    "referenceHint": "{{folder}} のファイルは一覧に載せるだけで、ここでは開きません。",
+    "empty": "まだメモはありません。",
+    "emptyHint": "メモは {{folder}} に置きます。"
+  },
+  "book": {
+    "unavailable": "config.yaml を読み込めない間は、本の詳細を表示できません。",
+    "details": "詳細",
+    "typography": "組版",
+    "typographyHint": "プロジェクトの種類の既定値を {{file}} → {{key}} で変更しています。",
+    "printLayout": "印刷レイアウト",
+    "noPreset": "印刷プリセットを特定できませんでした。",
+    "overrides": "{{file}} での上書き",
+    "printPresetHint": "{{file}} の {{key}} で設定します。",
+    "options": "オプション",
+    "cover": "表紙",
+    "coverAlt": "『{{title}}』の表紙",
+    "noCover": "表紙画像がありません。{{file}} で {{key}} を設定してください。",
+    "themeAndFormats": "テーマと形式",
+    "theme": "テーマ",
+    "formats": "形式",
+    "extensions": "拡張機能",
+    "kinds": {
+      "type": "種類",
+      "format": "形式",
+      "preset": "プリセット",
+      "theme": "テーマ"
+    },
+    "builtIn": "組み込み（{{count}}）",
+    "inUse": "使用中",
+    "extensionsHint": "拡張機能は、プロジェクト自身のフォルダーか npm パッケージから読み込まれます。",
+    "source": {
+      "builtin": "組み込み",
+      "project": "このプロジェクト",
+      "package": "npm パッケージ"
+    }
+  },
+  "translations": {
+    "languages_other": "{{count}} 言語",
+    "translationOf": "{{project}} の翻訳",
+    "isTranslation": "このプロジェクトは翻訳です",
+    "sourceProject": "原作のプロジェクト",
+    "sourceLanguage": "原語",
+    "targetLanguage": "翻訳先の言語",
+    "followFromSource": "すべての翻訳を追うには、原作のプロジェクトのダッシュボードを開いてください。",
+    "choose": "翻訳を選択",
+    "ofTotal": "{{total}} 件中 {{done}} 件",
+    "status": {
+      "translated": "翻訳済み",
+      "outdated": "古い",
+      "untranslated": "未翻訳",
+      "missingSource": "原文なし"
+    },
+    "glossary": "用語集",
+    "glossaryTerms_other": "{{count}} 語中 {{done}} 語",
+    "noGlossary": "用語集なし",
+    "files": "ファイル",
+    "noFiles": "章のファイルはまだありません。",
+    "all": "すべて",
+    "filterByState": "状態で絞り込み",
+    "showing": "{{total}} 件中 {{shown}} 件を表示",
+    "commands": "{{folder}} で {{commands}} を実行します。",
+    "empty": "翻訳はまだありません。",
+    "emptyHint": "{{command}} で {{folder}} に作成できます。"
+  },
+  "section": {
+    "dedication": "献辞",
+    "epigraph": "題辞",
+    "preface": "序文",
+    "foreword": "推薦文",
+    "prologue": "序章",
+    "epilogue": "終章",
+    "afterword": "あとがき",
+    "appendix": "付録",
+    "author_note": "著者ノート"
+  },
+  "document": {
+    "synopsis": "あらすじ",
+    "backcover": "裏表紙",
+    "thesis": "主題",
+    "abstract": "要旨",
+    "outline": {
+      "plot": "筋書き",
+      "contents": "目次",
+      "structure": "構成"
+    },
+    "style": "文体",
+    "timeline": "タイムライン",
+    "bibliography": "参考文献"
+  }
+}

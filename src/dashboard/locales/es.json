@@ -1,0 +1,594 @@
+{
+  "common": {
+    "untitledProject": "Proyecto sin título",
+    "language": "Idioma",
+    "live": "En vivo · actualizado a las {{time}}",
+    "snapshot": "Instantánea · {{date}}",
+    "disconnected": "El panel ya no está en ejecución. Ejecuta {{command}} en la carpeta del proyecto para volver a abrirlo.",
+    "notFound": "No encontrado",
+    "wordDelta_one": "{{delta}} palabra",
+    "wordDelta_many": "{{delta}} de palabras",
+    "wordDelta_other": "{{delta}} palabras",
+    "readingMinutes": "{{minutes}} min",
+    "readingHours": "{{hours}} h",
+    "readingHoursMinutes": "{{hours}} h {{minutes}} min",
+    "summary": "Resumen",
+    "words_one": "{{count}} palabra",
+    "words_many": "{{count}} de palabras",
+    "words_other": "{{count}} palabras",
+    "chapters_one": "{{count}} capítulo",
+    "chapters_many": "{{count}} de capítulos",
+    "chapters_other": "{{count}} capítulos",
+    "events_one": "{{count}} evento",
+    "events_many": "{{count}} de eventos",
+    "events_other": "{{count}} eventos",
+    "edited": "editado {{when}}",
+    "chapterNumber": "Capítulo {{number}}",
+    "chapterChip": "Cap. {{number}} · {{title}}",
+    "chapterChipUntitled": "Cap. {{number}}",
+    "notWrittenYet": "Aún sin escribir",
+    "nothingWritten": "Aún no hay nada escrito.",
+    "needsAttention": "Por revisar",
+    "seeInProblems": "Ver en Problemas",
+    "kilobytes": "{{size}} KB",
+    "megabytes": "{{size}} MB",
+    "openInEditor": "Abrir en el editor",
+    "openInEditorFile": "Abrir {{file}} en el editor"
+  },
+  "level": {
+    "error": "ERROR",
+    "warning": "AVISO"
+  },
+  "navigation": {
+    "label": "Proyecto",
+    "groups": {
+      "project": "Proyecto",
+      "world": "Mundo",
+      "quality": "Calidad",
+      "output": "Salida"
+    },
+    "overview": "Resumen",
+    "plan": "Plan",
+    "book": "Libro",
+    "manuscript": "Manuscrito",
+    "outline": "Esquema",
+    "timeline": "Cronología",
+    "notes": "Notas",
+    "problems": "Problemas",
+    "statistics": "Estadísticas",
+    "translations": "Traducciones",
+    "builds": "Generaciones"
+  },
+  "projectType": {
+    "novel": "Novela",
+    "essay": "Ensayo",
+    "paper": "Artículo",
+    "collection": "Antología"
+  },
+  "collection": {
+    "characters": "Personajes",
+    "world": "Lugares",
+    "arguments": "Argumentos",
+    "concepts": "Conceptos",
+    "contributors": "Colaboradores"
+  },
+  "collectionUnit": {
+    "characters_one": "personaje",
+    "characters_many": "de personajes",
+    "characters_other": "personajes",
+    "world_one": "lugar",
+    "world_many": "de lugares",
+    "world_other": "lugares",
+    "arguments_one": "argumento",
+    "arguments_many": "de argumentos",
+    "arguments_other": "argumentos",
+    "concepts_one": "concepto",
+    "concepts_many": "de conceptos",
+    "concepts_other": "conceptos",
+    "contributors_one": "colaborador",
+    "contributors_many": "de colaboradores",
+    "contributors_other": "colaboradores"
+  },
+  "area": {
+    "structure": "Estructura",
+    "syntax": "Sintaxis",
+    "config": "Configuración",
+    "frontmatter": "Frontmatter",
+    "references": "Referencias",
+    "timeline": "Cronología",
+    "drafts": "Borradores",
+    "text": "Texto",
+    "plugins": "Plugins",
+    "other": "Otros"
+  },
+  "overview": {
+    "theme": "Tema {{theme}}",
+    "preset": "Preajuste {{preset}}",
+    "by": "de {{authors}}",
+    "buildAll": "Generar todo",
+    "building": "Generando…",
+    "openPreview": "Abrir vista previa",
+    "keyFigures": "Cifras clave",
+    "words": {
+      "label": "Palabras",
+      "readingTime": "{{time}} de lectura",
+      "unavailable": "Estadísticas no disponibles"
+    },
+    "chapters": {
+      "label": "Capítulos escritos",
+      "ofOutlined_one": "de {{count}} en el esquema",
+      "ofOutlined_many": "de {{count}} en el esquema",
+      "ofOutlined_other": "de {{count}} en el esquema",
+      "unit_one": "capítulo",
+      "unit_many": "de capítulos",
+      "unit_other": "capítulos"
+    },
+    "drafts": {
+      "label": "Borradores",
+      "notUsed": "Sin usar",
+      "noDraftNumbers": "ningún capítulo tiene número de borrador",
+      "ofChapters_one": "de {{count}} capítulo",
+      "ofChapters_many": "de {{count}} de capítulos",
+      "ofChapters_other": "de {{count}} capítulos",
+      "latest": "último borrador {{draft}}",
+      "average": "media {{average}}"
+    },
+    "world": {
+      "label": "Mundo",
+      "entries": "{{count}} {{collection}}",
+      "timelineEvents_one": "{{count}} evento en la cronología",
+      "timelineEvents_many": "{{count}} de eventos en la cronología",
+      "timelineEvents_other": "{{count}} eventos en la cronología"
+    },
+    "problems": {
+      "none": "Sin problemas",
+      "nothingFound": "wk check no encontró nada que corregir",
+      "errors_one": "error",
+      "errors_many": "de errores",
+      "errors_other": "errores",
+      "warnings_one": "{{count}} aviso · ver todo",
+      "warnings_many": "{{count}} de avisos · ver todo",
+      "warnings_other": "{{count}} avisos · ver todo",
+      "viewAll": "Ver todo ({{count}})",
+      "nothingToFix": "Nada que corregir"
+    },
+    "chart": {
+      "title": "Extensión de los capítulos",
+      "empty": "Aún no hay capítulos",
+      "average": "media {{words}}",
+      "draft": "Borrador {{draft}}",
+      "draftRange": "Borradores {{from}}–{{to}}",
+      "notTracked": "Sin borrador",
+      "description": "Palabras por capítulo, del {{first}} al {{last}}. El más largo es el capítulo {{longest}} con {{longestWords}} palabras, el más corto el capítulo {{shortest}} con {{shortestWords}}. Media {{average}}.",
+      "wellBalanced": "Bien equilibrado",
+      "somewhatUneven": "Algo desigual",
+      "veryUneven": "Muy desigual",
+      "balance": "{{verdict}} — variación del {{variation}}.",
+      "longest_one": "El capítulo {{chapter}} es el más largo ({{count}} palabra).",
+      "longest_many": "El capítulo {{chapter}} es el más largo ({{count}} de palabras).",
+      "longest_other": "El capítulo {{chapter}} es el más largo ({{count}} palabras)."
+    },
+    "changes": {
+      "title": "Desde la última generación",
+      "noBuild": "Aún no hay ninguna generación",
+      "nothingChanged": "Nada ha cambiado desde la última generación",
+      "added": "Añadido",
+      "removed": "Eliminado",
+      "modified": "Modificado",
+      "more_one": "y {{count}} más",
+      "more_many": "y {{count}} más",
+      "more_other": "y {{count}} más",
+      "comparedWith": "Comparado con la generación del {{date}}"
+    },
+    "mostPresent": {
+      "title": "Más presentes · {{collection}}",
+      "chapters": "{{count}} cap."
+    },
+    "output": {
+      "title": "Salida",
+      "nothingBuilt": "Aún no se ha generado nada — ejecuta {{command}}",
+      "upToDate": "Al día",
+      "outOfDate": "Desactualizado",
+      "behind_one": "{{count}} capítulo por detrás",
+      "behind_many": "{{count}} de capítulos por detrás",
+      "behind_other": "{{count}} capítulos por detrás"
+    }
+  },
+  "problems": {
+    "kicker": "Calidad · wk check · última ejecución {{when}}",
+    "copy": "Copiar como texto",
+    "copied": "Copiado",
+    "copyFailed": "No se pudo copiar",
+    "checkAgain": "Volver a comprobar",
+    "issues": "Incidencias",
+    "showing": "Mostrando {{shown}} de {{total}}",
+    "noMatch": "No hay nada con estos filtros.",
+    "summary": "Resumen",
+    "errors": "Errores",
+    "errorsNote": "impiden una generación limpia",
+    "warnings": "Avisos",
+    "warningsNote": "la generación funciona igualmente",
+    "filesAffected": "Archivos afectados",
+    "filesNote": "con al menos una incidencia",
+    "filesClean": "todos los archivos están bien",
+    "cleanAreas": "Áreas sin problemas",
+    "ofAreas": "de {{total}}",
+    "areasReporting_one": "{{count}} área tiene problemas",
+    "areasReporting_many": "{{count}} de áreas tienen problemas",
+    "areasReporting_other": "{{count}} áreas tienen problemas",
+    "allClean": "todas las áreas están bien",
+    "all": "Todas",
+    "filterByLevel": "Filtrar por nivel",
+    "filterByArea": "Filtrar por área",
+    "byArea": "Por área",
+    "byAreaDescription": "Incidencias por área: {{list}}.",
+    "areaIssues_one": "{{area}} {{count}} incidencia",
+    "areaIssues_many": "{{area}} {{count}} de incidencias",
+    "areaIssues_other": "{{area}} {{count}} incidencias",
+    "everyAreaReports": "Todas las áreas tienen algo.",
+    "footnote": "Los avisos no detienen la generación; los errores, sí.",
+    "noProblems": "Sin problemas. {{command}} no encontró nada que corregir.",
+    "run": "Ejecuta {{command}}",
+    "theFile": "el archivo",
+    "theField": "el campo"
+  },
+  "placeholder": {
+    "later": "Esta pantalla llegará en una próxima versión del panel.",
+    "noSuchScreen": "Este proyecto no tiene esta pantalla."
+  },
+  "hints": {
+    "structure": {
+      "file": {
+        "missing": "Crea {{file}} en la carpeta del proyecto: este tipo de proyecto lo necesita."
+      },
+      "directory": {
+        "missing": "Crea la carpeta {{folder}} en la carpeta del proyecto: este tipo de proyecto guarda archivos en ella."
+      },
+      "naming": {
+        "manuscript": "Los archivos de capítulo se llaman NN-slug.md; la renumeración los renombra en orden.",
+        "outline": "Los archivos del esquema se llaman NN.md; la renumeración los renombra en orden."
+      }
+    },
+    "syntax": {
+      "yaml": {
+        "invalid": "Corrige el YAML en la línea {{line}}; {{file}} se ignora hasta que sea válido.",
+        "invalidNoLine": "Corrige el YAML; {{file}} se ignora hasta que sea válido."
+      }
+    },
+    "frontmatter": {
+      "missing": "Añade un bloque de frontmatter al principio del archivo, entre dos líneas ---.",
+      "field": {
+        "missing": "Añade {{field}} al frontmatter.",
+        "unknown": "Revisa {{field}}: es una errata, o un campo que este tipo de proyecto no conoce."
+      }
+    },
+    "references": {
+      "missing": "Añade la entrada, o usa el nombre exacto de una existente.",
+      "contributor": {
+        "no-sheet": "Añade una ficha para este colaborador en contributors/, con el mismo nombre que en config.yaml."
+      }
+    },
+    "drafts": {
+      "missing": "Añade draft: 1 al frontmatter.",
+      "invalid": "Pon en draft un número entero: 1 para un primer borrador, 2 para el segundo, etc."
+    },
+    "timeline": {
+      "chapter": {
+        "missing": "El evento apunta a un capítulo aún no escrito; puede esperar, o apuntar a otro capítulo."
+      },
+      "order": "Correcto si es intencionado: pon type_options.timeline.allow_non_linear: true en config.yaml."
+    },
+    "config": {
+      "theme": {
+        "unknown": "Pon en theme de config.yaml uno de los temas disponibles."
+      },
+      "format": {
+        "unknown": "Usa uno de los formatos disponibles, o instala el plugin que añade este."
+      },
+      "preset": {
+        "unknown": "Pon en print_preset de config.yaml uno de los preajustes disponibles."
+      }
+    }
+  },
+  "plan": {
+    "documentCount_one": "{{count}} documento de planificación",
+    "documentCount_many": "{{count}} de documentos de planificación",
+    "documentCount_other": "{{count}} documentos de planificación",
+    "attention_one": "{{count}} por revisar",
+    "attention_many": "{{count}} por revisar",
+    "attention_other": "{{count}} por revisar",
+    "documents": "Documentos",
+    "chapterOutline": "Esquema de capítulos",
+    "acts_one": "{{count}} acto",
+    "acts_many": "{{count}} de actos",
+    "acts_other": "{{count}} actos",
+    "missing": "Falta",
+    "cannotBeRead": "No se puede leer",
+    "dependsOnType": "Los documentos de un proyecto dependen de su tipo.",
+    "sample": "Todavía es el texto de ejemplo que creó writekit.",
+    "act": "Acto {{number}}",
+    "empty": "Este proyecto no tiene documentos de planificación."
+  },
+  "outline": {
+    "outlined": "En el esquema",
+    "written": "Escritos",
+    "toWrite": "Por escribir",
+    "progress": "Avance",
+    "progressCount": "{{written}} de {{total}} escritos",
+    "progressDescription": "Capítulos del esquema ya escritos: {{written}} de {{total}}.",
+    "chapters": "Capítulos",
+    "columns": {
+      "number": "#",
+      "title": "Título",
+      "pov": "Punto de vista",
+      "characters": "Personajes",
+      "location": "Lugar",
+      "state": "Estado"
+    },
+    "writtenWords": "Escrito · {{words}}",
+    "charactersLabel": "Personajes: {{names}}",
+    "selectedChapter": "Capítulo seleccionado",
+    "whatHappens": "Qué ocurre",
+    "writtenDraft_one": "Escrito — {{count}} palabra, borrador {{draft}}",
+    "writtenDraft_many": "Escrito — {{count}} de palabras, borrador {{draft}}",
+    "writtenDraft_other": "Escrito — {{count}} palabras, borrador {{draft}}",
+    "writtenUntracked_one": "Escrito — {{count}} palabra, borrador sin indicar",
+    "writtenUntracked_many": "Escrito — {{count}} de palabras, borrador sin indicar",
+    "writtenUntracked_other": "Escrito — {{count}} palabras, borrador sin indicar",
+    "povAgrees": "El esquema y el manuscrito coinciden en el punto de vista",
+    "povDiffers": "El punto de vista no coincide: esquema {{outline}}, manuscrito {{manuscript}}",
+    "empty": "Aún no hay capítulos en el esquema."
+  },
+  "timeline": {
+    "events": "Eventos",
+    "linked": "Vinculados a un capítulo",
+    "needAttention": "Por revisar",
+    "noChapter": "Aún sin capítulo",
+    "chart": {
+      "title": "Cronología y orden de los capítulos",
+      "chapterAxis": "capítulo ↑",
+      "timeAxis": "tiempo →",
+      "description": "Eventos vinculados a un capítulo: {{events}}, en orden temporal en horizontal y por número de capítulo en vertical. Fuera de orden: {{outOfStep}}.",
+      "tooFew": "Vincula al menos tres eventos a capítulos para ver este gráfico.",
+      "explanation": "Cuando la historia se cuenta en orden, los puntos suben de izquierda a derecha. Un punto fuera de orden se cuenta antes o después de cuando ocurre."
+    },
+    "allowNonLinear": "Los flashbacks intencionados se pueden permitir con {{setting}} en {{file}}.",
+    "empty": "Aún no hay eventos.",
+    "emptyHint": "Los eventos se escriben en {{file}}."
+  },
+  "manuscript": {
+    "chapters": "Capítulos",
+    "frontMatter": "Páginas preliminares",
+    "backMatter": "Páginas finales",
+    "part": "Parte {{number}} · {{title}}",
+    "partUntitled": "Parte {{number}}",
+    "issues_one": "{{count}} problema",
+    "issues_many": "{{count}} de problemas",
+    "issues_other": "{{count}} problemas",
+    "empty": "Aún no hay capítulos.",
+    "preview": "Vista previa",
+    "views": "Formato",
+    "book": "Libro",
+    "bookFrame": "Vista previa del libro",
+    "fileFrame": "Vista previa de {{file}}",
+    "updated": "Actualizada a las {{time}}",
+    "noHtml": "Genera el libro en HTML para leerlo aquí.",
+    "staleChapters_one": "Esta es la última generación — desde entonces ha cambiado {{count}} capítulo.",
+    "staleChapters_many": "Esta es la última generación — desde entonces han cambiado {{count}} de capítulos.",
+    "staleChapters_other": "Esta es la última generación — desde entonces han cambiado {{count}} capítulos.",
+    "staleBook": "Esta es la última generación — desde entonces el libro ha cambiado.",
+    "built": "generado {{when}}",
+    "openFile": "Abrir archivo",
+    "words": "Palabras",
+    "readingTime": "Tiempo de lectura",
+    "checks": "Comprobaciones",
+    "noProblems": "Ningún problema en este capítulo",
+    "longer_one": "{{percent}} más largo que la media de {{count}} palabra",
+    "longer_many": "{{percent}} más largo que la media de {{count}} de palabras",
+    "longer_other": "{{percent}} más largo que la media de {{count}} palabras",
+    "shorter_one": "{{percent}} más corto que la media de {{count}} palabra",
+    "shorter_many": "{{percent}} más corto que la media de {{count}} de palabras",
+    "shorter_other": "{{percent}} más corto que la media de {{count}} palabras",
+    "openInOutline": "Abrir en el esquema",
+    "noOutlineEntry": "Este capítulo no tiene entrada en el esquema."
+  },
+  "collections": {
+    "entries_one": "{{count}} entrada",
+    "entries_many": "{{count}} de entradas",
+    "entries_other": "{{count}} entradas",
+    "order": "Orden",
+    "byPresence": "Más presentes",
+    "byName": "Nombre",
+    "filterLabel": "Filtrar las entradas",
+    "filterPlaceholder": "Filtrar por nombre",
+    "showing": "Mostrando {{shown}} de {{total}}",
+    "noMatch": "Ninguna entrada coincide.",
+    "chaptersAxis": "Capítulos {{first}} → {{last}}",
+    "appearsInChapters": "Aparece en los capítulos {{ranges}}",
+    "appearsNowhere": "No aparece en ningún capítulo",
+    "chapterRange": "{{from}}–{{to}}",
+    "chapterCount_one": "{{count}} cap.",
+    "chapterCount_many": "{{count}} cap.",
+    "chapterCount_other": "{{count}} cap.",
+    "emptyTitle": "Aún no hay nada aquí.",
+    "emptyHint": "Las entradas están en {{folder}}.",
+    "selected": "Entrada seleccionada",
+    "appearsIn": "Aparece en",
+    "ofChapters_one": "{{present}} de {{count}} capítulo",
+    "ofChapters_many": "{{present}} de {{count}} de capítulos",
+    "ofChapters_other": "{{present}} de {{count}} capítulos",
+    "relationships": "Relaciones",
+    "graphLabel": "Relaciones de {{name}}",
+    "moreNeighbours_one": "+{{count}} más",
+    "moreNeighbours_many": "+{{count}} más",
+    "moreNeighbours_other": "+{{count}} más",
+    "reference": "{{relation}} → {{name}}",
+    "notFoundIn": "no se encuentra en {{folders}}",
+    "notFound": "no se encuentra",
+    "referencedBy": "Citada por",
+    "sheet": "Ficha",
+    "emptySection": "vacía"
+  },
+  "statistics": {
+    "unavailable": "Las estadísticas no están disponibles mientras no se pueda leer el proyecto.",
+    "tiles": {
+      "words": "Palabras",
+      "readingTime": "Tiempo de lectura",
+      "chapters": "Capítulos",
+      "average": "Capítulo medio",
+      "balance": "Equilibrio"
+    },
+    "variation": "{{percent}} de variación",
+    "parts": {
+      "title": "Palabras por parte",
+      "noPart": "Sin parte",
+      "matter_one": "Páginas preliminares y finales: {{count}} palabra",
+      "matter_many": "Páginas preliminares y finales: {{count}} de palabras",
+      "matter_other": "Páginas preliminares y finales: {{count}} palabras"
+    },
+    "drafts": {
+      "title": "Borradores"
+    },
+    "frequent": {
+      "title": "Palabras más usadas",
+      "note": "Las palabras comunes quedan fuera."
+    },
+    "extremes": {
+      "title": "Los más largos y los más cortos",
+      "longest": "Más largos",
+      "shortest": "Más cortos",
+      "above": "{{percent}} por encima de la media",
+      "below": "{{percent}} por debajo de la media",
+      "atAverage": "en la media"
+    },
+    "holdings": {
+      "title": "Qué contiene el proyecto"
+    }
+  },
+  "builds": {
+    "count_one": "{{count}} salida",
+    "count_many": "{{count}} de salidas",
+    "count_other": "{{count}} salidas",
+    "nothingYet": "Aún no se ha generado nada",
+    "outputs": "Salidas",
+    "open": "Abrir",
+    "openFile": "Abrir {{file}}",
+    "formats": "Formatos configurados",
+    "formatBuilt": "{{format}} · generado",
+    "formatNotBuilt": "{{format}} · aún sin generar",
+    "noFormats": "No hay ningún formato configurado.",
+    "formatsHint": "{{command}} genera estos formatos. Se cambian en {{file}} → {{key}}.",
+    "lastBuild": "Última generación",
+    "succeeded": "Generado {{when}}",
+    "failed": "La última generación falló (código de salida {{code}})",
+    "failedNoCode": "La última generación falló",
+    "showOutput": "Mostrar la salida",
+    "noBuildYet": "No se ha generado nada desde que se abrió el panel.",
+    "staticCopy": "{{command}} también escribe este panel como una página que puedes abrir o compartir: {{path}}."
+  },
+  "notes": {
+    "count_one": "{{count}} nota",
+    "count_many": "{{count}} de notas",
+    "count_other": "{{count}} notas",
+    "referenceCount_one": "{{count}} archivo de referencia",
+    "referenceCount_many": "{{count}} de archivos de referencia",
+    "referenceCount_other": "{{count}} archivos de referencia",
+    "filterLabel": "Filtrar las notas",
+    "filterPlaceholder": "Filtrar por título o archivo",
+    "noMatch": "Ninguna nota coincide.",
+    "selected": "Nota seleccionada",
+    "reference": "Material de referencia",
+    "referenceHint": "Los archivos de {{folder}} se listan, pero no se abren aquí.",
+    "empty": "Aún no hay notas.",
+    "emptyHint": "Las notas están en {{folder}}."
+  },
+  "book": {
+    "unavailable": "Los detalles del libro no están disponibles mientras no se pueda leer config.yaml.",
+    "details": "Detalles",
+    "typography": "Tipografía",
+    "typographyHint": "Valores predeterminados del tipo de proyecto, modificados por {{file}} → {{key}}.",
+    "printLayout": "Diseño de impresión",
+    "noPreset": "No se pudo determinar el preajuste de impresión.",
+    "overrides": "Ajustes en {{file}}",
+    "printPresetHint": "Se define con {{key}} en {{file}}.",
+    "options": "Opciones",
+    "cover": "Portada",
+    "coverAlt": "Portada de {{title}}",
+    "noCover": "No hay imagen de portada. Define {{key}} en {{file}}.",
+    "themeAndFormats": "Tema y formatos",
+    "theme": "Tema",
+    "formats": "Formatos",
+    "extensions": "Extensiones",
+    "kinds": {
+      "type": "Tipos",
+      "format": "Formatos",
+      "preset": "Preajustes",
+      "theme": "Temas"
+    },
+    "builtIn": "Integrados ({{count}})",
+    "inUse": "en uso",
+    "extensionsHint": "Las extensiones vienen de las carpetas del propio proyecto o de paquetes npm.",
+    "source": {
+      "builtin": "integrado",
+      "project": "este proyecto",
+      "package": "paquete npm"
+    }
+  },
+  "translations": {
+    "languages_one": "{{count}} idioma",
+    "languages_many": "{{count}} de idiomas",
+    "languages_other": "{{count}} idiomas",
+    "translationOf": "Traducción de {{project}}",
+    "isTranslation": "Este proyecto es una traducción",
+    "sourceProject": "Proyecto de origen",
+    "sourceLanguage": "Idioma de origen",
+    "targetLanguage": "Idioma de destino",
+    "followFromSource": "Abre el panel del proyecto de origen para seguir todas las traducciones.",
+    "choose": "Elegir una traducción",
+    "ofTotal": "{{done}} de {{total}}",
+    "status": {
+      "translated": "Traducido",
+      "outdated": "Desactualizado",
+      "untranslated": "Sin traducir",
+      "missingSource": "Falta el original"
+    },
+    "glossary": "Glosario",
+    "glossaryTerms_one": "{{done}} de {{count}} término",
+    "glossaryTerms_many": "{{done}} de {{count}} de términos",
+    "glossaryTerms_other": "{{done}} de {{count}} términos",
+    "noGlossary": "Sin glosario",
+    "files": "Archivos",
+    "noFiles": "Aún no hay archivos de capítulos.",
+    "all": "Todos",
+    "filterByState": "Filtrar por estado",
+    "showing": "Mostrando {{shown}} de {{total}}",
+    "commands": "En {{folder}}, ejecuta {{commands}}.",
+    "empty": "Aún no hay traducciones.",
+    "emptyHint": "{{command}} crea una en {{folder}}."
+  },
+  "section": {
+    "dedication": "Dedicatoria",
+    "epigraph": "Epígrafe",
+    "preface": "Prefacio",
+    "foreword": "Prólogo editorial",
+    "prologue": "Prólogo",
+    "epilogue": "Epílogo",
+    "afterword": "Epílogo editorial",
+    "appendix": "Apéndice",
+    "author_note": "Nota del autor"
+  },
+  "document": {
+    "synopsis": "Sinopsis",
+    "backcover": "Contracubierta",
+    "thesis": "Tesis",
+    "abstract": "Resumen",
+    "outline": {
+      "plot": "Trama",
+      "contents": "Índice",
+      "structure": "Estructura"
+    },
+    "style": "Estilo",
+    "timeline": "Cronología",
+    "bibliography": "Bibliografía"
+  }
+}

@@ -1,0 +1,555 @@
+{
+  "common": {
+    "untitledProject": "Έργο χωρίς τίτλο",
+    "language": "Γλώσσα",
+    "live": "Ζωντανά · ενημέρωση {{time}}",
+    "snapshot": "Στιγμιότυπο · {{date}}",
+    "disconnected": "Ο πίνακας ελέγχου δεν εκτελείται πια. Εκτελέστε {{command}} στον φάκελο του έργου για να τον επαναφέρετε.",
+    "notFound": "Δεν βρέθηκε",
+    "wordDelta_one": "{{delta}} λέξη",
+    "wordDelta_other": "{{delta}} λέξεις",
+    "readingMinutes": "{{minutes}} λεπ.",
+    "readingHours": "{{hours}} ώ.",
+    "readingHoursMinutes": "{{hours}} ώ. {{minutes}} λ.",
+    "summary": "Σύνοψη",
+    "words_one": "{{count}} λέξη",
+    "words_other": "{{count}} λέξεις",
+    "chapters_one": "{{count}} κεφάλαιο",
+    "chapters_other": "{{count}} κεφάλαια",
+    "events_one": "{{count}} γεγονός",
+    "events_other": "{{count}} γεγονότα",
+    "edited": "επεξεργασία {{when}}",
+    "chapterNumber": "Κεφάλαιο {{number}}",
+    "chapterChip": "Κεφ. {{number}} · {{title}}",
+    "chapterChipUntitled": "Κεφ. {{number}}",
+    "notWrittenYet": "Δεν έχει γραφτεί ακόμη",
+    "nothingWritten": "Δεν έχει γραφτεί τίποτα ακόμη.",
+    "needsAttention": "Θέλει προσοχή",
+    "seeInProblems": "Δείτε στα Προβλήματα",
+    "kilobytes": "{{size}} KB",
+    "megabytes": "{{size}} MB",
+    "openInEditor": "Άνοιγμα στον επεξεργαστή",
+    "openInEditorFile": "Άνοιγμα του {{file}} στον επεξεργαστή"
+  },
+  "level": {
+    "error": "ΣΦΑΛΜΑ",
+    "warning": "ΠΡΟΣΟΧΗ"
+  },
+  "navigation": {
+    "label": "Έργο",
+    "groups": {
+      "project": "Έργο",
+      "world": "Κόσμος",
+      "quality": "Ποιότητα",
+      "output": "Έξοδος"
+    },
+    "overview": "Επισκόπηση",
+    "plan": "Σχεδιασμός",
+    "book": "Βιβλίο",
+    "manuscript": "Χειρόγραφο",
+    "outline": "Σχεδιάγραμμα",
+    "timeline": "Χρονολόγιο",
+    "notes": "Σημειώσεις",
+    "problems": "Προβλήματα",
+    "statistics": "Στατιστικά",
+    "translations": "Μεταφράσεις",
+    "builds": "Δομήσεις"
+  },
+  "projectType": {
+    "novel": "Μυθιστόρημα",
+    "essay": "Δοκίμιο",
+    "paper": "Άρθρο",
+    "collection": "Συλλογή"
+  },
+  "collection": {
+    "characters": "Χαρακτήρες",
+    "world": "Τοποθεσίες",
+    "arguments": "Επιχειρήματα",
+    "concepts": "Έννοιες",
+    "contributors": "Συντελεστές"
+  },
+  "collectionUnit": {
+    "characters_one": "χαρακτήρας",
+    "characters_other": "χαρακτήρες",
+    "world_one": "τοποθεσία",
+    "world_other": "τοποθεσίες",
+    "arguments_one": "επιχείρημα",
+    "arguments_other": "επιχειρήματα",
+    "concepts_one": "έννοια",
+    "concepts_other": "έννοιες",
+    "contributors_one": "συντελεστής",
+    "contributors_other": "συντελεστές"
+  },
+  "area": {
+    "structure": "Δομή",
+    "syntax": "Σύνταξη",
+    "config": "Ρυθμίσεις",
+    "frontmatter": "Μεταδεδομένα",
+    "references": "Αναφορές",
+    "timeline": "Χρονολόγιο",
+    "drafts": "Προσχέδια",
+    "text": "Κείμενο",
+    "plugins": "Πρόσθετα",
+    "other": "Άλλο"
+  },
+  "overview": {
+    "theme": "Θέμα {{theme}}",
+    "preset": "Προρύθμιση {{preset}}",
+    "by": "από {{authors}}",
+    "buildAll": "Δόμηση όλων",
+    "building": "Δόμηση…",
+    "openPreview": "Άνοιγμα προεπισκόπησης",
+    "keyFigures": "Βασικά μεγέθη",
+    "words": {
+      "label": "Λέξεις",
+      "readingTime": "{{time}} ανάγνωσης",
+      "unavailable": "Τα στατιστικά δεν είναι διαθέσιμα"
+    },
+    "chapters": {
+      "label": "Γραμμένα κεφάλαια",
+      "ofOutlined_one": "από {{count}} στο σχεδιάγραμμα",
+      "ofOutlined_other": "από {{count}} στο σχεδιάγραμμα",
+      "unit_one": "κεφάλαιο",
+      "unit_other": "κεφάλαια"
+    },
+    "drafts": {
+      "label": "Παρακολούθηση προσχεδίων",
+      "notUsed": "Δεν χρησιμοποιείται",
+      "noDraftNumbers": "κανένα κεφάλαιο δεν έχει αριθμό προσχεδίου",
+      "ofChapters_one": "από {{count}} κεφάλαιο",
+      "ofChapters_other": "από {{count}} κεφάλαια",
+      "latest": "τελευταίο προσχέδιο {{draft}}",
+      "average": "μέσος όρος {{average}}"
+    },
+    "world": {
+      "label": "Κόσμος",
+      "entries": "{{count}} {{collection}}",
+      "timelineEvents_one": "{{count}} γεγονός χρονολογίου",
+      "timelineEvents_other": "{{count}} γεγονότα χρονολογίου"
+    },
+    "problems": {
+      "none": "Κανένα πρόβλημα",
+      "nothingFound": "Το wk check δεν βρήκε τίποτα για διόρθωση",
+      "errors_one": "σφάλμα",
+      "errors_other": "σφάλματα",
+      "warnings_one": "{{count}} προειδοποίηση · προβολή όλων",
+      "warnings_other": "{{count}} προειδοποιήσεις · προβολή όλων",
+      "viewAll": "Προβολή όλων ({{count}})",
+      "nothingToFix": "Τίποτα για διόρθωση"
+    },
+    "chart": {
+      "title": "Μήκος κεφαλαίων",
+      "empty": "Δεν υπάρχουν κεφάλαια ακόμη",
+      "average": "μέσος όρος {{words}}",
+      "draft": "Προσχέδιο {{draft}}",
+      "draftRange": "Προσχέδια {{from}}–{{to}}",
+      "notTracked": "Χωρίς προσχέδιο",
+      "description": "Λέξεις ανά κεφάλαιο, από {{first}} έως {{last}}. Μεγαλύτερο το κεφάλαιο {{longest}} με {{longestWords}} λέξεις, μικρότερο το κεφάλαιο {{shortest}} με {{shortestWords}}. Μέσος όρος {{average}}.",
+      "wellBalanced": "Καλή ισορροπία",
+      "somewhatUneven": "Κάπως ανισόρροπο",
+      "veryUneven": "Πολύ ανισόρροπο",
+      "balance": "{{verdict}} — απόκλιση {{variation}}.",
+      "longest_one": "Το κεφάλαιο {{chapter}} είναι το μεγαλύτερο ({{count}} λέξη).",
+      "longest_other": "Το κεφάλαιο {{chapter}} είναι το μεγαλύτερο ({{count}} λέξεις)."
+    },
+    "changes": {
+      "title": "Από την τελευταία δόμηση",
+      "noBuild": "Καμία δόμηση ακόμη",
+      "nothingChanged": "Τίποτα δεν άλλαξε από την τελευταία δόμηση",
+      "added": "Προστέθηκε",
+      "removed": "Αφαιρέθηκε",
+      "modified": "Άλλαξε",
+      "more_one": "και {{count}} ακόμη",
+      "more_other": "και {{count}} ακόμη",
+      "comparedWith": "Σύγκριση με τη δόμηση της {{date}}"
+    },
+    "mostPresent": {
+      "title": "Συχνότερη παρουσία · {{collection}}",
+      "chapters": "{{count}} κεφ."
+    },
+    "output": {
+      "title": "Έξοδος",
+      "nothingBuilt": "Δεν έχει δομηθεί τίποτα ακόμη — εκτελέστε {{command}}",
+      "upToDate": "Ενημερωμένο",
+      "outOfDate": "Παλιό",
+      "behind_one": "{{count}} κεφάλαιο πίσω",
+      "behind_other": "{{count}} κεφάλαια πίσω"
+    }
+  },
+  "problems": {
+    "kicker": "Ποιότητα · wk check · τελευταία εκτέλεση {{when}}",
+    "copy": "Αντιγραφή ως κείμενο",
+    "copied": "Αντιγράφηκε",
+    "copyFailed": "Η αντιγραφή απέτυχε",
+    "checkAgain": "Νέος έλεγχος",
+    "issues": "Ζητήματα",
+    "showing": "Εμφανίζονται {{shown}} από {{total}}",
+    "noMatch": "Τίποτα με αυτά τα φίλτρα.",
+    "summary": "Σύνοψη",
+    "errors": "Σφάλματα",
+    "errorsNote": "εμποδίζουν μια καθαρή δόμηση",
+    "warnings": "Προειδοποιήσεις",
+    "warningsNote": "η δόμηση εκτελείται κανονικά",
+    "filesAffected": "Αρχεία με ζητήματα",
+    "filesNote": "με τουλάχιστον ένα ζήτημα",
+    "filesClean": "όλα τα αρχεία είναι εντάξει",
+    "cleanAreas": "Τομείς χωρίς προβλήματα",
+    "ofAreas": "από {{total}}",
+    "areasReporting_one": "{{count}} τομέας έχει προβλήματα",
+    "areasReporting_other": "{{count}} τομείς έχουν προβλήματα",
+    "allClean": "όλοι οι τομείς είναι εντάξει",
+    "all": "Όλα",
+    "filterByLevel": "Φίλτρο κατά επίπεδο",
+    "filterByArea": "Φίλτρο κατά τομέα",
+    "byArea": "Ανά τομέα",
+    "byAreaDescription": "Ζητήματα ανά τομέα: {{list}}.",
+    "areaIssues_one": "{{area}}: {{count}} ζήτημα",
+    "areaIssues_other": "{{area}}: {{count}} ζητήματα",
+    "everyAreaReports": "Όλοι οι τομείς αναφέρουν κάτι.",
+    "footnote": "Οι προειδοποιήσεις δεν σταματούν τη δόμηση· τα σφάλματα τη σταματούν.",
+    "noProblems": "Κανένα πρόβλημα. Το {{command}} δεν βρήκε τίποτα για διόρθωση.",
+    "run": "Εκτελέστε {{command}}",
+    "theFile": "το αρχείο",
+    "theField": "το πεδίο"
+  },
+  "placeholder": {
+    "later": "Αυτή η οθόνη θα έρθει σε επόμενη έκδοση του πίνακα ελέγχου.",
+    "noSuchScreen": "Αυτό το έργο δεν έχει τέτοια οθόνη."
+  },
+  "hints": {
+    "structure": {
+      "file": {
+        "missing": "Δημιουργήστε το {{file}} στον φάκελο του έργου: το χρειάζεται αυτός ο τύπος έργου."
+      },
+      "directory": {
+        "missing": "Δημιουργήστε τον φάκελο {{folder}} στον φάκελο του έργου: εκεί κρατά αρχεία αυτός ο τύπος έργου."
+      },
+      "naming": {
+        "manuscript": "Τα αρχεία κεφαλαίων ονομάζονται NN-slug.md· η επαναρίθμηση τα μετονομάζει με τη σειρά.",
+        "outline": "Τα αρχεία του σχεδιαγράμματος ονομάζονται NN.md· η επαναρίθμηση τα μετονομάζει με τη σειρά."
+      }
+    },
+    "syntax": {
+      "yaml": {
+        "invalid": "Διορθώστε το YAML στη γραμμή {{line}}· το {{file}} αγνοείται μέχρι να διαβάζεται σωστά.",
+        "invalidNoLine": "Διορθώστε το YAML· το {{file}} αγνοείται μέχρι να διαβάζεται σωστά."
+      }
+    },
+    "frontmatter": {
+      "missing": "Προσθέστε ένα μπλοκ μεταδεδομένων στην αρχή του αρχείου, ανάμεσα σε δύο γραμμές ---.",
+      "field": {
+        "missing": "Προσθέστε το {{field}} στα μεταδεδομένα.",
+        "unknown": "Ελέγξτε το {{field}}: είναι τυπογραφικό λάθος ή πεδίο που δεν γνωρίζει αυτός ο τύπος έργου."
+      }
+    },
+    "references": {
+      "missing": "Προσθέστε την καταχώριση ή χρησιμοποιήστε το ακριβές όνομα μιας υπάρχουσας.",
+      "contributor": {
+        "no-sheet": "Προσθέστε ένα φύλλο για αυτόν τον συντελεστή στο contributors/, με το ίδιο όνομα όπως στο config.yaml."
+      }
+    },
+    "drafts": {
+      "missing": "Προσθέστε draft: 1 στα μεταδεδομένα.",
+      "invalid": "Ορίστε το draft σε ακέραιο αριθμό: 1 για το πρώτο προσχέδιο, 2 για το δεύτερο κ.ο.κ."
+    },
+    "timeline": {
+      "chapter": {
+        "missing": "Το γεγονός παραπέμπει σε κεφάλαιο που δεν έχει γραφτεί ακόμη· μπορεί να περιμένει ή να παραπέμψει σε άλλο κεφάλαιο."
+      },
+      "order": "Αν είναι σκόπιμο: ορίστε type_options.timeline.allow_non_linear: true στο config.yaml."
+    },
+    "config": {
+      "theme": {
+        "unknown": "Ορίστε το theme στο config.yaml σε ένα από τα διαθέσιμα θέματα."
+      },
+      "format": {
+        "unknown": "Χρησιμοποιήστε μία από τις διαθέσιμες μορφές ή εγκαταστήστε το πρόσθετο που προσθέτει αυτήν."
+      },
+      "preset": {
+        "unknown": "Ορίστε το print_preset στο config.yaml σε μία από τις διαθέσιμες προρυθμίσεις."
+      }
+    }
+  },
+  "plan": {
+    "documentCount_one": "{{count}} έγγραφο σχεδιασμού",
+    "documentCount_other": "{{count}} έγγραφα σχεδιασμού",
+    "attention_one": "{{count}} θέλει προσοχή",
+    "attention_other": "{{count}} θέλουν προσοχή",
+    "documents": "Έγγραφα",
+    "chapterOutline": "Σχεδιάγραμμα κεφαλαίων",
+    "acts_one": "{{count}} πράξη",
+    "acts_other": "{{count}} πράξεις",
+    "missing": "Λείπει",
+    "cannotBeRead": "Δεν διαβάζεται",
+    "dependsOnType": "Τα έγγραφα ενός έργου εξαρτώνται από τον τύπο του.",
+    "sample": "Αυτό είναι ακόμη το δείγμα κειμένου που δημιούργησε το writekit.",
+    "act": "Πράξη {{number}}",
+    "empty": "Αυτό το έργο δεν έχει έγγραφα σχεδιασμού."
+  },
+  "outline": {
+    "outlined": "Στο σχεδιάγραμμα",
+    "written": "Γραμμένα",
+    "toWrite": "Προς γραφή",
+    "progress": "Πρόοδος",
+    "progressCount": "{{written}} από {{total}} γραμμένα",
+    "progressDescription": "Γραμμένα κεφάλαια του σχεδιαγράμματος: {{written}} από {{total}}.",
+    "chapters": "Κεφάλαια",
+    "columns": {
+      "number": "#",
+      "title": "Τίτλος",
+      "pov": "Οπτική γωνία",
+      "characters": "Χαρακτήρες",
+      "location": "Τοποθεσία",
+      "state": "Κατάσταση"
+    },
+    "writtenWords": "Γραμμένο · {{words}}",
+    "charactersLabel": "Χαρακτήρες: {{names}}",
+    "selectedChapter": "Επιλεγμένο κεφάλαιο",
+    "whatHappens": "Τι συμβαίνει",
+    "writtenDraft_one": "Γραμμένο — {{count}} λέξη, προσχέδιο {{draft}}",
+    "writtenDraft_other": "Γραμμένο — {{count}} λέξεις, προσχέδιο {{draft}}",
+    "writtenUntracked_one": "Γραμμένο — {{count}} λέξη, χωρίς προσχέδιο",
+    "writtenUntracked_other": "Γραμμένο — {{count}} λέξεις, χωρίς προσχέδιο",
+    "povAgrees": "Σχεδιάγραμμα και χειρόγραφο έχουν την ίδια οπτική γωνία",
+    "povDiffers": "Η οπτική γωνία διαφέρει: σχεδιάγραμμα {{outline}}, χειρόγραφο {{manuscript}}",
+    "empty": "Δεν υπάρχουν ακόμη κεφάλαια στο σχεδιάγραμμα."
+  },
+  "timeline": {
+    "events": "Γεγονότα",
+    "linked": "Συνδεδεμένα με κεφάλαιο",
+    "needAttention": "Θέλουν προσοχή",
+    "noChapter": "Χωρίς κεφάλαιο ακόμη",
+    "chart": {
+      "title": "Χρονολογία και σειρά κεφαλαίων",
+      "chapterAxis": "κεφάλαιο ↑",
+      "timeAxis": "χρόνος →",
+      "description": "Γεγονότα συνδεδεμένα με κεφάλαιο: {{events}}, οριζόντια με χρονική σειρά και κάθετα κατά αριθμό κεφαλαίου. Εκτός σειράς: {{outOfStep}}.",
+      "tooFew": "Συνδέστε τουλάχιστον τρία γεγονότα με κεφάλαια για να δείτε αυτό το διάγραμμα.",
+      "explanation": "Όταν η ιστορία αφηγείται με τη σειρά, τα σημεία ανεβαίνουν από αριστερά προς τα δεξιά. Ένα σημείο εκτός σειράς αφηγείται νωρίτερα ή αργότερα απ' ό,τι συμβαίνει."
+    },
+    "allowNonLinear": "Τα σκόπιμα φλασμπάκ επιτρέπονται με {{setting}} στο {{file}}.",
+    "empty": "Δεν υπάρχουν ακόμη γεγονότα.",
+    "emptyHint": "Τα γεγονότα γράφονται στο {{file}}."
+  },
+  "manuscript": {
+    "chapters": "Κεφάλαια",
+    "frontMatter": "Εισαγωγικές σελίδες",
+    "backMatter": "Τελικές σελίδες",
+    "part": "Μέρος {{number}} · {{title}}",
+    "partUntitled": "Μέρος {{number}}",
+    "issues_one": "{{count}} πρόβλημα",
+    "issues_other": "{{count}} προβλήματα",
+    "empty": "Δεν υπάρχουν ακόμη κεφάλαια.",
+    "preview": "Προεπισκόπηση",
+    "views": "Μορφή",
+    "book": "Βιβλίο",
+    "bookFrame": "Προεπισκόπηση του βιβλίου",
+    "fileFrame": "Προεπισκόπηση του {{file}}",
+    "updated": "Ενημερώθηκε στις {{time}}",
+    "noHtml": "Δομήστε το βιβλίο σε HTML για να το διαβάσετε εδώ.",
+    "staleChapters_one": "Αυτή είναι η τελευταία δόμηση — από τότε άλλαξε {{count}} κεφάλαιο.",
+    "staleChapters_other": "Αυτή είναι η τελευταία δόμηση — από τότε άλλαξαν {{count}} κεφάλαια.",
+    "staleBook": "Αυτή είναι η τελευταία δόμηση — από τότε άλλαξε το βιβλίο.",
+    "built": "δομήθηκε {{when}}",
+    "openFile": "Άνοιγμα αρχείου",
+    "words": "Λέξεις",
+    "readingTime": "Χρόνος ανάγνωσης",
+    "checks": "Έλεγχοι",
+    "noProblems": "Κανένα πρόβλημα σε αυτό το κεφάλαιο",
+    "longer_one": "{{percent}} μεγαλύτερο από τον μέσο όρο της {{count}} λέξης",
+    "longer_other": "{{percent}} μεγαλύτερο από τον μέσο όρο των {{count}} λέξεων",
+    "shorter_one": "{{percent}} μικρότερο από τον μέσο όρο της {{count}} λέξης",
+    "shorter_other": "{{percent}} μικρότερο από τον μέσο όρο των {{count}} λέξεων",
+    "openInOutline": "Άνοιγμα στο σχεδιάγραμμα",
+    "noOutlineEntry": "Αυτό το κεφάλαιο δεν έχει καταχώριση στο σχεδιάγραμμα."
+  },
+  "collections": {
+    "entries_one": "{{count}} λήμμα",
+    "entries_other": "{{count}} λήμματα",
+    "order": "Σειρά",
+    "byPresence": "Συχνότερη παρουσία",
+    "byName": "Όνομα",
+    "filterLabel": "Φιλτράρισμα λημμάτων",
+    "filterPlaceholder": "Φιλτράρισμα κατά όνομα",
+    "showing": "Εμφανίζονται {{shown}} από {{total}}",
+    "noMatch": "Κανένα λήμμα δεν ταιριάζει.",
+    "chaptersAxis": "Κεφάλαια {{first}} → {{last}}",
+    "appearsInChapters": "Εμφανίζεται στα κεφάλαια {{ranges}}",
+    "appearsNowhere": "Δεν εμφανίζεται σε κανένα κεφάλαιο",
+    "chapterRange": "{{from}}–{{to}}",
+    "chapterCount_one": "{{count}} κεφ.",
+    "chapterCount_other": "{{count}} κεφ.",
+    "emptyTitle": "Δεν υπάρχει τίποτα ακόμη.",
+    "emptyHint": "Τα λήμματα βρίσκονται στο {{folder}}.",
+    "selected": "Επιλεγμένο λήμμα",
+    "appearsIn": "Εμφανίζεται σε",
+    "ofChapters_one": "{{present}} από {{count}} κεφάλαιο",
+    "ofChapters_other": "{{present}} από {{count}} κεφάλαια",
+    "relationships": "Σχέσεις",
+    "graphLabel": "Σχέσεις: {{name}}",
+    "moreNeighbours_one": "+{{count}} ακόμη",
+    "moreNeighbours_other": "+{{count}} ακόμη",
+    "reference": "{{relation}} → {{name}}",
+    "notFoundIn": "δεν βρέθηκε στο {{folders}}",
+    "notFound": "δεν βρέθηκε",
+    "referencedBy": "Αναφέρεται σε",
+    "sheet": "Καρτέλα",
+    "emptySection": "κενή"
+  },
+  "statistics": {
+    "unavailable": "Τα στατιστικά δεν είναι διαθέσιμα όσο το έργο δεν μπορεί να διαβαστεί.",
+    "tiles": {
+      "words": "Λέξεις",
+      "readingTime": "Χρόνος ανάγνωσης",
+      "chapters": "Κεφάλαια",
+      "average": "Μέσο κεφάλαιο",
+      "balance": "Ισορροπία"
+    },
+    "variation": "απόκλιση {{percent}}",
+    "parts": {
+      "title": "Λέξεις ανά μέρος",
+      "noPart": "Εκτός μερών",
+      "matter_one": "Εισαγωγικές και τελικές σελίδες: {{count}} λέξη",
+      "matter_other": "Εισαγωγικές και τελικές σελίδες: {{count}} λέξεις"
+    },
+    "drafts": {
+      "title": "Προσχέδια"
+    },
+    "frequent": {
+      "title": "Οι πιο συχνές λέξεις",
+      "note": "Οι κοινές λέξεις παραλείπονται."
+    },
+    "extremes": {
+      "title": "Τα μεγαλύτερα και τα μικρότερα",
+      "longest": "Μεγαλύτερα",
+      "shortest": "Μικρότερα",
+      "above": "{{percent}} πάνω από τον μέσο όρο",
+      "below": "{{percent}} κάτω από τον μέσο όρο",
+      "atAverage": "στον μέσο όρο"
+    },
+    "holdings": {
+      "title": "Τι περιέχει το έργο"
+    }
+  },
+  "builds": {
+    "count_one": "{{count}} αρχείο εξόδου",
+    "count_other": "{{count}} αρχεία εξόδου",
+    "nothingYet": "Δεν έχει δομηθεί τίποτα ακόμη",
+    "outputs": "Αρχεία εξόδου",
+    "open": "Άνοιγμα",
+    "openFile": "Άνοιγμα {{file}}",
+    "formats": "Ρυθμισμένες μορφές",
+    "formatBuilt": "{{format}} · δομήθηκε",
+    "formatNotBuilt": "{{format}} · δεν έχει δομηθεί ακόμη",
+    "noFormats": "Δεν έχει ρυθμιστεί καμία μορφή.",
+    "formatsHint": "Το {{command}} παράγει αυτές τις μορφές. Αλλάξτε τις στο {{file}} → {{key}}.",
+    "lastBuild": "Τελευταία δόμηση",
+    "succeeded": "Δομήθηκε {{when}}",
+    "failed": "Η τελευταία δόμηση απέτυχε (κωδικός εξόδου {{code}})",
+    "failedNoCode": "Η τελευταία δόμηση απέτυχε",
+    "showOutput": "Εμφάνιση εξόδου",
+    "noBuildYet": "Δεν έχει εκτελεστεί δόμηση από τότε που ξεκίνησε ο πίνακας ελέγχου.",
+    "staticCopy": "Το {{command}} γράφει επίσης αυτόν τον πίνακα ελέγχου ως σελίδα που μπορείτε να ανοίξετε ή να μοιραστείτε: {{path}}."
+  },
+  "notes": {
+    "count_one": "{{count}} σημείωση",
+    "count_other": "{{count}} σημειώσεις",
+    "referenceCount_one": "{{count}} αρχείο αναφοράς",
+    "referenceCount_other": "{{count}} αρχεία αναφοράς",
+    "filterLabel": "Φιλτράρισμα σημειώσεων",
+    "filterPlaceholder": "Φιλτράρισμα κατά τίτλο ή αρχείο",
+    "noMatch": "Καμία σημείωση δεν ταιριάζει.",
+    "selected": "Επιλεγμένη σημείωση",
+    "reference": "Υλικό αναφοράς",
+    "referenceHint": "Τα αρχεία του {{folder}} απλώς παρατίθενται, δεν ανοίγουν εδώ.",
+    "empty": "Δεν υπάρχουν σημειώσεις ακόμη.",
+    "emptyHint": "Οι σημειώσεις βρίσκονται στο {{folder}}."
+  },
+  "book": {
+    "unavailable": "Τα στοιχεία του βιβλίου δεν είναι διαθέσιμα όσο το config.yaml δεν μπορεί να διαβαστεί.",
+    "details": "Στοιχεία",
+    "typography": "Τυπογραφία",
+    "typographyHint": "Προεπιλογές του τύπου έργου, αλλαγμένες από το {{file}} → {{key}}.",
+    "printLayout": "Διάταξη εκτύπωσης",
+    "noPreset": "Δεν ήταν δυνατό να προσδιοριστεί η προρύθμιση εκτύπωσης.",
+    "overrides": "Προσαρμογές στο {{file}}",
+    "printPresetHint": "Ορίζεται με το {{key}} στο {{file}}.",
+    "options": "Επιλογές",
+    "cover": "Εξώφυλλο",
+    "coverAlt": "Εξώφυλλο του {{title}}",
+    "noCover": "Καμία εικόνα εξωφύλλου. Ορίστε το {{key}} στο {{file}}.",
+    "themeAndFormats": "Θέμα και μορφές",
+    "theme": "Θέμα",
+    "formats": "Μορφές",
+    "extensions": "Επεκτάσεις",
+    "kinds": {
+      "type": "Τύποι",
+      "format": "Μορφές",
+      "preset": "Προρυθμίσεις",
+      "theme": "Θέματα"
+    },
+    "builtIn": "Ενσωματωμένα ({{count}})",
+    "inUse": "σε χρήση",
+    "extensionsHint": "Οι επεκτάσεις προέρχονται από τους φακέλους του έργου ή από πακέτα npm.",
+    "source": {
+      "builtin": "ενσωματωμένο",
+      "project": "αυτό το έργο",
+      "package": "πακέτο npm"
+    }
+  },
+  "translations": {
+    "languages_one": "{{count}} γλώσσα",
+    "languages_other": "{{count}} γλώσσες",
+    "translationOf": "Μετάφραση του {{project}}",
+    "isTranslation": "Αυτό το έργο είναι μετάφραση",
+    "sourceProject": "Έργο προέλευσης",
+    "sourceLanguage": "Γλώσσα προέλευσης",
+    "targetLanguage": "Γλώσσα προορισμού",
+    "followFromSource": "Ανοίξτε τον πίνακα ελέγχου του έργου προέλευσης για να παρακολουθείτε όλες τις μεταφράσεις.",
+    "choose": "Επιλογή μετάφρασης",
+    "ofTotal": "{{done}} από {{total}}",
+    "status": {
+      "translated": "Μεταφρασμένο",
+      "outdated": "Παλιό",
+      "untranslated": "Αμετάφραστο",
+      "missingSource": "Λείπει το πρωτότυπο"
+    },
+    "glossary": "Γλωσσάρι",
+    "glossaryTerms_one": "{{done}} από {{count}} όρο",
+    "glossaryTerms_other": "{{done}} από {{count}} όρους",
+    "noGlossary": "Χωρίς γλωσσάρι",
+    "files": "Αρχεία",
+    "noFiles": "Δεν υπάρχουν ακόμη αρχεία κεφαλαίων.",
+    "all": "Όλα",
+    "filterByState": "Φίλτρο κατά κατάσταση",
+    "showing": "Εμφανίζονται {{shown}} από {{total}}",
+    "commands": "Στο {{folder}}, εκτελέστε {{commands}}.",
+    "empty": "Δεν υπάρχουν ακόμη μεταφράσεις.",
+    "emptyHint": "Το {{command}} δημιουργεί μία στο {{folder}}."
+  },
+  "section": {
+    "dedication": "Αφιέρωση",
+    "epigraph": "Επιγραφή",
+    "preface": "Πρόλογος συγγραφέα",
+    "foreword": "Εισαγωγικό σημείωμα",
+    "prologue": "Πρόλογος",
+    "epilogue": "Επίλογος",
+    "afterword": "Μετάλογος",
+    "appendix": "Παράρτημα",
+    "author_note": "Σημείωμα συγγραφέα"
+  },
+  "document": {
+    "synopsis": "Σύνοψη",
+    "backcover": "Οπισθόφυλλο",
+    "thesis": "Θέση",
+    "abstract": "Περίληψη",
+    "outline": {
+      "plot": "Πλοκή",
+      "contents": "Περιεχόμενα",
+      "structure": "Δομή"
+    },
+    "style": "Ύφος",
+    "timeline": "Χρονολόγιο",
+    "bibliography": "Βιβλιογραφία"
+  }
+}

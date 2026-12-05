@@ -1,12 +1,12 @@
 import { mkdir, readdir, writeFile } from "node:fs/promises";
 import { basename, extname, join } from "node:path";
 import { pathToFileURL } from "node:url";
-import { renderBook } from "./html.js";
+import { renderHtmlBook } from "./html.js";
+import { loadBookExtras } from "./book-inputs.js";
 import { buildEpub as buildEpubFile } from "./epub.js";
 import { buildPdf as buildPdfFile } from "./pdf.js";
 import { buildDocx as buildDocxFile } from "./docx.js";
 import { renderBookMd } from "./md.js";
-import { loadTypography } from "../support/typography.js";
 import { resolvePrintPreset } from "./print-presets.js";
 import { bookFilename, dirExists, fileExists } from "../support/fs-utils.js";
 import {
@@ -16,7 +16,7 @@ import {
     resolvePluginPackageEntry,
     resolvePluginPackageFile,
 } from "../support/plugin-packages.js";
-import { loadContributors, loadBackcover, resolveCover, type BookConfig, type Chapter } from "../project/parse.js";
+import type { BookConfig, Chapter, Contributor } from "../project/parse.js";
 import type { Theme } from "../support/theme.js";
 import type { Section, TypeFeatures } from "../project/project-type.js";
 import type { Schema } from "../project/schema.js";
@@ -30,7 +30,7 @@ export interface FormatBuildContext {
     config: BookConfig;
     chapters: Chapter[];
     theme: Theme;
-    contributors: Awaited<ReturnType<typeof loadContributors>>;
+    contributors: Contributor[];
     backcover: string;
     coverPath: string | null;
     sections?: Section[];
@@ -77,9 +77,7 @@ async function createContext(
     features?: TypeFeatures,
     typeDefaultPreset?: string,
 ): Promise<FormatBuildContext> {
-    const contributors = await loadContributors(projectDir);
-    const backcover = await loadBackcover(projectDir);
-    const coverPath = await resolveCover(projectDir, config);
+    const { contributors, backcover, coverPath } = await loadBookExtras(projectDir, config);
     const buildDir = join(projectDir, "build");
     await mkdir(buildDir, { recursive: true });
 
@@ -116,20 +114,7 @@ const builtinPlugins: Record<string, FormatPlugin> = {
         extension: "html",
         description: "Build as a web page",
         async build(ctx) {
-            const typography = await loadTypography(ctx.projectDir);
-            const html = await renderBook(
-                ctx.config,
-                ctx.chapters,
-                ctx.theme,
-                ctx.contributors,
-                ctx.backcover,
-                ctx.coverPath,
-                ctx.projectDir,
-                typography,
-                ctx.sections,
-                ctx.features,
-            );
-            return contentResult(html, "html");
+            return contentResult(await renderHtmlBook(ctx), "html");
         },
     },
     epub: {
@@ -309,10 +294,15 @@ export async function resolveConfiguredFormats(projectDir: string, configured: u
 }
 
 export async function hasFormat(name: string, projectDir?: string): Promise<boolean> {
-    if (name in builtinPlugins) return true;
-    if (!projectDir) return false;
-    if ((await resolveLocalFormatFile(projectDir, name)) !== null) return true;
-    return (await findInstalledPluginPackage("format", name, projectDir)) !== null;
+    return (await formatSource(name, projectDir)) !== null;
+}
+
+/** Where the format `name` comes from, in the order `resolveFormatPlugin` looks; null when it is unknown. */
+export async function formatSource(name: string, projectDir?: string): Promise<"builtin" | "local" | "package" | null> {
+    if (name in builtinPlugins) return "builtin";
+    if (!projectDir) return null;
+    if ((await resolveLocalFormatFile(projectDir, name)) !== null) return "local";
+    return (await findInstalledPluginPackage("format", name, projectDir)) !== null ? "package" : null;
 }
 
 export async function resolveFormatPlugin(name: string, projectDir?: string): Promise<FormatPlugin | null> {

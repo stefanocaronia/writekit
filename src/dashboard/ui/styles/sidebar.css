@@ -1,0 +1,193 @@
+.sidebar {
+    flex: 1 1 var(--sidebar-width);
+    background: var(--color-sidebar);
+    color: var(--color-sidebar-text);
+    padding: var(--space-8) var(--space-6) var(--space-9);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-9);
+}
+
+.sidebar__brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding: 0 var(--space-2);
+}
+
+.sidebar__logo {
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius-medium);
+    background: var(--color-accent);
+    color: var(--color-on-dark);
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sidebar__name {
+    flex: 1;
+    color: var(--color-on-dark);
+    font-weight: 600;
+}
+
+.sidebar__version {
+    font-size: 12px;
+    color: var(--color-sidebar-muted);
+}
+
+.sidebar__project {
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+    padding: var(--space-4);
+    border-radius: var(--radius-large);
+    background: var(--color-sidebar-raised);
+    border: 1px solid var(--color-sidebar-line);
+}
+
+.sidebar__project-text {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.sidebar__project-title {
+    font-family: var(--font-book);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--color-on-dark);
+    overflow-wrap: anywhere;
+}
+
+.sidebar__project-type {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: 12px;
+    color: var(--color-sidebar-muted);
+}
+
+.sidebar__group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.sidebar__group-label {
+    font-size: 11px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--color-sidebar-muted);
+    padding: 0 var(--space-4) var(--space-2);
+}
+
+/* Spacing letters apart breaks the joined letters of Arabic and the like. */
+[dir="rtl"] .sidebar__group-label {
+    letter-spacing: 0;
+}
+
+.sidebar__link {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    min-height: var(--control-height);
+    padding: 0 var(--space-4);
+    border-radius: var(--radius-medium);
+}
+
+.sidebar__link-icon {
+    color: var(--color-sidebar-muted);
+}
+
+.sidebar__link-label {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.sidebar__link[aria-current="page"] {
+    background: var(--color-sidebar-line);
+    color: var(--color-on-dark);
+    font-weight: 600;
+}
+
+.sidebar__link[aria-current="page"] .sidebar__link-icon {
+    color: var(--color-accent-on-dark);
+}
+
+.sidebar__count {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--color-sidebar-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.count-badge {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-text);
+    background: var(--color-attention);
+    border-radius: var(--radius-large);
+    padding: 1px var(--space-3);
+    font-variant-numeric: tabular-nums;
+}
+
+.sidebar__footer {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-4);
+    padding: var(--space-4);
+    border-top: 1px solid var(--color-sidebar-line);
+    font-size: 12px;
+    color: var(--color-sidebar-muted);
+}
+
+.sidebar__status {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.language-picker {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.language-picker__icon {
+    color: var(--color-sidebar-muted);
+}
+
+.language-picker__select {
+    flex: 1;
+    min-width: 0;
+    min-height: 32px;
+    padding: 0 var(--space-3);
+    border: 1px solid var(--color-sidebar-line);
+    border-radius: var(--radius-medium);
+    background: var(--color-sidebar-raised);
+    color: var(--color-sidebar-text);
+    font: inherit;
+    cursor: pointer;
+}
+
+.sidebar__live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-live);
+}
+
+@media (max-width: 760px) {
+    .sidebar {
+        flex-basis: 100%;
+    }
+}

@@ -39,6 +39,7 @@ export const configSchema: Schema = {
     license: { type: "string" },
     license_url: { type: "string" },
     copyright: { type: "string" },
+    dashboard: { type: "object" },
 };
 
 export const styleSchema: Schema = {
@@ -105,9 +106,25 @@ export const worldSchema: Schema = {
 
 // --- Validation ---
 
+export type IssueArea = "structure" | "syntax" | "config" | "frontmatter" | "references" | "timeline" | "drafts" | "text" | "plugins" | "other";
+
 export interface ValidationIssue {
     level: "error" | "warning";
     message: string;
+    /** Stable machine id, e.g. "references.missing". */
+    code?: string;
+    area?: IssueArea;
+    /** Project-relative path with forward slashes, e.g. "manuscript/07-low-tide.md". A missing directory ends with "/". */
+    file?: string;
+    line?: number;
+    /** 1-based position of the entry inside `file` the issue is about, e.g. the event of timeline.yaml. */
+    entry?: number;
+}
+
+/** A ValidationIssue as returned by checkProject: code and area are always set. */
+export interface CheckIssue extends ValidationIssue {
+    code: string;
+    area: IssueArea;
 }
 
 function checkType(value: unknown, expectedType: FieldType): boolean {
@@ -133,6 +150,7 @@ export function validateData(
     file: string,
 ): ValidationIssue[] {
     const issues: ValidationIssue[] = [];
+    const filePath = file.split(":")[0];
 
     for (const [field, def] of Object.entries(schema)) {
         const value = data[field];
@@ -142,6 +160,8 @@ export function validateData(
             issues.push({
                 level: "error",
                 message: `${file}: missing required field "${field}"`,
+                code: "schema.field.missing",
+                file: filePath,
             });
             continue;
         }
@@ -154,6 +174,8 @@ export function validateData(
             issues.push({
                 level: "error",
                 message: `${file}: field "${field}" should be ${def.type}, got ${typeof value}`,
+                code: "schema.field.type",
+                file: filePath,
             });
             continue;
         }
@@ -163,6 +185,8 @@ export function validateData(
             issues.push({
                 level: "warning",
                 message: `${file}: field "${field}" is "${value}" — expected: ${def.values.join(", ")}`,
+                code: "schema.field.value",
+                file: filePath,
             });
         }
     }

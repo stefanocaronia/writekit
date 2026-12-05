@@ -1,13 +1,12 @@
 import { Command } from "commander";
-import { join } from "node:path";
-import { readdir, rm } from "node:fs/promises";
-import { loadConfig, loadChapters } from "../project/parse.js";
-import { loadTheme } from "../support/theme.js";
+import { dirname, join } from "node:path";
+import { mkdir, readdir, rm, writeFile } from "node:fs/promises";
+import type { BookConfig } from "../project/parse.js";
 import { assertProject } from "../support/fs-utils.js";
 import { checkProject, printCheckResults } from "./check.js";
 import { syncProject } from "./sync.js";
-import { loadType, hasType } from "../project/project-type.js";
 import { loadTypePlugin, typeOptions as resolveTypeOptions } from "../project/type-plugin.js";
+import { loadBookSources } from "../formats/book-inputs.js";
 import { allFormatNames, hasFormat, resolveConfiguredFormats, buildFormat as runFormatBuild } from "../formats/format-registry.js";
 
 async function cleanBuild(projectDir: string): Promise<void> {
@@ -24,10 +23,32 @@ async function cleanBuild(projectDir: string): Promise<void> {
     }
 }
 
+/** Where `wk build` writes the read-only dashboard: a folder, so the book stays the only `.html` file directly in `build/`. */
+const staticDashboardPath = "build/dashboard/index.html";
+
+/** The dashboard as a static page; a failure (e.g. the UI bundle missing in a development checkout) is one warning, never a failed build. */
+async function writeStaticDashboard(projectDir: string): Promise<void>
+{
+    const { c, icon } = await import("../support/ui.js");
+
+    try {
+        const { loadProjectSnapshot } = await import("../snapshot/index.js");
+        const { renderDashboardPage } = await import("../dashboard/index.js");
+        const page = await renderDashboardPage(await loadProjectSnapshot(projectDir), { live: false, projectDir });
+        const pagePath = join(projectDir, ...staticDashboardPath.split("/"));
+
+        await mkdir(dirname(pagePath), { recursive: true });
+        await writeFile(pagePath, page, "utf-8");
+        console.log(`  ${c.dim(`✓ dashboard: ${staticDashboardPath}`)}`);
+    } catch (error) {
+        console.log(`  ${icon.warn}  ${c.yellow(`Dashboard page not written: ${error instanceof Error ? error.message : String(error)}`)}`);
+    }
+}
+
 async function resolveFormats(
     projectDir: string,
     format: string | undefined,
-    config: Awaited<ReturnType<typeof loadConfig>>,
+    config: BookConfig,
 ): Promise<string[]> {
     const available = await allFormatNames(projectDir);
 
@@ -80,19 +101,14 @@ export const buildCommand = new Command("build")
             console.log(`  ${c.green("✓")} ${c.dim("No issues")}`);
         }
 
-        const config = await loadConfig(projectDir);
-        const chapters = await loadChapters(projectDir);
+        const { config, chapters, theme, typeName, typeDef } = await loadBookSources(projectDir);
 
         if (chapters.length === 0) {
             console.log(`\n  ${icon.warn}  ${c.yellow("No chapters found in manuscript/")}\n`);
             return;
         }
 
-        const theme = await loadTheme(config.theme, projectDir);
         const formats = await resolveFormats(projectDir, format, config);
-
-        const typeName = config.type || "novel";
-        const typeDef = await hasType(typeName, projectDir) ? await loadType(typeName, projectDir) : undefined;
         const typePlugin = typeDef ? await loadTypePlugin(typeName, projectDir) : null;
 
         if (typeDef && typePlugin?.onBuild) {
@@ -128,6 +144,7 @@ export const buildCommand = new Command("build")
         const { generateBuildChangelog } = await import("../project/changelog.js");
         await generateBuildChangelog(projectDir, config, chapters);
         console.log(`  ${c.dim(`✓ ${reports.join(", ")}, changelog`)}`);
+        await writeStaticDashboard(projectDir);
 
         console.log(`\n${icon.done} ${c.green("Done!")}\n`);
     });

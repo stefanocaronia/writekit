@@ -1,0 +1,87 @@
+.data-view {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.data-view__row {
+    display: grid;
+    grid-template-columns: clamp(88px, 28%, 180px) minmax(0, 1fr);
+    gap: var(--space-5);
+    align-items: baseline;
+    padding: var(--space-3) 0;
+    border-block-start: 1px solid var(--color-border);
+}
+
+.data-view__row:first-child {
+    border-block-start: 0;
+}
+
+.data-view__key {
+    font-size: 13px;
+    color: var(--color-text-muted);
+    overflow-wrap: anywhere;
+}
+
+.data-view__value {
+    margin: 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.data-view__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+
+/* Rows writekit computes, set apart from the frontmatter as written. */
+.data-view--computed {
+    padding-block-start: var(--space-3);
+    border-block-start: 2px solid var(--color-border);
+}
+
+.data-view--nested {
+    padding-inline-start: var(--space-6);
+    border-inline-start: 2px solid var(--color-border);
+}
+
+.data-view--nested .data-view__row {
+    padding: var(--space-1) 0;
+    border-block-start: 0;
+}
+
+.data-view__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.data-view__json {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--color-text-muted);
+    direction: ltr;
+    unicode-bidi: isolate;
+}
+
+/* Short settings in two columns where there is room: each row keeps its own line under it. */
+.data-view--columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    column-gap: var(--space-10);
+}
+
+.data-view--columns > .data-view__row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, max-content);
+    border-block-start: 0;
+    border-block-end: 1px solid var(--color-border);
+}
+
+.data-view--columns > .data-view__row > .data-view__value {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+}

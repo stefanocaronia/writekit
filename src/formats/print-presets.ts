@@ -254,30 +254,52 @@ export async function resolvePrintPreset(
     return applyLayoutOverrides(basePreset, config.layout);
 }
 
+export type PresetSource = "builtin" | "local" | "package";
+
 export async function listPresets(projectDir?: string): Promise<{ key: string; preset: PrintPreset }[]> {
-    const entries = new Map<string, PrintPreset>(Object.entries(builtinPresets));
+    const presets: { key: string; preset: PrintPreset }[] = [];
+
+    for (const { key, source } of await listPresetSources(projectDir)) {
+        const preset = source === "builtin" ? builtinPresets[key]
+            : source === "local" ? await loadLocalPreset(projectDir ?? "", key)
+            : await loadExternalPreset(projectDir ?? "", key);
+        if (preset) presets.push({ key, preset });
+    }
+
+    return presets;
+}
+
+/** Every preset key and where it comes from, without loading any module: a project preset replaces a builtin of the same key, a package one both. */
+export async function listPresetSources(projectDir?: string): Promise<{ key: string; source: PresetSource }[]> {
+    const entries = new Map<string, PresetSource>(Object.keys(builtinPresets).map((key) => [key, "builtin"]));
 
     if (projectDir && await dirExists(localPresetsDir(projectDir))) {
         const localEntries = await readdir(localPresetsDir(projectDir));
         for (const entry of localEntries) {
             const ext = extname(entry);
             if (!LOCAL_PLUGIN_EXTS.has(ext)) continue;
-            const key = basename(entry, ext);
-            const preset = await loadLocalPreset(projectDir, key);
-            if (preset) entries.set(key, preset);
+            entries.set(basename(entry, ext), "local");
         }
     }
 
     if (projectDir) {
         for (const pluginPackage of await listInstalledPluginPackages("preset", projectDir)) {
-            const preset = await loadExternalPreset(projectDir, pluginPackage.pluginName);
-            if (preset) entries.set(pluginPackage.pluginName, preset);
+            entries.set(pluginPackage.pluginName, "package");
         }
     }
 
     return [...entries.entries()]
-        .map(([key, preset]) => ({ key, preset }))
+        .map(([key, source]) => ({ key, source }))
         .sort((a, b) => a.key.localeCompare(b.key));
+}
+
+/** The key and source of the preset `getPreset(name)` finds, in the same order; null when it finds none. */
+export async function presetSource(name: string, projectDir?: string): Promise<{ key: string; source: PresetSource } | null> {
+    const builtinKey = name.toLowerCase();
+    if (builtinPresets[builtinKey]) return { key: builtinKey, source: "builtin" };
+    if (!projectDir) return null;
+    if ((await resolveLocalPresetFile(projectDir, name)) !== null) return { key: name, source: "local" };
+    return (await findInstalledPluginPackage("preset", name, projectDir)) !== null ? { key: name, source: "package" } : null;
 }
 
 export async function presetNames(projectDir?: string): Promise<string[]> {

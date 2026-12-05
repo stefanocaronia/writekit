@@ -403,6 +403,28 @@ export async function getTranslationStatus(
     return results;
 }
 
+/** How many files have each status, as `wk translate status` counts them. */
+export function countTranslationStatuses(statuses: FileStatus[]): Record<FileStatus["status"], number> {
+    const counts = { translated: 0, untranslated: 0, outdated: 0, source_missing: 0 };
+
+    for (const fileStatus of statuses) {
+        counts[fileStatus.status]++;
+    }
+
+    return counts;
+}
+
+export interface GlossaryProgress {
+    total: number;
+    translated: number;
+}
+
+/** Entries of every section and how many have a translation, as `wk translate glossary` counts them. */
+export function glossaryProgress(glossary: TranslationGlossary): GlossaryProgress {
+    const entries = [...glossary.characters, ...glossary.locations, ...glossary.concepts, ...glossary.people, ...glossary.titles];
+    return { total: entries.length, translated: entries.filter((entry) => entry.translation).length };
+}
+
 // ---------------------------------------------------------------------------
 // Verify: check glossary consistency in translated text
 // ---------------------------------------------------------------------------

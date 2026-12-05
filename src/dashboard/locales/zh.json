@@ -1,0 +1,516 @@
+{
+  "common": {
+    "untitledProject": "未命名项目",
+    "language": "语言",
+    "live": "实时 · 更新于 {{time}}",
+    "snapshot": "快照 · {{date}}",
+    "disconnected": "仪表盘已停止运行。在项目文件夹中运行 {{command}} 即可重新打开。",
+    "notFound": "未找到",
+    "wordDelta_other": "{{delta}} 字",
+    "readingMinutes": "{{minutes}} 分钟",
+    "readingHours": "{{hours}} 小时",
+    "readingHoursMinutes": "{{hours}} 小时 {{minutes}} 分",
+    "summary": "摘要",
+    "words_other": "{{count}} 字",
+    "chapters_other": "{{count}} 章",
+    "events_other": "{{count}} 个事件",
+    "edited": "编辑于 {{when}}",
+    "chapterNumber": "第 {{number}} 章",
+    "chapterChip": "第 {{number}} 章 · {{title}}",
+    "chapterChipUntitled": "第 {{number}} 章",
+    "notWrittenYet": "尚未写作",
+    "nothingWritten": "还没有写任何内容。",
+    "needsAttention": "需要处理",
+    "seeInProblems": "在“问题”中查看",
+    "kilobytes": "{{size}} KB",
+    "megabytes": "{{size}} MB",
+    "openInEditor": "在编辑器中打开",
+    "openInEditorFile": "在编辑器中打开 {{file}}"
+  },
+  "level": {
+    "error": "错误",
+    "warning": "警告"
+  },
+  "navigation": {
+    "label": "项目",
+    "groups": {
+      "project": "项目",
+      "world": "世界",
+      "quality": "质量",
+      "output": "输出"
+    },
+    "overview": "概览",
+    "plan": "规划",
+    "book": "书籍",
+    "manuscript": "正文",
+    "outline": "大纲",
+    "timeline": "时间线",
+    "notes": "笔记",
+    "problems": "问题",
+    "statistics": "统计",
+    "translations": "翻译",
+    "builds": "构建"
+  },
+  "projectType": {
+    "novel": "小说",
+    "essay": "随笔",
+    "paper": "论文",
+    "collection": "合集"
+  },
+  "collection": {
+    "characters": "角色",
+    "world": "地点",
+    "arguments": "论点",
+    "concepts": "概念",
+    "contributors": "贡献者"
+  },
+  "collectionUnit": {
+    "characters_other": "个角色",
+    "world_other": "个地点",
+    "arguments_other": "个论点",
+    "concepts_other": "个概念",
+    "contributors_other": "位贡献者"
+  },
+  "area": {
+    "structure": "结构",
+    "syntax": "语法",
+    "config": "配置",
+    "frontmatter": "前置元数据",
+    "references": "引用",
+    "timeline": "时间线",
+    "drafts": "稿次",
+    "text": "文本",
+    "plugins": "插件",
+    "other": "其他"
+  },
+  "overview": {
+    "theme": "主题 {{theme}}",
+    "preset": "预设 {{preset}}",
+    "by": "作者：{{authors}}",
+    "buildAll": "全部构建",
+    "building": "正在构建…",
+    "openPreview": "打开预览",
+    "keyFigures": "关键数据",
+    "words": {
+      "label": "字数",
+      "readingTime": "阅读时长 {{time}}",
+      "unavailable": "统计数据不可用"
+    },
+    "chapters": {
+      "label": "已写章节",
+      "ofOutlined_other": "/ 大纲共 {{count}} 章",
+      "unit_other": "章"
+    },
+    "drafts": {
+      "label": "稿次跟踪",
+      "notUsed": "未使用",
+      "noDraftNumbers": "没有章节标注稿次",
+      "ofChapters_other": "/ 共 {{count}} 章",
+      "latest": "最新为第 {{draft}} 稿",
+      "average": "平均 {{average}}"
+    },
+    "world": {
+      "label": "世界",
+      "entries": "{{count}} {{collection}}",
+      "timelineEvents_other": "{{count}} 个时间线事件"
+    },
+    "problems": {
+      "none": "没有问题",
+      "nothingFound": "wk check 未发现需要修复的内容",
+      "errors_other": "个错误",
+      "warnings_other": "{{count}} 个警告 · 查看全部",
+      "viewAll": "查看全部 {{count}} 项",
+      "nothingToFix": "无需修复"
+    },
+    "chart": {
+      "title": "章节长度",
+      "empty": "还没有章节",
+      "average": "平均 {{words}}",
+      "draft": "第 {{draft}} 稿",
+      "draftRange": "第 {{from}}–{{to}} 稿",
+      "notTracked": "未跟踪",
+      "description": "各章字数，第 {{first}} 章至第 {{last}} 章。最长为第 {{longest}} 章，{{longestWords}} 字；最短为第 {{shortest}} 章，{{shortestWords}} 字。平均 {{average}} 字。",
+      "wellBalanced": "非常均衡",
+      "somewhatUneven": "略不均衡",
+      "veryUneven": "很不均衡",
+      "balance": "{{verdict}} — 差异 {{variation}}。",
+      "longest_other": "第 {{chapter}} 章最长（{{count}} 字）。"
+    },
+    "changes": {
+      "title": "自上次构建以来",
+      "noBuild": "尚未构建",
+      "nothingChanged": "自上次构建以来没有变化",
+      "added": "新增",
+      "removed": "删除",
+      "modified": "修改",
+      "more_other": "另有 {{count}} 项",
+      "comparedWith": "与 {{date}} 的构建相比"
+    },
+    "mostPresent": {
+      "title": "出场最多 · {{collection}}",
+      "chapters": "{{count}} 章"
+    },
+    "output": {
+      "title": "输出",
+      "nothingBuilt": "尚未构建 — 请运行 {{command}}",
+      "upToDate": "最新",
+      "outOfDate": "已过期",
+      "behind_other": "落后 {{count}} 章"
+    }
+  },
+  "problems": {
+    "kicker": "质量 · wk check · 上次运行 {{when}}",
+    "copy": "复制为文本",
+    "copied": "已复制",
+    "copyFailed": "复制失败",
+    "checkAgain": "重新检查",
+    "issues": "问题列表",
+    "showing": "显示 {{shown}} / {{total}}",
+    "noMatch": "没有符合这些筛选条件的问题。",
+    "summary": "摘要",
+    "errors": "错误",
+    "errorsNote": "会阻止正常构建",
+    "warnings": "警告",
+    "warningsNote": "仍可正常构建",
+    "filesAffected": "受影响的文件",
+    "filesNote": "至少有一个问题",
+    "filesClean": "所有文件均正常",
+    "cleanAreas": "无问题的类别",
+    "ofAreas": "/ {{total}}",
+    "areasReporting_other": "{{count}} 个类别存在问题",
+    "allClean": "所有类别均无问题",
+    "all": "全部",
+    "filterByLevel": "按级别筛选",
+    "filterByArea": "按类别筛选",
+    "byArea": "按类别",
+    "byAreaDescription": "各类别的问题：{{list}}。",
+    "areaIssues_other": "{{area}} {{count}} 个问题",
+    "everyAreaReports": "每个类别都报告了问题。",
+    "footnote": "警告不会阻止构建；错误会。",
+    "noProblems": "没有问题。{{command}} 未发现需要修复的内容。",
+    "run": "运行 {{command}}",
+    "theFile": "该文件",
+    "theField": "该字段"
+  },
+  "placeholder": {
+    "later": "此页面将在仪表盘的后续版本中提供。",
+    "noSuchScreen": "此项目没有这个页面。"
+  },
+  "hints": {
+    "structure": {
+      "file": {
+        "missing": "在项目文件夹中创建 {{file}}：此项目类型需要它。"
+      },
+      "directory": {
+        "missing": "在项目文件夹中创建文件夹 {{folder}}：此项目类型会在其中存放文件。"
+      },
+      "naming": {
+        "manuscript": "章节文件命名为 NN-slug.md；重新编号会按顺序重命名它们。",
+        "outline": "大纲文件命名为 NN.md；重新编号会按顺序重命名它们。"
+      }
+    },
+    "syntax": {
+      "yaml": {
+        "invalid": "修复第 {{line}} 行的 YAML；在能正确解析之前，{{file}} 会被忽略。",
+        "invalidNoLine": "修复 YAML；在能正确解析之前，{{file}} 会被忽略。"
+      }
+    },
+    "frontmatter": {
+      "missing": "在文件顶部的两行 --- 之间添加前置元数据块。",
+      "field": {
+        "missing": "在前置元数据中添加 {{field}}。",
+        "unknown": "检查 {{field}}：可能是拼写错误，或是此项目类型不认识的字段。"
+      }
+    },
+    "references": {
+      "missing": "添加该条目，或使用已有条目的准确名称。",
+      "contributor": {
+        "no-sheet": "在 contributors/ 中为这位贡献者添加资料页，名称与 config.yaml 中的一致。"
+      }
+    },
+    "drafts": {
+      "missing": "在前置元数据中添加 draft: 1。",
+      "invalid": "将 draft 设为整数：初稿为 1，二稿为 2，依此类推。"
+    },
+    "timeline": {
+      "chapter": {
+        "missing": "该事件指向一个尚未写的章节；可以先放着，或改为指向其他章节。"
+      },
+      "order": "如果是有意为之，没有问题：在 config.yaml 中设置 type_options.timeline.allow_non_linear: true。"
+    },
+    "config": {
+      "theme": {
+        "unknown": "将 config.yaml 中的 theme 设为可用的主题之一。"
+      },
+      "format": {
+        "unknown": "使用可用的格式之一，或安装提供此格式的插件。"
+      },
+      "preset": {
+        "unknown": "将 config.yaml 中的 print_preset 设为可用的预设之一。"
+      }
+    }
+  },
+  "plan": {
+    "documentCount_other": "{{count}} 份规划文档",
+    "attention_other": "{{count}} 份需要处理",
+    "documents": "文档",
+    "chapterOutline": "章节大纲",
+    "acts_other": "{{count}} 幕",
+    "missing": "缺失",
+    "cannotBeRead": "无法读取",
+    "dependsOnType": "项目有哪些文档取决于项目类型。",
+    "sample": "这仍是 writekit 创建的示例文本。",
+    "act": "第 {{number}} 幕",
+    "empty": "这个项目没有规划文档。"
+  },
+  "outline": {
+    "outlined": "已列入大纲",
+    "written": "已写",
+    "toWrite": "待写",
+    "progress": "进度",
+    "progressCount": "已写 {{written}} / {{total}}",
+    "progressDescription": "大纲中已写的章节：{{written}} / {{total}}。",
+    "chapters": "章节",
+    "columns": {
+      "number": "#",
+      "title": "标题",
+      "pov": "视角",
+      "characters": "角色",
+      "location": "地点",
+      "state": "状态"
+    },
+    "writtenWords": "已写 · {{words}}",
+    "charactersLabel": "角色：{{names}}",
+    "selectedChapter": "选中的章节",
+    "whatHappens": "情节",
+    "writtenDraft_other": "已写 — {{count}} 字，第 {{draft}} 稿",
+    "writtenUntracked_other": "已写 — {{count}} 字，未跟踪稿次",
+    "povAgrees": "大纲与正文的视角一致",
+    "povDiffers": "视角不一致：大纲为 {{outline}}，正文为 {{manuscript}}",
+    "empty": "大纲中还没有章节。"
+  },
+  "timeline": {
+    "events": "事件",
+    "linked": "已关联章节",
+    "needAttention": "需要处理",
+    "noChapter": "尚无章节",
+    "chart": {
+      "title": "时间顺序与章节顺序",
+      "chapterAxis": "章节 ↑",
+      "timeAxis": "时间 →",
+      "description": "关联章节的事件：{{events}} 个，横向按时间顺序，纵向按章节编号。顺序不一致：{{outOfStep}} 个。",
+      "tooFew": "至少将三个事件关联到章节，才能看到此图表。",
+      "explanation": "按顺序讲述故事时，点会从左到右逐步上升。顺序不一致的点，讲述得比发生得更早或更晚。"
+    },
+    "allowNonLinear": "有意的倒叙可以在 {{file}} 中用 {{setting}} 允许。",
+    "empty": "还没有事件。",
+    "emptyHint": "事件写在 {{file}} 中。"
+  },
+  "manuscript": {
+    "chapters": "章节",
+    "frontMatter": "前置部分",
+    "backMatter": "后置部分",
+    "part": "第 {{number}} 部 · {{title}}",
+    "partUntitled": "第 {{number}} 部",
+    "issues_other": "{{count}} 个问题",
+    "empty": "还没有章节。",
+    "preview": "预览",
+    "views": "格式",
+    "book": "图书",
+    "bookFrame": "图书预览",
+    "fileFrame": "{{file}} 的预览",
+    "updated": "更新于 {{time}}",
+    "noHtml": "将图书构建为 HTML，即可在此阅读。",
+    "staleChapters_other": "这是最近一次构建 — 此后有 {{count}} 章发生了变化。",
+    "staleBook": "这是最近一次构建 — 此后图书已有变化。",
+    "built": "构建于 {{when}}",
+    "openFile": "打开文件",
+    "words": "字数",
+    "readingTime": "阅读时间",
+    "checks": "检查",
+    "noProblems": "本章没有问题",
+    "longer_other": "比平均 {{count}} 字长 {{percent}}",
+    "shorter_other": "比平均 {{count}} 字短 {{percent}}",
+    "openInOutline": "在大纲中打开",
+    "noOutlineEntry": "本章没有大纲条目。"
+  },
+  "collections": {
+    "entries_other": "{{count}} 个条目",
+    "order": "排序",
+    "byPresence": "出场最多",
+    "byName": "名称",
+    "filterLabel": "筛选条目",
+    "filterPlaceholder": "按名称筛选",
+    "showing": "显示 {{shown}} / {{total}}",
+    "noMatch": "没有匹配的条目。",
+    "chaptersAxis": "第 {{first}} → {{last}} 章",
+    "appearsInChapters": "出现在第 {{ranges}} 章",
+    "appearsNowhere": "未出现在任何章节",
+    "chapterRange": "{{from}}–{{to}}",
+    "chapterCount_other": "{{count}} 章",
+    "emptyTitle": "这里还什么都没有。",
+    "emptyHint": "条目存放在 {{folder}} 中。",
+    "selected": "选中的条目",
+    "appearsIn": "出现于",
+    "ofChapters_other": "{{present}} / 共 {{count}} 章",
+    "relationships": "关系",
+    "graphLabel": "{{name}} 的关系",
+    "moreNeighbours_other": "另有 {{count}} 个",
+    "reference": "{{relation}} → {{name}}",
+    "notFoundIn": "在 {{folders}} 中未找到",
+    "notFound": "未找到",
+    "referencedBy": "被以下条目引用",
+    "sheet": "资料卡",
+    "emptySection": "空"
+  },
+  "statistics": {
+    "unavailable": "项目无法读取时，统计不可用。",
+    "tiles": {
+      "words": "字数",
+      "readingTime": "阅读时间",
+      "chapters": "章节",
+      "average": "平均每章",
+      "balance": "均衡度"
+    },
+    "variation": "差异 {{percent}}",
+    "parts": {
+      "title": "各部分字数",
+      "noPart": "不属于任何部分",
+      "matter_other": "前置与后置部分：{{count}} 字"
+    },
+    "drafts": {
+      "title": "稿次"
+    },
+    "frequent": {
+      "title": "最常用的词",
+      "note": "常见虚词不计在内。"
+    },
+    "extremes": {
+      "title": "最长与最短",
+      "longest": "最长",
+      "shortest": "最短",
+      "above": "高于平均 {{percent}}",
+      "below": "低于平均 {{percent}}",
+      "atAverage": "与平均持平"
+    },
+    "holdings": {
+      "title": "项目包含的内容"
+    }
+  },
+  "builds": {
+    "count_other": "{{count}} 个输出",
+    "nothingYet": "尚未构建",
+    "outputs": "输出",
+    "open": "打开",
+    "openFile": "打开 {{file}}",
+    "formats": "已配置的格式",
+    "formatBuilt": "{{format}} · 已构建",
+    "formatNotBuilt": "{{format}} · 尚未构建",
+    "noFormats": "未配置任何格式。",
+    "formatsHint": "{{command}} 会生成这些格式。可在 {{file}} → {{key}} 中更改。",
+    "lastBuild": "上次构建",
+    "succeeded": "构建于 {{when}}",
+    "failed": "上次构建失败（退出码 {{code}}）",
+    "failedNoCode": "上次构建失败",
+    "showOutput": "显示输出",
+    "noBuildYet": "仪表盘启动以来尚未运行过构建。",
+    "staticCopy": "{{command}} 还会把这个仪表盘写成一个可以打开或分享的页面：{{path}}。"
+  },
+  "notes": {
+    "count_other": "{{count}} 条笔记",
+    "referenceCount_other": "{{count}} 个参考文件",
+    "filterLabel": "筛选笔记",
+    "filterPlaceholder": "按标题或文件筛选",
+    "noMatch": "没有匹配的笔记。",
+    "selected": "所选笔记",
+    "reference": "参考资料",
+    "referenceHint": "{{folder}} 中的文件只在此列出，不会打开。",
+    "empty": "还没有笔记。",
+    "emptyHint": "笔记存放在 {{folder}} 中。"
+  },
+  "book": {
+    "unavailable": "无法读取 config.yaml 时，书籍详情不可用。",
+    "details": "详情",
+    "typography": "排版",
+    "typographyHint": "项目类型的默认值，由 {{file}} → {{key}} 修改。",
+    "printLayout": "印刷版式",
+    "noPreset": "无法确定印刷预设。",
+    "overrides": "{{file}} 中的覆盖设置",
+    "printPresetHint": "在 {{file}} 中用 {{key}} 设置。",
+    "options": "选项",
+    "cover": "封面",
+    "coverAlt": "《{{title}}》的封面",
+    "noCover": "没有封面图片。请在 {{file}} 中设置 {{key}}。",
+    "themeAndFormats": "主题与格式",
+    "theme": "主题",
+    "formats": "格式",
+    "extensions": "扩展",
+    "kinds": {
+      "type": "类型",
+      "format": "格式",
+      "preset": "预设",
+      "theme": "主题"
+    },
+    "builtIn": "内置（{{count}}）",
+    "inUse": "使用中",
+    "extensionsHint": "扩展来自项目自己的文件夹或 npm 包。",
+    "source": {
+      "builtin": "内置",
+      "project": "本项目",
+      "package": "npm 包"
+    }
+  },
+  "translations": {
+    "languages_other": "{{count}} 种语言",
+    "translationOf": "{{project}} 的翻译",
+    "isTranslation": "此项目是一个翻译",
+    "sourceProject": "源项目",
+    "sourceLanguage": "源语言",
+    "targetLanguage": "目标语言",
+    "followFromSource": "打开源项目的仪表盘，即可跟进所有翻译。",
+    "choose": "选择翻译",
+    "ofTotal": "{{done}} / {{total}}",
+    "status": {
+      "translated": "已翻译",
+      "outdated": "已过期",
+      "untranslated": "未翻译",
+      "missingSource": "缺少原文"
+    },
+    "glossary": "术语表",
+    "glossaryTerms_other": "{{done}} / {{count}} 个术语",
+    "noGlossary": "无术语表",
+    "files": "文件",
+    "noFiles": "还没有章节文件。",
+    "all": "全部",
+    "filterByState": "按状态筛选",
+    "showing": "显示 {{shown}} / {{total}}",
+    "commands": "在 {{folder}} 中运行 {{commands}}。",
+    "empty": "还没有翻译。",
+    "emptyHint": "{{command}} 会在 {{folder}} 中创建一个翻译。"
+  },
+  "section": {
+    "dedication": "献词",
+    "epigraph": "题词",
+    "preface": "前言",
+    "foreword": "序",
+    "prologue": "序章",
+    "epilogue": "尾声",
+    "afterword": "后记",
+    "appendix": "附录",
+    "author_note": "作者的话"
+  },
+  "document": {
+    "synopsis": "梗概",
+    "backcover": "封底文案",
+    "thesis": "论点",
+    "abstract": "摘要",
+    "outline": {
+      "plot": "情节",
+      "contents": "目录",
+      "structure": "结构"
+    },
+    "style": "风格",
+    "timeline": "时间线",
+    "bibliography": "参考文献"
+  }
+}

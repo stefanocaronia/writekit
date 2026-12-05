@@ -1,22 +1,10 @@
 import { readdir, readFile, mkdir, writeFile } from "node:fs/promises";
 import { join, extname } from "node:path";
-import { parse as parseYaml } from "yaml";
 import { parseFrontmatter, loadConfig, loadChapters } from "./parse.js";
 import { loadType, hasType } from "./project-type.js";
-
-interface OutlineChapter {
-    chapter: number;
-    title: string;
-    pov?: string;
-    characters: string[];
-    location?: string;
-}
-
-interface TimelineEvent {
-    date: string;
-    description: string;
-    chapter: string;
-}
+import { countWords } from "../support/words.js";
+import { loadOutlineChapters } from "./outline.js";
+import { loadTimeline } from "./timeline.js";
 
 interface CharacterRelationship {
     target: string;
@@ -32,38 +20,6 @@ interface CharacterEntry {
 interface WorldEntry {
     name: string;
     type: string;
-}
-
-async function loadOutlineChapters(projectDir: string): Promise<OutlineChapter[]> {
-    const dir = join(projectDir, "outline", "chapters");
-    try {
-        const files = (await readdir(dir)).filter((f) => extname(f) === ".md").sort();
-        const chapters: OutlineChapter[] = [];
-        for (const file of files) {
-            const content = await readFile(join(dir, file), "utf-8");
-            const { data } = parseFrontmatter(content);
-            chapters.push({
-                chapter: (data.chapter as number) ?? 0,
-                title: (data.title as string) ?? "",
-                pov: data.pov as string | undefined,
-                characters: Array.isArray(data.characters) ? data.characters as string[] : [],
-                location: data.location as string | undefined,
-            });
-        }
-        return chapters;
-    } catch {
-        return [];
-    }
-}
-
-async function loadTimeline(projectDir: string): Promise<TimelineEvent[]> {
-    try {
-        const raw = await readFile(join(projectDir, "timeline.yaml"), "utf-8");
-        const data = parseYaml(raw) as { events?: TimelineEvent[] };
-        return Array.isArray(data?.events) ? data.events : [];
-    } catch {
-        return [];
-    }
 }
 
 async function loadCharacters(projectDir: string): Promise<CharacterEntry[]> {
@@ -107,10 +63,6 @@ async function loadWorld(projectDir: string): Promise<WorldEntry[]> {
     } catch {
         return [];
     }
-}
-
-function wordCount(text: string): number {
-    return text.split(/\s+/).filter((w) => w.length > 0).length;
 }
 
 function relationshipEntries(value: unknown): CharacterRelationship[] {
@@ -163,11 +115,11 @@ async function generateStatus(projectDir: string): Promise<string> {
     const timeline = await loadTimeline(projectDir);
 
     const chapterRows = chapters.map((ch) => {
-        const wc = wordCount(ch.body);
+        const wc = countWords(ch.body);
         return `| ${ch.number} | ${ch.title} | ${ch.pov || "—"} | ${ch.draft ?? "—"} | ${wc.toLocaleString()} |`;
     });
 
-    const totalWords = chapters.reduce((sum, ch) => sum + wordCount(ch.body), 0);
+    const totalWords = chapters.reduce((sum, ch) => sum + countWords(ch.body), 0);
     const draftTracked = trackedChapters(chapters);
     const missingDraft = draftTracked.filter((chapter) => chapter.draft === undefined).length;
     const draftCounts = new Map<number, number>();

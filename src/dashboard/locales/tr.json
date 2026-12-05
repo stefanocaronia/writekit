@@ -1,0 +1,555 @@
+{
+  "common": {
+    "untitledProject": "Adsız proje",
+    "language": "Dil",
+    "live": "Canlı · {{time}} güncellendi",
+    "snapshot": "Anlık görüntü · {{date}}",
+    "disconnected": "Pano artık çalışmıyor. Geri getirmek için proje klasöründe {{command}} komutunu çalıştırın.",
+    "notFound": "Bulunamadı",
+    "wordDelta_one": "{{delta}} kelime",
+    "wordDelta_other": "{{delta}} kelime",
+    "readingMinutes": "{{minutes}} dk",
+    "readingHours": "{{hours}} sa",
+    "readingHoursMinutes": "{{hours}} sa {{minutes}} dk",
+    "summary": "Özet",
+    "words_one": "{{count}} kelime",
+    "words_other": "{{count}} kelime",
+    "chapters_one": "{{count}} bölüm",
+    "chapters_other": "{{count}} bölüm",
+    "events_one": "{{count}} olay",
+    "events_other": "{{count}} olay",
+    "edited": "{{when}} düzenlendi",
+    "chapterNumber": "Bölüm {{number}}",
+    "chapterChip": "Böl. {{number}} · {{title}}",
+    "chapterChipUntitled": "Böl. {{number}}",
+    "notWrittenYet": "Henüz yazılmadı",
+    "nothingWritten": "Henüz bir şey yazılmadı.",
+    "needsAttention": "İlgilenilmeli",
+    "seeInProblems": "Sorunlar'da gör",
+    "kilobytes": "{{size}} KB",
+    "megabytes": "{{size}} MB",
+    "openInEditor": "Düzenleyicide aç",
+    "openInEditorFile": "{{file}} dosyasını düzenleyicide aç"
+  },
+  "level": {
+    "error": "HATA",
+    "warning": "UYARI"
+  },
+  "navigation": {
+    "label": "Proje",
+    "groups": {
+      "project": "Proje",
+      "world": "Dünya",
+      "quality": "Kalite",
+      "output": "Çıktı"
+    },
+    "overview": "Genel bakış",
+    "plan": "Plan",
+    "book": "Kitap",
+    "manuscript": "Metin",
+    "outline": "Plan",
+    "timeline": "Zaman çizelgesi",
+    "notes": "Notlar",
+    "problems": "Sorunlar",
+    "statistics": "İstatistikler",
+    "translations": "Çeviriler",
+    "builds": "Derlemeler"
+  },
+  "projectType": {
+    "novel": "Roman",
+    "essay": "Deneme",
+    "paper": "Makale",
+    "collection": "Derleme kitap"
+  },
+  "collection": {
+    "characters": "Karakterler",
+    "world": "Mekânlar",
+    "arguments": "Argümanlar",
+    "concepts": "Kavramlar",
+    "contributors": "Katkıda bulunanlar"
+  },
+  "collectionUnit": {
+    "characters_one": "karakter",
+    "characters_other": "karakter",
+    "world_one": "mekân",
+    "world_other": "mekân",
+    "arguments_one": "argüman",
+    "arguments_other": "argüman",
+    "concepts_one": "kavram",
+    "concepts_other": "kavram",
+    "contributors_one": "katkıda bulunan",
+    "contributors_other": "katkıda bulunan"
+  },
+  "area": {
+    "structure": "Yapı",
+    "syntax": "Söz dizimi",
+    "config": "Yapılandırma",
+    "frontmatter": "Ön bilgi",
+    "references": "Göndermeler",
+    "timeline": "Zaman çizelgesi",
+    "drafts": "Taslaklar",
+    "text": "Metin",
+    "plugins": "Eklentiler",
+    "other": "Diğer"
+  },
+  "overview": {
+    "theme": "Tema {{theme}}",
+    "preset": "Hazır ayar {{preset}}",
+    "by": "Yazan: {{authors}}",
+    "buildAll": "Tümünü derle",
+    "building": "Derleniyor…",
+    "openPreview": "Önizlemeyi aç",
+    "keyFigures": "Temel göstergeler",
+    "words": {
+      "label": "Kelime",
+      "readingTime": "{{time}} okuma süresi",
+      "unavailable": "İstatistikler kullanılamıyor"
+    },
+    "chapters": {
+      "label": "Yazılan bölümler",
+      "ofOutlined_one": "/ planlanan {{count}}",
+      "ofOutlined_other": "/ planlanan {{count}}",
+      "unit_one": "bölüm",
+      "unit_other": "bölüm"
+    },
+    "drafts": {
+      "label": "Taslak takibi",
+      "notUsed": "Kullanılmıyor",
+      "noDraftNumbers": "hiçbir bölümün taslak numarası yok",
+      "ofChapters_one": "/ {{count}} bölüm",
+      "ofChapters_other": "/ {{count}} bölüm",
+      "latest": "son taslak {{draft}}",
+      "average": "ortalama {{average}}"
+    },
+    "world": {
+      "label": "Dünya",
+      "entries": "{{count}} {{collection}}",
+      "timelineEvents_one": "{{count}} zaman çizelgesi olayı",
+      "timelineEvents_other": "{{count}} zaman çizelgesi olayı"
+    },
+    "problems": {
+      "none": "Sorun yok",
+      "nothingFound": "wk check düzeltilecek bir şey bulmadı",
+      "errors_one": "hata",
+      "errors_other": "hata",
+      "warnings_one": "{{count}} uyarı · tümünü gör",
+      "warnings_other": "{{count}} uyarı · tümünü gör",
+      "viewAll": "Tümünü gör ({{count}})",
+      "nothingToFix": "Düzeltilecek bir şey yok"
+    },
+    "chart": {
+      "title": "Bölüm uzunluğu",
+      "empty": "Henüz bölüm yok",
+      "average": "ortalama {{words}}",
+      "draft": "Taslak {{draft}}",
+      "draftRange": "Taslak {{from}}–{{to}}",
+      "notTracked": "Takip edilmiyor",
+      "description": "Bölüm başına kelime, {{first}} ile {{last}} arası. En uzun bölüm {{longest}}: {{longestWords}} kelime; en kısa bölüm {{shortest}}: {{shortestWords}}. Ortalama {{average}}.",
+      "wellBalanced": "Dengeli",
+      "somewhatUneven": "Biraz dengesiz",
+      "veryUneven": "Çok dengesiz",
+      "balance": "{{verdict}} — {{variation}} sapma.",
+      "longest_one": "En uzun bölüm {{chapter}} ({{count}} kelime).",
+      "longest_other": "En uzun bölüm {{chapter}} ({{count}} kelime)."
+    },
+    "changes": {
+      "title": "Son derlemeden beri",
+      "noBuild": "Henüz derleme yok",
+      "nothingChanged": "Son derlemeden beri hiçbir şey değişmedi",
+      "added": "Eklendi",
+      "removed": "Silindi",
+      "modified": "Değişti",
+      "more_one": "ve {{count}} tane daha",
+      "more_other": "ve {{count}} tane daha",
+      "comparedWith": "{{date}} tarihli derlemeyle karşılaştırıldı"
+    },
+    "mostPresent": {
+      "title": "En çok geçenler · {{collection}}",
+      "chapters": "{{count}} böl."
+    },
+    "output": {
+      "title": "Çıktı",
+      "nothingBuilt": "Henüz hiçbir şey derlenmedi — {{command}} çalıştırın",
+      "upToDate": "Güncel",
+      "outOfDate": "Eski",
+      "behind_one": "{{count}} bölüm geride",
+      "behind_other": "{{count}} bölüm geride"
+    }
+  },
+  "problems": {
+    "kicker": "Kalite · wk check · son çalıştırma {{when}}",
+    "copy": "Metin olarak kopyala",
+    "copied": "Kopyalandı",
+    "copyFailed": "Kopyalanamadı",
+    "checkAgain": "Yeniden denetle",
+    "issues": "Sorunlar",
+    "showing": "{{total}} sorundan {{shown}} gösteriliyor",
+    "noMatch": "Bu filtrelerle sonuç yok.",
+    "summary": "Özet",
+    "errors": "Hatalar",
+    "errorsNote": "temiz bir derlemeyi engeller",
+    "warnings": "Uyarılar",
+    "warningsNote": "derleme yine de çalışır",
+    "filesAffected": "Etkilenen dosyalar",
+    "filesNote": "en az bir sorunu olan",
+    "filesClean": "tüm dosyalar sorunsuz",
+    "cleanAreas": "Sorunsuz alanlar",
+    "ofAreas": "/ {{total}}",
+    "areasReporting_one": "{{count}} alanda sorun var",
+    "areasReporting_other": "{{count}} alanda sorun var",
+    "allClean": "tüm alanlar sorunsuz",
+    "all": "Tümü",
+    "filterByLevel": "Düzeye göre filtrele",
+    "filterByArea": "Alana göre filtrele",
+    "byArea": "Alana göre",
+    "byAreaDescription": "Alana göre sorunlar: {{list}}.",
+    "areaIssues_one": "{{area}}: {{count}} sorun",
+    "areaIssues_other": "{{area}}: {{count}} sorun",
+    "everyAreaReports": "Her alanda bildirilen bir şey var.",
+    "footnote": "Uyarılar derlemeyi durdurmaz; hatalar durdurur.",
+    "noProblems": "Sorun yok. {{command}} düzeltilecek bir şey bulmadı.",
+    "run": "Çalıştırın: {{command}}",
+    "theFile": "dosya",
+    "theField": "alan"
+  },
+  "placeholder": {
+    "later": "Bu ekran panonun sonraki bir sürümünde gelecek.",
+    "noSuchScreen": "Bu projede böyle bir ekran yok."
+  },
+  "hints": {
+    "structure": {
+      "file": {
+        "missing": "Proje klasöründe {{file}} oluşturun: bu proje türü buna ihtiyaç duyar."
+      },
+      "directory": {
+        "missing": "Proje klasöründe {{folder}} klasörünü oluşturun: bu proje türü dosyalarını orada tutar."
+      },
+      "naming": {
+        "manuscript": "Bölüm dosyaları NN-slug.md biçiminde adlandırılır; yeniden numaralandırma onları sırayla yeniden adlandırır.",
+        "outline": "Plan dosyaları NN.md biçiminde adlandırılır; yeniden numaralandırma onları sırayla yeniden adlandırır."
+      }
+    },
+    "syntax": {
+      "yaml": {
+        "invalid": "{{line}}. satırdaki YAML hatasını düzeltin; {{file}} hatasız okunana kadar yok sayılır.",
+        "invalidNoLine": "YAML hatasını düzeltin; {{file}} hatasız okunana kadar yok sayılır."
+      }
+    },
+    "frontmatter": {
+      "missing": "Dosyanın başına, iki --- satırı arasına bir ön bilgi bloğu ekleyin.",
+      "field": {
+        "missing": "Ön bilgiye {{field}} ekleyin.",
+        "unknown": "{{field}} alanını kontrol edin: bir yazım hatası ya da bu proje türünün tanımadığı bir alan."
+      }
+    },
+    "references": {
+      "missing": "Kaydı ekleyin ya da var olan bir kaydın tam adını kullanın.",
+      "contributor": {
+        "no-sheet": "Bu katkıda bulunan için contributors/ klasörüne, config.yaml dosyasındakiyle aynı adda bir sayfa ekleyin."
+      }
+    },
+    "drafts": {
+      "missing": "Ön bilgiye draft: 1 ekleyin.",
+      "invalid": "draft değerini bir tam sayı yapın: ilk taslak için 1, ikinci için 2 vb."
+    },
+    "timeline": {
+      "chapter": {
+        "missing": "Olay henüz yazılmamış bir bölümü gösteriyor; bekleyebilir ya da başka bir bölümü gösterebilir."
+      },
+      "order": "Bilerek yapıldıysa sorun değil: config.yaml dosyasında type_options.timeline.allow_non_linear: true ayarlayın."
+    },
+    "config": {
+      "theme": {
+        "unknown": "config.yaml dosyasındaki theme değerini kullanılabilir temalardan biri yapın."
+      },
+      "format": {
+        "unknown": "Kullanılabilir biçimlerden birini kullanın ya da bu biçimi ekleyen eklentiyi yükleyin."
+      },
+      "preset": {
+        "unknown": "config.yaml dosyasındaki print_preset değerini kullanılabilir hazır ayarlardan biri yapın."
+      }
+    }
+  },
+  "plan": {
+    "documentCount_one": "{{count}} planlama belgesi",
+    "documentCount_other": "{{count}} planlama belgesi",
+    "attention_one": "{{count}} belgeyle ilgilenilmeli",
+    "attention_other": "{{count}} belgeyle ilgilenilmeli",
+    "documents": "Belgeler",
+    "chapterOutline": "Bölüm planı",
+    "acts_one": "{{count}} perde",
+    "acts_other": "{{count}} perde",
+    "missing": "Eksik",
+    "cannotBeRead": "Okunamıyor",
+    "dependsOnType": "Bir projede hangi belgelerin olduğu türüne bağlıdır.",
+    "sample": "Bu hâlâ writekit'in oluşturduğu örnek metin.",
+    "act": "Perde {{number}}",
+    "empty": "Bu projede planlama belgesi yok."
+  },
+  "outline": {
+    "outlined": "Planlanan",
+    "written": "Yazılan",
+    "toWrite": "Yazılacak",
+    "progress": "İlerleme",
+    "progressCount": "{{total}} bölümden {{written}} yazıldı",
+    "progressDescription": "Plandaki yazılmış bölümler: {{total}} bölümden {{written}}.",
+    "chapters": "Bölümler",
+    "columns": {
+      "number": "#",
+      "title": "Başlık",
+      "pov": "Bakış açısı",
+      "characters": "Karakterler",
+      "location": "Mekân",
+      "state": "Durum"
+    },
+    "writtenWords": "Yazıldı · {{words}}",
+    "charactersLabel": "Karakterler: {{names}}",
+    "selectedChapter": "Seçili bölüm",
+    "whatHappens": "Neler oluyor",
+    "writtenDraft_one": "Yazıldı — {{count}} kelime, taslak {{draft}}",
+    "writtenDraft_other": "Yazıldı — {{count}} kelime, taslak {{draft}}",
+    "writtenUntracked_one": "Yazıldı — {{count}} kelime, taslak takip edilmiyor",
+    "writtenUntracked_other": "Yazıldı — {{count}} kelime, taslak takip edilmiyor",
+    "povAgrees": "Plan ve metin aynı bakış açısında",
+    "povDiffers": "Bakış açısı farklı: planda {{outline}}, metinde {{manuscript}}",
+    "empty": "Planda henüz bölüm yok."
+  },
+  "timeline": {
+    "events": "Olaylar",
+    "linked": "Bir bölüme bağlı",
+    "needAttention": "İlgilenilmeli",
+    "noChapter": "Henüz bölüm yok",
+    "chart": {
+      "title": "Kronoloji ve bölüm sırası",
+      "chapterAxis": "bölüm ↑",
+      "timeAxis": "zaman →",
+      "description": "Bir bölüme bağlı olaylar: {{events}}; yatayda zaman sırasıyla, dikeyde bölüm numarasına göre. Sıra dışı: {{outOfStep}}.",
+      "tooFew": "Bu grafiği görmek için en az üç olayı bölümlere bağlayın.",
+      "explanation": "Hikâye sırayla anlatıldığında noktalar soldan sağa yükselir. Sıra dışı bir nokta, olduğundan önce ya da sonra anlatılmıştır."
+    },
+    "allowNonLinear": "Bilinçli geriye dönüşlere {{file}} içindeki {{setting}} ile izin verilebilir.",
+    "empty": "Henüz olay yok.",
+    "emptyHint": "Olaylar {{file}} dosyasında yazılır."
+  },
+  "manuscript": {
+    "chapters": "Bölümler",
+    "frontMatter": "Ön sayfalar",
+    "backMatter": "Son sayfalar",
+    "part": "Kısım {{number}} · {{title}}",
+    "partUntitled": "Kısım {{number}}",
+    "issues_one": "{{count}} sorun",
+    "issues_other": "{{count}} sorun",
+    "empty": "Henüz bölüm yok.",
+    "preview": "Önizleme",
+    "views": "Biçim",
+    "book": "Kitap",
+    "bookFrame": "Kitap önizlemesi",
+    "fileFrame": "{{file}} önizlemesi",
+    "updated": "Güncellendi: {{time}}",
+    "noHtml": "Burada okumak için kitabı HTML olarak derleyin.",
+    "staleChapters_one": "Bu son derleme — o zamandan beri {{count}} bölüm değişti.",
+    "staleChapters_other": "Bu son derleme — o zamandan beri {{count}} bölüm değişti.",
+    "staleBook": "Bu son derleme — o zamandan beri kitap değişti.",
+    "built": "{{when}} derlendi",
+    "openFile": "Dosyayı aç",
+    "words": "Kelime",
+    "readingTime": "Okuma süresi",
+    "checks": "Denetimler",
+    "noProblems": "Bu bölümde sorun yok",
+    "longer_one": "{{count}} kelimelik ortalamadan {{percent}} daha uzun",
+    "longer_other": "{{count}} kelimelik ortalamadan {{percent}} daha uzun",
+    "shorter_one": "{{count}} kelimelik ortalamadan {{percent}} daha kısa",
+    "shorter_other": "{{count}} kelimelik ortalamadan {{percent}} daha kısa",
+    "openInOutline": "Planda aç",
+    "noOutlineEntry": "Bu bölüm planda yok."
+  },
+  "collections": {
+    "entries_one": "{{count}} kayıt",
+    "entries_other": "{{count}} kayıt",
+    "order": "Sıralama",
+    "byPresence": "En çok geçen",
+    "byName": "Ad",
+    "filterLabel": "Kayıtları filtrele",
+    "filterPlaceholder": "Ada göre filtrele",
+    "showing": "{{total}} kayıttan {{shown}} gösteriliyor",
+    "noMatch": "Eşleşen kayıt yok.",
+    "chaptersAxis": "Bölüm {{first}} → {{last}}",
+    "appearsInChapters": "Geçtiği bölümler: {{ranges}}",
+    "appearsNowhere": "Hiçbir bölümde geçmiyor",
+    "chapterRange": "{{from}}–{{to}}",
+    "chapterCount_one": "{{count}} böl.",
+    "chapterCount_other": "{{count}} böl.",
+    "emptyTitle": "Burada henüz bir şey yok.",
+    "emptyHint": "Kayıtlar {{folder}} klasöründe durur.",
+    "selected": "Seçili kayıt",
+    "appearsIn": "Geçtiği yerler",
+    "ofChapters_one": "{{present}} / {{count}} bölüm",
+    "ofChapters_other": "{{present}} / {{count}} bölüm",
+    "relationships": "İlişkiler",
+    "graphLabel": "{{name}} ilişkileri",
+    "moreNeighbours_one": "+{{count}} tane daha",
+    "moreNeighbours_other": "+{{count}} tane daha",
+    "reference": "{{relation}} → {{name}}",
+    "notFoundIn": "{{folders}} içinde bulunamadı",
+    "notFound": "bulunamadı",
+    "referencedBy": "Bahsedenler",
+    "sheet": "Kart",
+    "emptySection": "boş"
+  },
+  "statistics": {
+    "unavailable": "Proje okunamadığı sürece istatistikler kullanılamaz.",
+    "tiles": {
+      "words": "Kelime",
+      "readingTime": "Okuma süresi",
+      "chapters": "Bölümler",
+      "average": "Ortalama bölüm",
+      "balance": "Denge"
+    },
+    "variation": "{{percent}} sapma",
+    "parts": {
+      "title": "Kısımlara göre kelime",
+      "noPart": "Kısım dışı",
+      "matter_one": "Ön ve son sayfalar: {{count}} kelime",
+      "matter_other": "Ön ve son sayfalar: {{count}} kelime"
+    },
+    "drafts": {
+      "title": "Taslaklar"
+    },
+    "frequent": {
+      "title": "En çok kullanılan kelimeler",
+      "note": "Yaygın kelimeler dahil edilmez."
+    },
+    "extremes": {
+      "title": "En uzun ve en kısa",
+      "longest": "En uzun",
+      "shortest": "En kısa",
+      "above": "ortalamanın {{percent}} üzerinde",
+      "below": "ortalamanın {{percent}} altında",
+      "atAverage": "ortalamada"
+    },
+    "holdings": {
+      "title": "Projede neler var"
+    }
+  },
+  "builds": {
+    "count_one": "{{count}} çıktı",
+    "count_other": "{{count}} çıktı",
+    "nothingYet": "Henüz hiçbir şey derlenmedi",
+    "outputs": "Çıktılar",
+    "open": "Aç",
+    "openFile": "{{file}} dosyasını aç",
+    "formats": "Yapılandırılmış biçimler",
+    "formatBuilt": "{{format}} · derlendi",
+    "formatNotBuilt": "{{format}} · henüz derlenmedi",
+    "noFormats": "Yapılandırılmış biçim yok.",
+    "formatsHint": "{{command}} bu biçimleri üretir. Bunları {{file}} → {{key}} içinde değiştirin.",
+    "lastBuild": "Son derleme",
+    "succeeded": "{{when}} derlendi",
+    "failed": "Son derleme başarısız oldu (çıkış kodu {{code}})",
+    "failedNoCode": "Son derleme başarısız oldu",
+    "showOutput": "Çıktıyı göster",
+    "noBuildYet": "Pano başladığından beri hiç derleme çalışmadı.",
+    "staticCopy": "{{command}} bu panoyu açabileceğiniz veya paylaşabileceğiniz bir sayfa olarak da yazar: {{path}}."
+  },
+  "notes": {
+    "count_one": "{{count}} not",
+    "count_other": "{{count}} not",
+    "referenceCount_one": "{{count}} kaynak dosya",
+    "referenceCount_other": "{{count}} kaynak dosya",
+    "filterLabel": "Notları filtrele",
+    "filterPlaceholder": "Başlığa veya dosyaya göre filtrele",
+    "noMatch": "Eşleşen not yok.",
+    "selected": "Seçili not",
+    "reference": "Kaynak malzeme",
+    "referenceHint": "{{folder}} içindeki dosyalar burada listelenir, açılmaz.",
+    "empty": "Henüz not yok.",
+    "emptyHint": "Notlar {{folder}} klasöründe durur."
+  },
+  "book": {
+    "unavailable": "config.yaml okunamadığı sürece kitabın ayrıntıları gösterilemez.",
+    "details": "Ayrıntılar",
+    "typography": "Tipografi",
+    "typographyHint": "Proje türünün varsayılanları, {{file}} → {{key}} ile değiştirilmiş.",
+    "printLayout": "Baskı düzeni",
+    "noPreset": "Baskı hazır ayarı belirlenemedi.",
+    "overrides": "{{file}} içindeki ayarlamalar",
+    "printPresetHint": "{{file}} içinde {{key}} ile ayarlanır.",
+    "options": "Seçenekler",
+    "cover": "Kapak",
+    "coverAlt": "{{title}} kapağı",
+    "noCover": "Kapak görseli yok. {{file}} içinde {{key}} değerini ayarlayın.",
+    "themeAndFormats": "Tema ve biçimler",
+    "theme": "Tema",
+    "formats": "Biçimler",
+    "extensions": "Uzantılar",
+    "kinds": {
+      "type": "Türler",
+      "format": "Biçimler",
+      "preset": "Hazır ayarlar",
+      "theme": "Temalar"
+    },
+    "builtIn": "Yerleşik ({{count}})",
+    "inUse": "kullanımda",
+    "extensionsHint": "Uzantılar projenin kendi klasörlerinden veya npm paketlerinden gelir.",
+    "source": {
+      "builtin": "yerleşik",
+      "project": "bu proje",
+      "package": "npm paketi"
+    }
+  },
+  "translations": {
+    "languages_one": "{{count}} dil",
+    "languages_other": "{{count}} dil",
+    "translationOf": "{{project}} projesinin çevirisi",
+    "isTranslation": "Bu proje bir çeviridir",
+    "sourceProject": "Kaynak proje",
+    "sourceLanguage": "Kaynak dil",
+    "targetLanguage": "Hedef dil",
+    "followFromSource": "Tüm çevirileri izlemek için kaynak projenin panosunu açın.",
+    "choose": "Bir çeviri seçin",
+    "ofTotal": "{{done}} / {{total}}",
+    "status": {
+      "translated": "Çevrildi",
+      "outdated": "Güncel değil",
+      "untranslated": "Çevrilmedi",
+      "missingSource": "Kaynak eksik"
+    },
+    "glossary": "Sözlük",
+    "glossaryTerms_one": "{{count}} terimden {{done}}",
+    "glossaryTerms_other": "{{count}} terimden {{done}}",
+    "noGlossary": "Sözlük yok",
+    "files": "Dosyalar",
+    "noFiles": "Henüz bölüm dosyası yok.",
+    "all": "Tümü",
+    "filterByState": "Duruma göre filtrele",
+    "showing": "{{total}} dosyadan {{shown}} gösteriliyor",
+    "commands": "{{folder}} içinde {{commands}} çalıştırın.",
+    "empty": "Henüz çeviri yok.",
+    "emptyHint": "{{command}}, {{folder}} içinde bir çeviri oluşturur."
+  },
+  "section": {
+    "dedication": "İthaf",
+    "epigraph": "Epigraf",
+    "preface": "Önyazı",
+    "foreword": "Takdim",
+    "prologue": "Önsöz",
+    "epilogue": "Sonsöz",
+    "afterword": "Son söz",
+    "appendix": "Ek",
+    "author_note": "Yazarın notu"
+  },
+  "document": {
+    "synopsis": "Sinopsis",
+    "backcover": "Arka kapak",
+    "thesis": "Tez",
+    "abstract": "Öz",
+    "outline": {
+      "plot": "Olay örgüsü",
+      "contents": "İçindekiler",
+      "structure": "Yapı"
+    },
+    "style": "Üslup",
+    "timeline": "Zaman çizelgesi",
+    "bibliography": "Kaynakça"
+  }
+}

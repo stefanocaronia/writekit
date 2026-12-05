@@ -1,0 +1,633 @@
+{
+  "common": {
+    "untitledProject": "Проект без названия",
+    "language": "Язык",
+    "live": "В реальном времени · обновлено {{time}}",
+    "snapshot": "Снимок · {{date}}",
+    "disconnected": "Панель больше не работает. Выполните {{command}} в папке проекта, чтобы снова её запустить.",
+    "notFound": "Не найдено",
+    "wordDelta_one": "{{delta}} слово",
+    "wordDelta_few": "{{delta}} слова",
+    "wordDelta_many": "{{delta}} слов",
+    "wordDelta_other": "{{delta}} слова",
+    "readingMinutes": "{{minutes}} мин",
+    "readingHours": "{{hours}} ч",
+    "readingHoursMinutes": "{{hours}} ч {{minutes}} мин",
+    "summary": "Сводка",
+    "words_one": "{{count}} слово",
+    "words_few": "{{count}} слова",
+    "words_many": "{{count}} слов",
+    "words_other": "{{count}} слова",
+    "chapters_one": "{{count}} глава",
+    "chapters_few": "{{count}} главы",
+    "chapters_many": "{{count}} глав",
+    "chapters_other": "{{count}} главы",
+    "events_one": "{{count}} событие",
+    "events_few": "{{count}} события",
+    "events_many": "{{count}} событий",
+    "events_other": "{{count}} события",
+    "edited": "изменено {{when}}",
+    "chapterNumber": "Глава {{number}}",
+    "chapterChip": "Гл. {{number}} · {{title}}",
+    "chapterChipUntitled": "Гл. {{number}}",
+    "notWrittenYet": "Ещё не написано",
+    "nothingWritten": "Пока ничего не написано.",
+    "needsAttention": "Требует внимания",
+    "seeInProblems": "Открыть в «Проблемах»",
+    "kilobytes": "{{size}} КБ",
+    "megabytes": "{{size}} МБ",
+    "openInEditor": "Открыть в редакторе",
+    "openInEditorFile": "Открыть {{file}} в редакторе"
+  },
+  "level": {
+    "error": "ОШИБКА",
+    "warning": "ВНИМАНИЕ"
+  },
+  "navigation": {
+    "label": "Проект",
+    "groups": {
+      "project": "Проект",
+      "world": "Мир",
+      "quality": "Качество",
+      "output": "Результат"
+    },
+    "overview": "Обзор",
+    "plan": "План",
+    "book": "Книга",
+    "manuscript": "Рукопись",
+    "outline": "План",
+    "timeline": "Хронология",
+    "notes": "Заметки",
+    "problems": "Проблемы",
+    "statistics": "Статистика",
+    "translations": "Переводы",
+    "builds": "Сборки"
+  },
+  "projectType": {
+    "novel": "Роман",
+    "essay": "Эссе",
+    "paper": "Статья",
+    "collection": "Сборник"
+  },
+  "collection": {
+    "characters": "Персонажи",
+    "world": "Места",
+    "arguments": "Аргументы",
+    "concepts": "Понятия",
+    "contributors": "Участники"
+  },
+  "collectionUnit": {
+    "characters_one": "персонаж",
+    "characters_few": "персонажа",
+    "characters_many": "персонажей",
+    "characters_other": "персонажа",
+    "world_one": "место",
+    "world_few": "места",
+    "world_many": "мест",
+    "world_other": "места",
+    "arguments_one": "аргумент",
+    "arguments_few": "аргумента",
+    "arguments_many": "аргументов",
+    "arguments_other": "аргумента",
+    "concepts_one": "понятие",
+    "concepts_few": "понятия",
+    "concepts_many": "понятий",
+    "concepts_other": "понятия",
+    "contributors_one": "участник",
+    "contributors_few": "участника",
+    "contributors_many": "участников",
+    "contributors_other": "участника"
+  },
+  "area": {
+    "structure": "Структура",
+    "syntax": "Синтаксис",
+    "config": "Конфигурация",
+    "frontmatter": "Метаданные",
+    "references": "Ссылки",
+    "timeline": "Хронология",
+    "drafts": "Редакции",
+    "text": "Текст",
+    "plugins": "Плагины",
+    "other": "Прочее"
+  },
+  "overview": {
+    "theme": "Тема {{theme}}",
+    "preset": "Пресет {{preset}}",
+    "by": "Автор: {{authors}}",
+    "buildAll": "Собрать всё",
+    "building": "Сборка…",
+    "openPreview": "Открыть предпросмотр",
+    "keyFigures": "Основные показатели",
+    "words": {
+      "label": "Слова",
+      "readingTime": "{{time}} на чтение",
+      "unavailable": "Статистика недоступна"
+    },
+    "chapters": {
+      "label": "Написано глав",
+      "ofOutlined_one": "из {{count}} по плану",
+      "ofOutlined_few": "из {{count}} по плану",
+      "ofOutlined_many": "из {{count}} по плану",
+      "ofOutlined_other": "из {{count}} по плану",
+      "unit_one": "глава",
+      "unit_few": "главы",
+      "unit_many": "глав",
+      "unit_other": "главы"
+    },
+    "drafts": {
+      "label": "Учёт редакций",
+      "notUsed": "Не используется",
+      "noDraftNumbers": "ни у одной главы нет номера редакции",
+      "ofChapters_one": "из {{count}} главы",
+      "ofChapters_few": "из {{count}} глав",
+      "ofChapters_many": "из {{count}} глав",
+      "ofChapters_other": "из {{count}} главы",
+      "latest": "последняя редакция {{draft}}",
+      "average": "в среднем {{average}}"
+    },
+    "world": {
+      "label": "Мир",
+      "entries": "{{count}} {{collection}}",
+      "timelineEvents_one": "{{count}} событие хронологии",
+      "timelineEvents_few": "{{count}} события хронологии",
+      "timelineEvents_many": "{{count}} событий хронологии",
+      "timelineEvents_other": "{{count}} события хронологии"
+    },
+    "problems": {
+      "none": "Проблем нет",
+      "nothingFound": "wk check не нашёл ничего, что нужно исправить",
+      "errors_one": "ошибка",
+      "errors_few": "ошибки",
+      "errors_many": "ошибок",
+      "errors_other": "ошибки",
+      "warnings_one": "{{count}} предупреждение · смотреть все",
+      "warnings_few": "{{count}} предупреждения · смотреть все",
+      "warnings_many": "{{count}} предупреждений · смотреть все",
+      "warnings_other": "{{count}} предупреждения · смотреть все",
+      "viewAll": "Все ({{count}})",
+      "nothingToFix": "Исправлять нечего"
+    },
+    "chart": {
+      "title": "Длина глав",
+      "empty": "Глав пока нет",
+      "average": "в среднем {{words}}",
+      "draft": "Редакция {{draft}}",
+      "draftRange": "Редакции {{from}}–{{to}}",
+      "notTracked": "Без редакции",
+      "description": "Слов в главе, с {{first}} по {{last}}. Самая длинная — глава {{longest}}: {{longestWords}} слов; самая короткая — глава {{shortest}}: {{shortestWords}}. В среднем {{average}}.",
+      "wellBalanced": "Хороший баланс",
+      "somewhatUneven": "Немного неравномерно",
+      "veryUneven": "Очень неравномерно",
+      "balance": "{{verdict}} — разброс {{variation}}.",
+      "longest_one": "Самая длинная — глава {{chapter}} ({{count}} слово).",
+      "longest_few": "Самая длинная — глава {{chapter}} ({{count}} слова).",
+      "longest_many": "Самая длинная — глава {{chapter}} ({{count}} слов).",
+      "longest_other": "Самая длинная — глава {{chapter}} ({{count}} слова)."
+    },
+    "changes": {
+      "title": "С последней сборки",
+      "noBuild": "Сборок ещё не было",
+      "nothingChanged": "С последней сборки ничего не изменилось",
+      "added": "Добавлено",
+      "removed": "Удалено",
+      "modified": "Изменено",
+      "more_one": "и ещё {{count}}",
+      "more_few": "и ещё {{count}}",
+      "more_many": "и ещё {{count}}",
+      "more_other": "и ещё {{count}}",
+      "comparedWith": "Сравнение со сборкой от {{date}}"
+    },
+    "mostPresent": {
+      "title": "Чаще всего · {{collection}}",
+      "chapters": "{{count}} гл."
+    },
+    "output": {
+      "title": "Результат",
+      "nothingBuilt": "Пока ничего не собрано — выполните {{command}}",
+      "upToDate": "Актуально",
+      "outOfDate": "Устарело",
+      "behind_one": "отстаёт на {{count}} главу",
+      "behind_few": "отстаёт на {{count}} главы",
+      "behind_many": "отстаёт на {{count}} глав",
+      "behind_other": "отстаёт на {{count}} главы"
+    }
+  },
+  "problems": {
+    "kicker": "Качество · wk check · последний запуск {{when}}",
+    "copy": "Копировать текстом",
+    "copied": "Скопировано",
+    "copyFailed": "Не удалось скопировать",
+    "checkAgain": "Проверить снова",
+    "issues": "Замечания",
+    "showing": "Показано {{shown}} из {{total}}",
+    "noMatch": "С этими фильтрами ничего не найдено.",
+    "summary": "Сводка",
+    "errors": "Ошибки",
+    "errorsNote": "мешают чистой сборке",
+    "warnings": "Предупреждения",
+    "warningsNote": "сборка всё равно выполняется",
+    "filesAffected": "Затронуто файлов",
+    "filesNote": "хотя бы с одним замечанием",
+    "filesClean": "все файлы в порядке",
+    "cleanAreas": "Области без проблем",
+    "ofAreas": "из {{total}}",
+    "areasReporting_one": "в {{count}} области есть проблемы",
+    "areasReporting_few": "в {{count}} областях есть проблемы",
+    "areasReporting_many": "в {{count}} областях есть проблемы",
+    "areasReporting_other": "в {{count}} области есть проблемы",
+    "allClean": "все области в порядке",
+    "all": "Все",
+    "filterByLevel": "Фильтр по уровню",
+    "filterByArea": "Фильтр по области",
+    "byArea": "По областям",
+    "byAreaDescription": "Замечания по областям: {{list}}.",
+    "areaIssues_one": "{{area}}: {{count}} замечание",
+    "areaIssues_few": "{{area}}: {{count}} замечания",
+    "areaIssues_many": "{{area}}: {{count}} замечаний",
+    "areaIssues_other": "{{area}}: {{count}} замечания",
+    "everyAreaReports": "Замечания есть во всех областях.",
+    "footnote": "Предупреждения не останавливают сборку, ошибки — останавливают.",
+    "noProblems": "Проблем нет. {{command}} не нашёл ничего, что нужно исправить.",
+    "run": "Выполните {{command}}",
+    "theFile": "файл",
+    "theField": "поле"
+  },
+  "placeholder": {
+    "later": "Этот экран появится в одной из следующих версий панели.",
+    "noSuchScreen": "В этом проекте нет такого экрана."
+  },
+  "hints": {
+    "structure": {
+      "file": {
+        "missing": "Создайте {{file}} в папке проекта: он нужен для этого типа проекта."
+      },
+      "directory": {
+        "missing": "Создайте папку {{folder}} в папке проекта: в ней этот тип проекта хранит файлы."
+      },
+      "naming": {
+        "manuscript": "Файлы глав называются NN-slug.md; перенумерация переименует их по порядку.",
+        "outline": "Файлы плана называются NN.md; перенумерация переименует их по порядку."
+      }
+    },
+    "syntax": {
+      "yaml": {
+        "invalid": "Исправьте YAML в строке {{line}}; {{file}} игнорируется, пока не будет прочитан без ошибок.",
+        "invalidNoLine": "Исправьте YAML; {{file}} игнорируется, пока не будет прочитан без ошибок."
+      }
+    },
+    "frontmatter": {
+      "missing": "Добавьте блок метаданных в начало файла, между двумя строками ---.",
+      "field": {
+        "missing": "Добавьте {{field}} в метаданные.",
+        "unknown": "Проверьте {{field}}: это опечатка или поле, которого этот тип проекта не знает."
+      }
+    },
+    "references": {
+      "missing": "Добавьте запись или укажите точное имя существующей.",
+      "contributor": {
+        "no-sheet": "Добавьте карточку этого участника в contributors/ с тем же именем, что и в config.yaml."
+      }
+    },
+    "drafts": {
+      "missing": "Добавьте draft: 1 в метаданные.",
+      "invalid": "Укажите в draft целое число: 1 для первой редакции, 2 для второй и так далее."
+    },
+    "timeline": {
+      "chapter": {
+        "missing": "Событие ссылается на главу, которая ещё не написана; это может подождать, или укажите другую главу."
+      },
+      "order": "Если так задумано: укажите type_options.timeline.allow_non_linear: true в config.yaml."
+    },
+    "config": {
+      "theme": {
+        "unknown": "Укажите в theme в config.yaml одну из доступных тем."
+      },
+      "format": {
+        "unknown": "Используйте один из доступных форматов или установите плагин, который добавляет этот."
+      },
+      "preset": {
+        "unknown": "Укажите в print_preset в config.yaml один из доступных пресетов."
+      }
+    }
+  },
+  "plan": {
+    "documentCount_one": "{{count}} документ планирования",
+    "documentCount_few": "{{count}} документа планирования",
+    "documentCount_many": "{{count}} документов планирования",
+    "documentCount_other": "{{count}} документа планирования",
+    "attention_one": "{{count}} требует внимания",
+    "attention_few": "{{count}} требуют внимания",
+    "attention_many": "{{count}} требуют внимания",
+    "attention_other": "{{count}} требуют внимания",
+    "documents": "Документы",
+    "chapterOutline": "План глав",
+    "acts_one": "{{count}} акт",
+    "acts_few": "{{count}} акта",
+    "acts_many": "{{count}} актов",
+    "acts_other": "{{count}} акта",
+    "missing": "Отсутствует",
+    "cannotBeRead": "Не читается",
+    "dependsOnType": "Набор документов зависит от типа проекта.",
+    "sample": "Это всё ещё образец текста, созданный writekit.",
+    "act": "Акт {{number}}",
+    "empty": "В этом проекте нет документов планирования."
+  },
+  "outline": {
+    "outlined": "По плану",
+    "written": "Написано",
+    "toWrite": "Написать",
+    "progress": "Ход работы",
+    "progressCount": "Написано {{written}} из {{total}}",
+    "progressDescription": "Написано глав из плана: {{written}} из {{total}}.",
+    "chapters": "Главы",
+    "columns": {
+      "number": "№",
+      "title": "Название",
+      "pov": "Точка зрения",
+      "characters": "Персонажи",
+      "location": "Место",
+      "state": "Состояние"
+    },
+    "writtenWords": "Написано · {{words}}",
+    "charactersLabel": "Персонажи: {{names}}",
+    "selectedChapter": "Выбранная глава",
+    "whatHappens": "Что происходит",
+    "writtenDraft_one": "Написано — {{count}} слово, редакция {{draft}}",
+    "writtenDraft_few": "Написано — {{count}} слова, редакция {{draft}}",
+    "writtenDraft_many": "Написано — {{count}} слов, редакция {{draft}}",
+    "writtenDraft_other": "Написано — {{count}} слова, редакция {{draft}}",
+    "writtenUntracked_one": "Написано — {{count}} слово, редакция не указана",
+    "writtenUntracked_few": "Написано — {{count}} слова, редакция не указана",
+    "writtenUntracked_many": "Написано — {{count}} слов, редакция не указана",
+    "writtenUntracked_other": "Написано — {{count}} слова, редакция не указана",
+    "povAgrees": "Точка зрения в плане и в рукописи совпадает",
+    "povDiffers": "Точка зрения расходится: в плане {{outline}}, в рукописи {{manuscript}}",
+    "empty": "В плане пока нет глав."
+  },
+  "timeline": {
+    "events": "События",
+    "linked": "Связаны с главой",
+    "needAttention": "Требуют внимания",
+    "noChapter": "Глава не указана",
+    "chart": {
+      "title": "Хронология и порядок глав",
+      "chapterAxis": "глава ↑",
+      "timeAxis": "время →",
+      "description": "События, связанные с главой: {{events}}; по горизонтали — порядок во времени, по вертикали — номер главы. Не по порядку: {{outOfStep}}.",
+      "tooFew": "Свяжите с главами хотя бы три события, чтобы увидеть этот график.",
+      "explanation": "Когда история рассказана по порядку, точки поднимаются слева направо. Точка не по порядку рассказана раньше или позже, чем происходит."
+    },
+    "allowNonLinear": "Намеренные флешбэки можно разрешить настройкой {{setting}} в {{file}}.",
+    "empty": "Событий пока нет.",
+    "emptyHint": "События записываются в {{file}}."
+  },
+  "manuscript": {
+    "chapters": "Главы",
+    "frontMatter": "Вводные разделы",
+    "backMatter": "Заключительные разделы",
+    "part": "Часть {{number}} · {{title}}",
+    "partUntitled": "Часть {{number}}",
+    "issues_one": "{{count}} проблема",
+    "issues_few": "{{count}} проблемы",
+    "issues_many": "{{count}} проблем",
+    "issues_other": "{{count}} проблемы",
+    "empty": "Пока нет глав.",
+    "preview": "Предпросмотр",
+    "views": "Формат",
+    "book": "Книга",
+    "bookFrame": "Предпросмотр книги",
+    "fileFrame": "Предпросмотр {{file}}",
+    "updated": "Обновлено в {{time}}",
+    "noHtml": "Соберите книгу в HTML, чтобы читать её здесь.",
+    "staleChapters_one": "Это последняя сборка — с тех пор изменилась {{count}} глава.",
+    "staleChapters_few": "Это последняя сборка — с тех пор изменились {{count}} главы.",
+    "staleChapters_many": "Это последняя сборка — с тех пор изменились {{count}} глав.",
+    "staleChapters_other": "Это последняя сборка — с тех пор изменились {{count}} главы.",
+    "staleBook": "Это последняя сборка — с тех пор книга изменилась.",
+    "built": "собрано {{when}}",
+    "openFile": "Открыть файл",
+    "words": "Слова",
+    "readingTime": "Время чтения",
+    "checks": "Проверки",
+    "noProblems": "В этой главе проблем нет",
+    "longer_one": "На {{percent}} длиннее среднего ({{count}} слово)",
+    "longer_few": "На {{percent}} длиннее среднего ({{count}} слова)",
+    "longer_many": "На {{percent}} длиннее среднего ({{count}} слов)",
+    "longer_other": "На {{percent}} длиннее среднего ({{count}} слова)",
+    "shorter_one": "На {{percent}} короче среднего ({{count}} слово)",
+    "shorter_few": "На {{percent}} короче среднего ({{count}} слова)",
+    "shorter_many": "На {{percent}} короче среднего ({{count}} слов)",
+    "shorter_other": "На {{percent}} короче среднего ({{count}} слова)",
+    "openInOutline": "Открыть в плане",
+    "noOutlineEntry": "Этой главы нет в плане."
+  },
+  "collections": {
+    "entries_one": "{{count}} запись",
+    "entries_few": "{{count}} записи",
+    "entries_many": "{{count}} записей",
+    "entries_other": "{{count}} записи",
+    "order": "Порядок",
+    "byPresence": "Чаще всего",
+    "byName": "По имени",
+    "filterLabel": "Фильтр записей",
+    "filterPlaceholder": "Фильтр по имени",
+    "showing": "Показано {{shown}} из {{total}}",
+    "noMatch": "Нет подходящих записей.",
+    "chaptersAxis": "Главы {{first}} → {{last}}",
+    "appearsInChapters": "Встречается в главах {{ranges}}",
+    "appearsNowhere": "Не встречается ни в одной главе",
+    "chapterRange": "{{from}}–{{to}}",
+    "chapterCount_one": "{{count}} гл.",
+    "chapterCount_few": "{{count}} гл.",
+    "chapterCount_many": "{{count}} гл.",
+    "chapterCount_other": "{{count}} гл.",
+    "emptyTitle": "Здесь пока ничего нет.",
+    "emptyHint": "Записи хранятся в {{folder}}.",
+    "selected": "Выбранная запись",
+    "appearsIn": "Встречается в",
+    "ofChapters_one": "{{present}} из {{count}} главы",
+    "ofChapters_few": "{{present}} из {{count}} глав",
+    "ofChapters_many": "{{present}} из {{count}} глав",
+    "ofChapters_other": "{{present}} из {{count}} главы",
+    "relationships": "Связи",
+    "graphLabel": "Связи: {{name}}",
+    "moreNeighbours_one": "+ещё {{count}}",
+    "moreNeighbours_few": "+ещё {{count}}",
+    "moreNeighbours_many": "+ещё {{count}}",
+    "moreNeighbours_other": "+ещё {{count}}",
+    "reference": "{{relation}} → {{name}}",
+    "notFoundIn": "не найдено в {{folders}}",
+    "notFound": "не найдено",
+    "referencedBy": "Упоминается в",
+    "sheet": "Карточка",
+    "emptySection": "пусто"
+  },
+  "statistics": {
+    "unavailable": "Статистика недоступна, пока проект не удаётся прочитать.",
+    "tiles": {
+      "words": "Слова",
+      "readingTime": "Время чтения",
+      "chapters": "Главы",
+      "average": "Средняя глава",
+      "balance": "Баланс"
+    },
+    "variation": "разброс {{percent}}",
+    "parts": {
+      "title": "Слова по частям",
+      "noPart": "Вне частей",
+      "matter_one": "Вводные и заключительные разделы: {{count}} слово",
+      "matter_few": "Вводные и заключительные разделы: {{count}} слова",
+      "matter_many": "Вводные и заключительные разделы: {{count}} слов",
+      "matter_other": "Вводные и заключительные разделы: {{count}} слова"
+    },
+    "drafts": {
+      "title": "Редакции"
+    },
+    "frequent": {
+      "title": "Самые частые слова",
+      "note": "Служебные слова не учитываются."
+    },
+    "extremes": {
+      "title": "Самые длинные и самые короткие",
+      "longest": "Самые длинные",
+      "shortest": "Самые короткие",
+      "above": "на {{percent}} выше среднего",
+      "below": "на {{percent}} ниже среднего",
+      "atAverage": "на уровне среднего"
+    },
+    "holdings": {
+      "title": "Что есть в проекте"
+    }
+  },
+  "builds": {
+    "count_one": "{{count}} результат",
+    "count_few": "{{count}} результата",
+    "count_many": "{{count}} результатов",
+    "count_other": "{{count}} результата",
+    "nothingYet": "Пока ничего не собрано",
+    "outputs": "Результаты",
+    "open": "Открыть",
+    "openFile": "Открыть {{file}}",
+    "formats": "Настроенные форматы",
+    "formatBuilt": "{{format}} · собрано",
+    "formatNotBuilt": "{{format}} · ещё не собрано",
+    "noFormats": "Ни один формат не настроен.",
+    "formatsHint": "{{command}} собирает эти форматы. Изменить их можно в {{file}} → {{key}}.",
+    "lastBuild": "Последняя сборка",
+    "succeeded": "Собрано {{when}}",
+    "failed": "Последняя сборка завершилась ошибкой (код выхода {{code}})",
+    "failedNoCode": "Последняя сборка завершилась ошибкой",
+    "showOutput": "Показать вывод",
+    "noBuildYet": "С момента запуска панели сборок не было.",
+    "staticCopy": "{{command}} также сохраняет эту панель как страницу, которую можно открыть или передать: {{path}}."
+  },
+  "notes": {
+    "count_one": "{{count}} заметка",
+    "count_few": "{{count}} заметки",
+    "count_many": "{{count}} заметок",
+    "count_other": "{{count}} заметки",
+    "referenceCount_one": "{{count}} справочный файл",
+    "referenceCount_few": "{{count}} справочных файла",
+    "referenceCount_many": "{{count}} справочных файлов",
+    "referenceCount_other": "{{count}} справочного файла",
+    "filterLabel": "Фильтр заметок",
+    "filterPlaceholder": "Фильтр по названию или файлу",
+    "noMatch": "Нет подходящих заметок.",
+    "selected": "Выбранная заметка",
+    "reference": "Справочные материалы",
+    "referenceHint": "Файлы из {{folder}} только перечислены, здесь они не открываются.",
+    "empty": "Заметок пока нет.",
+    "emptyHint": "Заметки хранятся в {{folder}}."
+  },
+  "book": {
+    "unavailable": "Сведения о книге недоступны, пока не удаётся прочитать config.yaml.",
+    "details": "Сведения",
+    "typography": "Типографика",
+    "typographyHint": "Значения по умолчанию для типа проекта, изменённые в {{file}} → {{key}}.",
+    "printLayout": "Макет для печати",
+    "noPreset": "Не удалось определить пресет печати.",
+    "overrides": "Изменения в {{file}}",
+    "printPresetHint": "Задаётся ключом {{key}} в {{file}}.",
+    "options": "Параметры",
+    "cover": "Обложка",
+    "coverAlt": "Обложка книги «{{title}}»",
+    "noCover": "Нет изображения обложки. Укажите {{key}} в {{file}}.",
+    "themeAndFormats": "Тема и форматы",
+    "theme": "Тема",
+    "formats": "Форматы",
+    "extensions": "Расширения",
+    "kinds": {
+      "type": "Типы",
+      "format": "Форматы",
+      "preset": "Пресеты",
+      "theme": "Темы"
+    },
+    "builtIn": "Встроенные ({{count}})",
+    "inUse": "используется",
+    "extensionsHint": "Расширения берутся из папок самого проекта или из пакетов npm.",
+    "source": {
+      "builtin": "встроенное",
+      "project": "этот проект",
+      "package": "пакет npm"
+    }
+  },
+  "translations": {
+    "languages_one": "{{count}} язык",
+    "languages_few": "{{count}} языка",
+    "languages_many": "{{count}} языков",
+    "languages_other": "{{count}} языка",
+    "translationOf": "Перевод проекта {{project}}",
+    "isTranslation": "Этот проект — перевод",
+    "sourceProject": "Исходный проект",
+    "sourceLanguage": "Исходный язык",
+    "targetLanguage": "Язык перевода",
+    "followFromSource": "Откройте панель исходного проекта, чтобы следить за всеми переводами.",
+    "choose": "Выбор перевода",
+    "ofTotal": "{{done}} из {{total}}",
+    "status": {
+      "translated": "Переведено",
+      "outdated": "Устарело",
+      "untranslated": "Не переведено",
+      "missingSource": "Нет оригинала"
+    },
+    "glossary": "Глоссарий",
+    "glossaryTerms_one": "{{done}} из {{count}} термина",
+    "glossaryTerms_few": "{{done}} из {{count}} терминов",
+    "glossaryTerms_many": "{{done}} из {{count}} терминов",
+    "glossaryTerms_other": "{{done}} из {{count}} термина",
+    "noGlossary": "Глоссария нет",
+    "files": "Файлы",
+    "noFiles": "Файлов глав пока нет.",
+    "all": "Все",
+    "filterByState": "Фильтр по состоянию",
+    "showing": "Показано {{shown}} из {{total}}",
+    "commands": "В {{folder}} выполните {{commands}}.",
+    "empty": "Переводов пока нет.",
+    "emptyHint": "{{command}} создаёт перевод в {{folder}}."
+  },
+  "section": {
+    "dedication": "Посвящение",
+    "epigraph": "Эпиграф",
+    "preface": "Предисловие",
+    "foreword": "Вступление",
+    "prologue": "Пролог",
+    "epilogue": "Эпилог",
+    "afterword": "Послесловие",
+    "appendix": "Приложение",
+    "author_note": "Заметка автора"
+  },
+  "document": {
+    "synopsis": "Синопсис",
+    "backcover": "Аннотация на обложке",
+    "thesis": "Тезис",
+    "abstract": "Аннотация",
+    "outline": {
+      "plot": "Сюжет",
+      "contents": "Содержание",
+      "structure": "Структура"
+    },
+    "style": "Стиль",
+    "timeline": "Хронология",
+    "bibliography": "Библиография"
+  }
+}

@@ -1,44 +1,14 @@
 import { Command } from "commander";
-import { watch, type FSWatcher } from "node:fs";
-import { join } from "node:path";
 import { checkProject, printCheckResults } from "./check.js";
 import { loadConfig, loadChapters } from "../project/parse.js";
 import { syncProject } from "./sync.js";
 import { loadTheme } from "../support/theme.js";
 import { loadType, hasType } from "../project/project-type.js";
 import { loadTypePlugin, typeOptions as resolveTypeOptions } from "../project/type-plugin.js";
-import { assertProject, dirExists } from "../support/fs-utils.js";
+import { assertProject } from "../support/fs-utils.js";
+import { watchProject, changeAffectsBuild } from "../project/watcher.js";
 import { resolveConfiguredFormats, buildFormat as runFormatBuild } from "../formats/format-registry.js";
 import { c, icon } from "../support/ui.js";
-
-const WATCH_DIRS = [
-    ".",
-    "outline",
-    "outline/chapters",
-    "manuscript",
-    "characters",
-    "world",
-    "contributors",
-    "arguments",
-    "concepts",
-    "notes",
-    "assets",
-];
-
-const BUILD_TRIGGERS = new Set([
-    "manuscript", "config.yaml", "style.yaml", "synopsis.md",
-    "backcover.md", "assets", "contributors", "timeline.yaml",
-    "thesis.md", "abstract.md",
-]);
-
-function shouldRebuild(changedPath: string): boolean {
-    const dir = changedPath.split("/")[0];
-    return BUILD_TRIGGERS.has(dir) || BUILD_TRIGGERS.has(changedPath);
-}
-
-const DEBOUNCE_MS = 500;
-const IGNORE_FILES = new Set(["AGENTS.md"]);
-const IGNORE_DIRS = new Set(["build", "node_modules", ".git"]);
 
 function timestamp(): string {
     return c.dim(`[${new Date().toLocaleTimeString()}]`);
@@ -57,7 +27,7 @@ async function runCycle(
         console.log(`${timestamp()} ${c.magenta("changed")} ${c.cyan(changedFile)}`);
     }
 
-    const needsBuild = !changedFile || shouldRebuild(changedFile);
+    const needsBuild = !changedFile || changeAffectsBuild(changedFile);
 
     // Check
     const checkStart = Date.now();
@@ -137,54 +107,11 @@ export const watchCommand = new Command("watch")
         // Initial run
         await runCycle(projectDir);
 
-        // Build lock: finish current build, then re-run if changes arrived
-        let building = false;
-        let pendingChange: string | null = null;
-        let timer: ReturnType<typeof setTimeout> | null = null;
-
-        async function scheduleBuild(rel: string) {
-            if (building) {
-                pendingChange = rel; // will re-run after current build
-                return;
-            }
-            building = true;
-            try {
-                await runCycle(projectDir, rel);
-                // If changes arrived during build, run again
-                while (pendingChange) {
-                    const next = pendingChange;
-                    pendingChange = null;
-                    await runCycle(projectDir, next);
-                }
-            } finally {
-                building = false;
-            }
-        }
-
-        const onChange = (dir: string, filename: string | null) => {
-            if (!filename) return;
-            if (filename.startsWith(".")) return;
-            if (IGNORE_FILES.has(filename)) return;
-            if (dir === "." && IGNORE_DIRS.has(filename)) return;
-
-            const rel = dir === "." ? filename : `${dir}/${filename}`;
-
-            if (timer) clearTimeout(timer);
-            timer = setTimeout(() => scheduleBuild(rel), DEBOUNCE_MS);
-        };
-
-        const watchers: FSWatcher[] = [];
-        for (const dir of WATCH_DIRS) {
-            const fullPath = join(projectDir, dir);
-            if (await dirExists(fullPath)) {
-                const w = watch(fullPath, (_eventType: string, filename: string | null) => onChange(dir, filename));
-                watchers.push(w);
-            }
-        }
+        const watcher = await watchProject(projectDir, (changedPath) => runCycle(projectDir, changedPath));
 
         process.on("SIGINT", () => {
             console.log(`\n\n${icon.done} ${c.dim("Stopping watch.")}\n`);
-            for (const w of watchers) w.close();
+            watcher.close();
             process.exit(0);
         });
     });

@@ -1,0 +1,36 @@
+.meter {
+    display: block;
+    background: var(--color-border);
+}
+
+.meter--regular {
+    height: 8px;
+    border-radius: var(--radius-small);
+}
+
+.meter--thin {
+    height: 6px;
+    border-radius: 3px;
+}
+
+.meter__fill {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+}
+
+.meter__fill--accent {
+    background: var(--color-accent);
+}
+
+.meter__fill--strong {
+    background: var(--color-accent-strong);
+}
+
+.meter__fill--mid {
+    background: var(--color-accent-mid);
+}
+
+.meter__fill--error {
+    background: var(--color-error);
+}

@@ -1,0 +1,165 @@
+/* About 62% for the settings and 38% for cover, theme and extensions; on a narrow screen the side comes under. */
+.book__columns {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--space-6);
+}
+
+.book__main {
+    flex: 62 1 460px;
+    min-inline-size: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+}
+
+.book__side {
+    flex: 38 1 300px;
+    min-inline-size: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+}
+
+/* The cover in a 3:4 well, whole: an image is never cropped here. */
+.book-cover {
+    aspect-ratio: 3 / 4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-9);
+    border-radius: var(--radius-medium);
+    background: var(--color-well);
+    overflow: hidden;
+}
+
+.book-cover__path {
+    align-self: flex-start;
+    max-inline-size: 100%;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 3px var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    color: var(--color-text-muted);
+}
+
+.book-cover__file {
+    min-inline-size: 0;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+    unicode-bidi: isolate;
+}
+
+.book-options__group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+/* A name as the files write it, then where it comes from. */
+.extension-chip {
+    gap: var(--space-3);
+    color: var(--color-text);
+}
+
+.extension-chip__name {
+    font-weight: 600;
+    unicode-bidi: isolate;
+}
+
+.source-tag {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 0 var(--space-3);
+    border-radius: var(--radius-large);
+    background: var(--color-page);
+    color: var(--color-text-muted);
+    white-space: nowrap;
+}
+
+.source-tag--project,
+.source-tag--package {
+    background: var(--color-accent-soft);
+    color: var(--color-accent-strong);
+}
+
+/* Extensions by kind */
+
+.extension-kind {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.extension-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.extension-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    min-height: 34px;
+    padding: var(--space-1) var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+}
+
+.extension-row--active {
+    border-color: var(--color-ok-soft);
+    background: var(--color-ok-soft);
+}
+
+.extension-row__name {
+    min-inline-size: 0;
+    font-size: 13px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    unicode-bidi: isolate;
+}
+
+.extension-row__in-use {
+    margin-inline-start: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-ok);
+}
+
+.extension-kind__builtin {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.extension-kind__summary {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-1) 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-accent-strong);
+    cursor: pointer;
+    list-style: none;
+}
+
+.extension-kind__summary::-webkit-details-marker {
+    display: none;
+}
+
+.extension-kind__builtin[open] > .extension-kind__summary {
+    margin-block-end: var(--space-2);
+}

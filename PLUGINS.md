@@ -88,6 +88,33 @@ If omitted:
 - `definition` defaults to `type.yaml`
 - `entry` defaults to the package entrypoint
 
+### Cross-references in `type.yaml`
+
+Each folder under `schemas` may declare two optional keys that `wk check` uses to find broken links between entries, and two presentation hints:
+
+- `key`: the frontmatter field that names an entry of this folder (for example `name` for characters)
+- `references`: the fields that must name an entry of other folders, as `field: folder`, or `field: { to: folder or [folders], label: word }`; `label` is the word used in the warning and defaults to the field name
+- `label`: the name shown for the folder's entries, for example `Characters`; without it the folder's last path segment is used, with a capital first letter
+- `icon`: an icon name a reader such as the dashboard may show next to the label, for example `characters`
+
+A value may be a string, a list of strings, or a list of objects that hold the name in `character`, `name` or `target`. Matching ignores case and surrounding spaces. A target folder without `key` contributes no names.
+
+```yaml
+schemas:
+    manuscript:
+        required: [title]
+        optional: [pov, location]
+        references:
+            pov: characters
+            location: { to: [world, places], label: place }
+    characters:
+        label: Characters
+        icon: characters
+        required: [name]
+        optional: []
+        key: name
+```
+
 ### Runtime contract
 
 ```ts
@@ -136,6 +163,8 @@ Build hooks also receive:
   { level: "error", message: "..." }
 ]
 ```
+
+An issue may also carry `code` (a stable id such as `"screenplay.scene.missing"`), `area` (`structure`, `syntax`, `config`, `frontmatter`, `references`, `timeline`, `drafts`, `text`, `plugins` or `other`), `file` (project-relative, forward slashes), `line` and `entry` (the 1-based position, inside `file`, of the entry the issue is about, such as an event of `timeline.yaml`). Issues without them get `code: "plugin.check"` and `area: "plugins"`; `wk check --json` prints them all.
 
 ### Example
 

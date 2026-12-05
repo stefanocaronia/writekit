@@ -69,6 +69,14 @@ wk build html
 
 Open the generated file in `build/` with your browser. That's your book.
 
+### 5. See the whole project
+
+```bash
+wk dashboard
+```
+
+A dashboard opens in your browser: your plan, chapters with a live preview of the book, characters and places, the timeline, statistics and anything that needs fixing. It only shows — it never changes your files — and it updates while you write. See [Dashboard](#dashboard).
+
 ## What's inside a project
 
 When you create a project, writekit generates this structure:
@@ -282,7 +290,40 @@ Each target is a full writekit project — `wk check` and `wk build` work on it 
 | `wk check` | Validate your project — checks missing files, broken YAML, naming issues, and explicit cross-references |
 | `wk watch` | Watch for changes and rebuild all formats from `build_formats` in config. Reloads config on every change. |
 | `wk sync` | Synchronize derived fields — contributor roles, AGENTS.md, reports |
-| `wk stats` | Show detailed statistics — word count, reading time, chapter balance, word frequency |
+| `wk stats` | Show detailed statistics — word count, reading time, chapter balance, word frequency (`--json` for machine-readable output) |
+
+### Dashboard
+
+`wk dashboard` opens the project dashboard in your browser. It is read-only — it never changes your files — and updates by itself while you write. Its only actions are "check again" and "build".
+
+What it shows depends on the project type; for a novel:
+
+| Screen | What it shows |
+|---|---|
+| Overview | Words, chapters written, drafts, the length of each chapter, the main problems, what changed since the last build |
+| Plan | The planning documents — synopsis, plot with its acts, back cover, style — each readable in full, with the ones still missing or unreadable |
+| Book | The details of `config.yaml`, the cover, typography, print layout, theme, formats and the extensions in use |
+| Manuscript | Chapters by part with front and back matter, and a live preview of the book as `wk build html` would make it, rendered in memory without touching `build/` |
+| Outline | The chapter-by-chapter plan with POV, characters and location, compared with what is written |
+| Timeline | Events in chronological order linked to their chapters, and where the telling departs from the chronology |
+| Characters, Locations… | One screen per collection of the project type (arguments and concepts for an essay): each entry with the chapters it appears in, its relationships and its sheet |
+| Notes | Your notes, readable, and the reference files |
+| Problems | Everything `wk check` finds, filtered by severity and area, with a hint on how to fix it |
+| Statistics | Totals, words by part, drafts, most used words, longest and shortest chapters |
+| Translations | Progress of each translation: translated, out of date, not translated, glossary |
+| Builds | The built files with their state, and the output of the last build |
+
+| Command | What it does |
+|---|---|
+| `wk dashboard` | Start the dashboard in the background, open it in the browser and return at once. Run it again to reopen the one already running. |
+| `wk dashboard --port <number>` | First port to try (default: the last one used, else 4173; the next 20 are tried when it is taken) |
+| `wk dashboard --no-open` | Only print the address, do not open the browser |
+| `wk dashboard --foreground` | Run the server in this terminal until Ctrl+C |
+| `wk dashboard --stop` | Stop the dashboard of this project |
+
+The server listens only on this computer (`127.0.0.1`) and keeps running until `wk dashboard --stop` or a restart. Its address and process are recorded in `.writekit/dashboard.json`, its output in `.writekit/dashboard.log`.
+
+Where no browser can reach a server, `wk build` also writes a static copy of the dashboard, `build/dashboard/index.html`: a single file you can open anywhere, showing the project as it was at that build.
 
 ### Themes
 
@@ -510,6 +551,13 @@ Other fields (subtitle, genre, ISBN, publisher, etc.) are optional and used in t
 
 If you place a `cover.jpg` or `cover.png` in the `assets/` folder, it will automatically appear in all output formats. You can also set `cover: path/to/image` in config.yaml.
 
+The live dashboard (`wk dashboard`) links each file to your editor. Choose which one with `dashboard.editor`: `vscode` (the default), `cursor`, or `none` for no links. `wk check` warns about any other value.
+
+```yaml
+dashboard:
+  editor: cursor
+```
+
 ### Print presets
 
 The optional `print_preset` field in config.yaml controls page size, margins, and print layout features:
@@ -616,6 +664,10 @@ The `language` field controls editorial labels ("Table of Contents", "Colophon",
 
 Chinese and Japanese use native numerals for parts and chapters (第一部, 第一章). Korean uses 제1부, 제1장.
 
+#### Dashboard languages
+
+The project dashboard is translated into the same languages, with a language menu at the bottom of its left column; Arabic is laid out right to left. To improve a translation or add a language, in writekit or in your own project, see [Dashboard translations](docs/dashboard-translations.md).
+
 ### style.yaml
 
 Writing rules that help keep your text consistent:
@@ -708,7 +760,19 @@ const result = await buildFormat("html", "./my-novel", config, chapters, theme);
 const { warnings, errors } = await checkProject("./my-novel");
 ```
 
-Available exports include project loading (`loadConfig`, `loadChapters`, `loadContributors`, `loadParts`), build (`buildFormat`, `hasFormat`, `allFormatNames`), validation (`checkProject`, `syncProject`), typography (`loadTypography`), type system (`loadType`, `allTypeNames`), presets (`getPreset`, `resolvePrintPreset`), translation functions, and utilities (`fileExists`, `slugify`, `supportedLanguages`).
+`loadProjectSnapshot` reads a whole project into one JSON-serialisable object, without writing anything: project details, the planning documents (synopsis, plot, style and the other files the type declares, each with its state: written, still the sample, missing or invalid), chapters, outline, the type's collections (characters, locations, arguments… with their references and where they appear), timeline, notes, statistics, `wk check` issues, build outputs and the changes since the last build. A broken project still gives a snapshot, with the problems in `check`.
+
+The snapshot also carries each note's Markdown, the files of `reference/` (listed, not read), the book's setup (`book`: config, cover, typography, theme, print preset, build formats and every type, format, preset and theme available, the active ones marked) and the translations (`translations` inside `translations/`, `translationOf` when the project is itself one). Their loaders are exported too: `loadBookDetails`, `loadReferenceMaterial`, `loadTranslations`, `loadTranslationSource`.
+
+```js
+import { loadProjectSnapshot } from "writekit";
+
+const snapshot = await loadProjectSnapshot("./my-novel");
+console.log(snapshot.project.title, snapshot.check.errors);
+for (const item of snapshot.navigation) console.log(item.label, item.count ?? "");
+```
+
+Available exports include project loading (`loadConfig`, `loadChapters`, `loadContributors`, `loadParts`), build (`buildFormat`, `hasFormat`, `allFormatNames`), validation (`checkProject`, `syncProject`), project snapshot (`loadProjectSnapshot`, `loadCollections`, `loadPlanningDocuments`), typography (`loadTypography`), type system (`loadType`, `allTypeNames`), presets (`getPreset`, `resolvePrintPreset`), translation functions, and utilities (`fileExists`, `slugify`, `supportedLanguages`).
 
 See [src/index.ts](./src/index.ts) for the complete list.
 

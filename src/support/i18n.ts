@@ -643,7 +643,8 @@ const catalog: Record<string, Labels> = {
  */
 export const supportedLanguages = Object.keys(catalog);
 
-const nativeNames: Record<string, string> = {
+/** Each supported language named in itself: "Italiano", "العربية". */
+export const nativeNames: Record<string, string> = {
     en: "English",
     it: "Italiano",
     fr: "Français",

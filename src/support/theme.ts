@@ -75,6 +75,8 @@ export interface ThemeInfo {
     description: string;
     author: string;
     location: "builtin" | "local";
+    /** The theme's folder, the name `theme:` in config.yaml refers to. */
+    folder: string;
 }
 
 function localThemesDir(projectDir: string): string {
@@ -113,10 +115,27 @@ async function readThemeInfo(
             description: data.description || "",
             author: data.author || "",
             location,
+            folder: name,
         };
     } catch {
-        return { name, description: "", author: "", location };
+        return { name, description: "", author: "", location, folder: name };
     }
+}
+
+/** The theme `loadTheme(themeName)` uses and where it is, looked up the same way but without loading it: an unknown theme is the builtin default. */
+export async function resolveThemeLocation(
+    themeName = "default",
+    projectDir?: string,
+): Promise<{ name: string; location: "builtin" | "local" }> {
+    if (projectDir && await dirExists(join(localThemesDir(projectDir), themeName))) {
+        return { name: themeName, location: "local" };
+    }
+
+    if (await dirExists(join(BUILTIN_THEMES_DIR, themeName))) {
+        return { name: themeName, location: "builtin" };
+    }
+
+    return { name: "default", location: "builtin" };
 }
 
 export async function loadTheme(

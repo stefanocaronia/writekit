@@ -1,0 +1,555 @@
+{
+  "common": {
+    "untitledProject": "बिना शीर्षक का प्रोजेक्ट",
+    "language": "भाषा",
+    "live": "लाइव · {{time}} पर अपडेट",
+    "snapshot": "स्नैपशॉट · {{date}}",
+    "disconnected": "डैशबोर्ड अब नहीं चल रहा है। इसे वापस लाने के लिए प्रोजेक्ट फ़ोल्डर में {{command}} चलाएँ।",
+    "notFound": "नहीं मिला",
+    "wordDelta_one": "{{delta}} शब्द",
+    "wordDelta_other": "{{delta}} शब्द",
+    "readingMinutes": "{{minutes}} मिनट",
+    "readingHours": "{{hours}} घंटे",
+    "readingHoursMinutes": "{{hours}} घं {{minutes}} मि",
+    "summary": "सारांश",
+    "words_one": "{{count}} शब्द",
+    "words_other": "{{count}} शब्द",
+    "chapters_one": "{{count}} अध्याय",
+    "chapters_other": "{{count}} अध्याय",
+    "events_one": "{{count}} घटना",
+    "events_other": "{{count}} घटनाएँ",
+    "edited": "संपादित {{when}}",
+    "chapterNumber": "अध्याय {{number}}",
+    "chapterChip": "अध्या. {{number}} · {{title}}",
+    "chapterChipUntitled": "अध्या. {{number}}",
+    "notWrittenYet": "अभी लिखा नहीं गया",
+    "nothingWritten": "अभी कुछ लिखा नहीं गया।",
+    "needsAttention": "ध्यान देना है",
+    "seeInProblems": "समस्याएँ में देखें",
+    "kilobytes": "{{size}} KB",
+    "megabytes": "{{size}} MB",
+    "openInEditor": "एडिटर में खोलें",
+    "openInEditorFile": "{{file}} को एडिटर में खोलें"
+  },
+  "level": {
+    "error": "त्रुटि",
+    "warning": "चेतावनी"
+  },
+  "navigation": {
+    "label": "प्रोजेक्ट",
+    "groups": {
+      "project": "प्रोजेक्ट",
+      "world": "दुनिया",
+      "quality": "गुणवत्ता",
+      "output": "आउटपुट"
+    },
+    "overview": "अवलोकन",
+    "plan": "योजना",
+    "book": "पुस्तक",
+    "manuscript": "पांडुलिपि",
+    "outline": "रूपरेखा",
+    "timeline": "समयरेखा",
+    "notes": "नोट्स",
+    "problems": "समस्याएँ",
+    "statistics": "आँकड़े",
+    "translations": "अनुवाद",
+    "builds": "बिल्ड"
+  },
+  "projectType": {
+    "novel": "उपन्यास",
+    "essay": "निबंध",
+    "paper": "शोध-पत्र",
+    "collection": "संग्रह"
+  },
+  "collection": {
+    "characters": "पात्र",
+    "world": "स्थान",
+    "arguments": "तर्क",
+    "concepts": "अवधारणाएँ",
+    "contributors": "योगदानकर्ता"
+  },
+  "collectionUnit": {
+    "characters_one": "पात्र",
+    "characters_other": "पात्र",
+    "world_one": "स्थान",
+    "world_other": "स्थान",
+    "arguments_one": "तर्क",
+    "arguments_other": "तर्क",
+    "concepts_one": "अवधारणा",
+    "concepts_other": "अवधारणाएँ",
+    "contributors_one": "योगदानकर्ता",
+    "contributors_other": "योगदानकर्ता"
+  },
+  "area": {
+    "structure": "संरचना",
+    "syntax": "सिंटैक्स",
+    "config": "कॉन्फ़िगरेशन",
+    "frontmatter": "फ्रंटमैटर",
+    "references": "संदर्भ",
+    "timeline": "समयरेखा",
+    "drafts": "ड्राफ़्ट",
+    "text": "पाठ",
+    "plugins": "प्लगइन",
+    "other": "अन्य"
+  },
+  "overview": {
+    "theme": "थीम {{theme}}",
+    "preset": "प्रीसेट {{preset}}",
+    "by": "लेखक: {{authors}}",
+    "buildAll": "सब बिल्ड करें",
+    "building": "बिल्ड हो रहा है…",
+    "openPreview": "पूर्वावलोकन खोलें",
+    "keyFigures": "मुख्य आँकड़े",
+    "words": {
+      "label": "शब्द",
+      "readingTime": "पढ़ने का समय {{time}}",
+      "unavailable": "आँकड़े उपलब्ध नहीं हैं"
+    },
+    "chapters": {
+      "label": "लिखे गए अध्याय",
+      "ofOutlined_one": "रूपरेखा के {{count}} में से",
+      "ofOutlined_other": "रूपरेखा के {{count}} में से",
+      "unit_one": "अध्याय",
+      "unit_other": "अध्याय"
+    },
+    "drafts": {
+      "label": "ड्राफ़्ट ट्रैकिंग",
+      "notUsed": "उपयोग में नहीं",
+      "noDraftNumbers": "किसी अध्याय में ड्राफ़्ट संख्या नहीं है",
+      "ofChapters_one": "{{count}} अध्याय में से",
+      "ofChapters_other": "{{count}} अध्यायों में से",
+      "latest": "नवीनतम ड्राफ़्ट {{draft}}",
+      "average": "औसत {{average}}"
+    },
+    "world": {
+      "label": "दुनिया",
+      "entries": "{{count}} {{collection}}",
+      "timelineEvents_one": "{{count}} समयरेखा घटना",
+      "timelineEvents_other": "{{count}} समयरेखा घटनाएँ"
+    },
+    "problems": {
+      "none": "कोई समस्या नहीं",
+      "nothingFound": "wk check को ठीक करने लायक कुछ नहीं मिला",
+      "errors_one": "त्रुटि",
+      "errors_other": "त्रुटियाँ",
+      "warnings_one": "{{count}} चेतावनी · सब देखें",
+      "warnings_other": "{{count}} चेतावनियाँ · सब देखें",
+      "viewAll": "सब देखें ({{count}})",
+      "nothingToFix": "ठीक करने को कुछ नहीं"
+    },
+    "chart": {
+      "title": "अध्याय की लंबाई",
+      "empty": "अभी कोई अध्याय नहीं",
+      "average": "औसत {{words}}",
+      "draft": "ड्राफ़्ट {{draft}}",
+      "draftRange": "ड्राफ़्ट {{from}}–{{to}}",
+      "notTracked": "ट्रैक नहीं",
+      "description": "प्रति अध्याय शब्द, {{first}} से {{last}} तक। सबसे लंबा अध्याय {{longest}}, {{longestWords}} शब्द; सबसे छोटा अध्याय {{shortest}}, {{shortestWords}} शब्द। औसत {{average}}।",
+      "wellBalanced": "अच्छा संतुलन",
+      "somewhatUneven": "थोड़ा असमान",
+      "veryUneven": "बहुत असमान",
+      "balance": "{{verdict}} — {{variation}} अंतर।",
+      "longest_one": "अध्याय {{chapter}} सबसे लंबा है ({{count}} शब्द)।",
+      "longest_other": "अध्याय {{chapter}} सबसे लंबा है ({{count}} शब्द)।"
+    },
+    "changes": {
+      "title": "पिछले बिल्ड के बाद से",
+      "noBuild": "अभी कोई बिल्ड नहीं",
+      "nothingChanged": "पिछले बिल्ड के बाद कुछ नहीं बदला",
+      "added": "जोड़ा गया",
+      "removed": "हटाया गया",
+      "modified": "बदला गया",
+      "more_one": "और {{count}} अन्य",
+      "more_other": "और {{count}} अन्य",
+      "comparedWith": "{{date}} के बिल्ड से तुलना"
+    },
+    "mostPresent": {
+      "title": "सबसे अधिक मौजूद · {{collection}}",
+      "chapters": "{{count}} अध्या."
+    },
+    "output": {
+      "title": "आउटपुट",
+      "nothingBuilt": "अभी कुछ बिल्ड नहीं हुआ — {{command}} चलाएँ",
+      "upToDate": "अद्यतन",
+      "outOfDate": "पुराना",
+      "behind_one": "{{count}} अध्याय पीछे",
+      "behind_other": "{{count}} अध्याय पीछे"
+    }
+  },
+  "problems": {
+    "kicker": "गुणवत्ता · wk check · पिछली बार {{when}}",
+    "copy": "टेक्स्ट के रूप में कॉपी करें",
+    "copied": "कॉपी हो गया",
+    "copyFailed": "कॉपी नहीं हो सका",
+    "checkAgain": "फिर से जाँचें",
+    "issues": "समस्याएँ",
+    "showing": "{{total}} में से {{shown}} दिखाई जा रही हैं",
+    "noMatch": "इन फ़िल्टरों के साथ यहाँ कुछ नहीं है।",
+    "summary": "सारांश",
+    "errors": "त्रुटियाँ",
+    "errorsNote": "साफ़ बिल्ड को रोकती हैं",
+    "warnings": "चेतावनियाँ",
+    "warningsNote": "बिल्ड फिर भी चलता है",
+    "filesAffected": "प्रभावित फ़ाइलें",
+    "filesNote": "कम से कम एक समस्या वाली",
+    "filesClean": "सभी फ़ाइलें ठीक हैं",
+    "cleanAreas": "बिना समस्या वाले क्षेत्र",
+    "ofAreas": "{{total}} में से",
+    "areasReporting_one": "{{count}} क्षेत्र में समस्याएँ हैं",
+    "areasReporting_other": "{{count}} क्षेत्रों में समस्याएँ हैं",
+    "allClean": "सभी क्षेत्र ठीक हैं",
+    "all": "सभी",
+    "filterByLevel": "स्तर से फ़िल्टर करें",
+    "filterByArea": "क्षेत्र से फ़िल्टर करें",
+    "byArea": "क्षेत्र के अनुसार",
+    "byAreaDescription": "क्षेत्र के अनुसार समस्याएँ: {{list}}।",
+    "areaIssues_one": "{{area}}: {{count}} समस्या",
+    "areaIssues_other": "{{area}}: {{count}} समस्याएँ",
+    "everyAreaReports": "हर क्षेत्र में कुछ न कुछ है।",
+    "footnote": "चेतावनियाँ बिल्ड नहीं रोकतीं; त्रुटियाँ रोकती हैं।",
+    "noProblems": "कोई समस्या नहीं। {{command}} को ठीक करने लायक कुछ नहीं मिला।",
+    "run": "चलाएँ: {{command}}",
+    "theFile": "फ़ाइल",
+    "theField": "फ़ील्ड"
+  },
+  "placeholder": {
+    "later": "यह स्क्रीन डैशबोर्ड के किसी अगले संस्करण में आएगी।",
+    "noSuchScreen": "इस प्रोजेक्ट में ऐसी कोई स्क्रीन नहीं है।"
+  },
+  "hints": {
+    "structure": {
+      "file": {
+        "missing": "प्रोजेक्ट फ़ोल्डर में {{file}} बनाएँ: इस प्रोजेक्ट प्रकार को इसकी ज़रूरत है।"
+      },
+      "directory": {
+        "missing": "प्रोजेक्ट फ़ोल्डर में {{folder}} फ़ोल्डर बनाएँ: यह प्रोजेक्ट प्रकार अपनी फ़ाइलें वहीं रखता है।"
+      },
+      "naming": {
+        "manuscript": "अध्याय फ़ाइलों के नाम NN-slug.md होते हैं; फिर से क्रमांकन उन्हें क्रम से नया नाम देता है।",
+        "outline": "रूपरेखा फ़ाइलों के नाम NN.md होते हैं; फिर से क्रमांकन उन्हें क्रम से नया नाम देता है।"
+      }
+    },
+    "syntax": {
+      "yaml": {
+        "invalid": "पंक्ति {{line}} पर YAML ठीक करें; जब तक यह सही ढंग से पढ़ी न जाए, {{file}} को अनदेखा किया जाता है।",
+        "invalidNoLine": "YAML ठीक करें; जब तक यह सही ढंग से पढ़ी न जाए, {{file}} को अनदेखा किया जाता है।"
+      }
+    },
+    "frontmatter": {
+      "missing": "फ़ाइल के ऊपर, दो --- पंक्तियों के बीच फ्रंटमैटर ब्लॉक जोड़ें।",
+      "field": {
+        "missing": "फ्रंटमैटर में {{field}} जोड़ें।",
+        "unknown": "{{field}} जाँचें: यह टाइपिंग की गलती है, या ऐसा फ़ील्ड जिसे यह प्रोजेक्ट प्रकार नहीं जानता।"
+      }
+    },
+    "references": {
+      "missing": "प्रविष्टि जोड़ें, या किसी मौजूदा प्रविष्टि का सटीक नाम इस्तेमाल करें।",
+      "contributor": {
+        "no-sheet": "contributors/ में इस योगदानकर्ता के लिए एक शीट जोड़ें, उसी नाम से जो config.yaml में है।"
+      }
+    },
+    "drafts": {
+      "missing": "फ्रंटमैटर में draft: 1 जोड़ें।",
+      "invalid": "draft को पूर्ण संख्या पर सेट करें: पहले ड्राफ़्ट के लिए 1, दूसरे के लिए 2, इत्यादि।"
+    },
+    "timeline": {
+      "chapter": {
+        "missing": "घटना ऐसे अध्याय की ओर इशारा करती है जो अभी लिखा नहीं गया; यह इंतज़ार कर सकती है, या किसी दूसरे अध्याय की ओर इशारा कर सकती है।"
+      },
+      "order": "अगर जानबूझकर है तो ठीक है: config.yaml में type_options.timeline.allow_non_linear: true सेट करें।"
+    },
+    "config": {
+      "theme": {
+        "unknown": "config.yaml में theme को उपलब्ध थीम में से किसी एक पर सेट करें।"
+      },
+      "format": {
+        "unknown": "उपलब्ध फ़ॉर्मैट में से कोई एक इस्तेमाल करें, या वह प्लगइन इंस्टॉल करें जो यह फ़ॉर्मैट जोड़ता है।"
+      },
+      "preset": {
+        "unknown": "config.yaml में print_preset को उपलब्ध प्रीसेट में से किसी एक पर सेट करें।"
+      }
+    }
+  },
+  "plan": {
+    "documentCount_one": "{{count}} योजना दस्तावेज़",
+    "documentCount_other": "{{count}} योजना दस्तावेज़",
+    "attention_one": "{{count}} पर ध्यान देना है",
+    "attention_other": "{{count}} पर ध्यान देना है",
+    "documents": "दस्तावेज़",
+    "chapterOutline": "अध्यायों की रूपरेखा",
+    "acts_one": "{{count}} अंक",
+    "acts_other": "{{count}} अंक",
+    "missing": "मौजूद नहीं",
+    "cannotBeRead": "पढ़ा नहीं जा सकता",
+    "dependsOnType": "किसी प्रोजेक्ट में कौन-से दस्तावेज़ होते हैं, यह उसके प्रकार पर निर्भर है।",
+    "sample": "यह अभी भी writekit का बनाया नमूना पाठ है।",
+    "act": "अंक {{number}}",
+    "empty": "इस प्रोजेक्ट में कोई योजना दस्तावेज़ नहीं है।"
+  },
+  "outline": {
+    "outlined": "रूपरेखा में",
+    "written": "लिखे गए",
+    "toWrite": "लिखने बाकी",
+    "progress": "प्रगति",
+    "progressCount": "{{total}} में से {{written}} लिखे गए",
+    "progressDescription": "रूपरेखा के लिखे गए अध्याय: {{total}} में से {{written}}।",
+    "chapters": "अध्याय",
+    "columns": {
+      "number": "#",
+      "title": "शीर्षक",
+      "pov": "दृष्टिकोण",
+      "characters": "पात्र",
+      "location": "स्थान",
+      "state": "स्थिति"
+    },
+    "writtenWords": "लिखा गया · {{words}}",
+    "charactersLabel": "पात्र: {{names}}",
+    "selectedChapter": "चुना गया अध्याय",
+    "whatHappens": "क्या होता है",
+    "writtenDraft_one": "लिखा गया — {{count}} शब्द, ड्राफ़्ट {{draft}}",
+    "writtenDraft_other": "लिखा गया — {{count}} शब्द, ड्राफ़्ट {{draft}}",
+    "writtenUntracked_one": "लिखा गया — {{count}} शब्द, ड्राफ़्ट ट्रैक नहीं",
+    "writtenUntracked_other": "लिखा गया — {{count}} शब्द, ड्राफ़्ट ट्रैक नहीं",
+    "povAgrees": "रूपरेखा और पांडुलिपि का दृष्टिकोण एक है",
+    "povDiffers": "दृष्टिकोण अलग है: रूपरेखा में {{outline}}, पांडुलिपि में {{manuscript}}",
+    "empty": "रूपरेखा में अभी कोई अध्याय नहीं।"
+  },
+  "timeline": {
+    "events": "घटनाएँ",
+    "linked": "किसी अध्याय से जुड़ी",
+    "needAttention": "ध्यान देना है",
+    "noChapter": "अभी कोई अध्याय नहीं",
+    "chart": {
+      "title": "कालक्रम और अध्यायों का क्रम",
+      "chapterAxis": "अध्याय ↑",
+      "timeAxis": "समय →",
+      "description": "किसी अध्याय से जुड़ी घटनाएँ: {{events}}, क्षैतिज रूप से समय के क्रम में और लंबवत रूप से अध्याय संख्या के अनुसार। क्रम से बाहर: {{outOfStep}}।",
+      "tooFew": "यह चार्ट देखने के लिए कम से कम तीन घटनाओं को अध्यायों से जोड़ें।",
+      "explanation": "जब कहानी क्रम से कही जाती है तो बिंदु बाएँ से दाएँ ऊपर चढ़ते हैं। क्रम से बाहर का बिंदु घटने से पहले या बाद में कहा गया है।"
+    },
+    "allowNonLinear": "जानबूझकर रखे गए फ़्लैशबैक की अनुमति {{file}} में {{setting}} से दी जा सकती है।",
+    "empty": "अभी कोई घटना नहीं।",
+    "emptyHint": "घटनाएँ {{file}} में लिखी जाती हैं।"
+  },
+  "manuscript": {
+    "chapters": "अध्याय",
+    "frontMatter": "प्रारंभिक पृष्ठ",
+    "backMatter": "अंतिम पृष्ठ",
+    "part": "भाग {{number}} · {{title}}",
+    "partUntitled": "भाग {{number}}",
+    "issues_one": "{{count}} समस्या",
+    "issues_other": "{{count}} समस्याएँ",
+    "empty": "अभी कोई अध्याय नहीं।",
+    "preview": "पूर्वावलोकन",
+    "views": "प्रारूप",
+    "book": "पुस्तक",
+    "bookFrame": "पुस्तक का पूर्वावलोकन",
+    "fileFrame": "{{file}} का पूर्वावलोकन",
+    "updated": "{{time}} पर अपडेट हुआ",
+    "noHtml": "इसे यहाँ पढ़ने के लिए पुस्तक को HTML में बिल्ड करें।",
+    "staleChapters_one": "यह आख़िरी बिल्ड है — तब से {{count}} अध्याय बदला है।",
+    "staleChapters_other": "यह आख़िरी बिल्ड है — तब से {{count}} अध्याय बदले हैं।",
+    "staleBook": "यह आख़िरी बिल्ड है — तब से पुस्तक बदल गई है।",
+    "built": "{{when}} बिल्ड हुआ",
+    "openFile": "फ़ाइल खोलें",
+    "words": "शब्द",
+    "readingTime": "पढ़ने का समय",
+    "checks": "जाँच",
+    "noProblems": "इस अध्याय में कोई समस्या नहीं",
+    "longer_one": "{{count}} शब्द के औसत से {{percent}} लंबा",
+    "longer_other": "{{count}} शब्दों के औसत से {{percent}} लंबा",
+    "shorter_one": "{{count}} शब्द के औसत से {{percent}} छोटा",
+    "shorter_other": "{{count}} शब्दों के औसत से {{percent}} छोटा",
+    "openInOutline": "रूपरेखा में खोलें",
+    "noOutlineEntry": "यह अध्याय रूपरेखा में नहीं है।"
+  },
+  "collections": {
+    "entries_one": "{{count}} प्रविष्टि",
+    "entries_other": "{{count}} प्रविष्टियाँ",
+    "order": "क्रम",
+    "byPresence": "सबसे अधिक मौजूद",
+    "byName": "नाम",
+    "filterLabel": "प्रविष्टियाँ फ़िल्टर करें",
+    "filterPlaceholder": "नाम से फ़िल्टर करें",
+    "showing": "{{total}} में से {{shown}} दिखाई जा रही हैं",
+    "noMatch": "कोई प्रविष्टि मेल नहीं खाती।",
+    "chaptersAxis": "अध्याय {{first}} → {{last}}",
+    "appearsInChapters": "अध्याय {{ranges}} में मौजूद",
+    "appearsNowhere": "किसी अध्याय में मौजूद नहीं",
+    "chapterRange": "{{from}}–{{to}}",
+    "chapterCount_one": "{{count}} अध्या.",
+    "chapterCount_other": "{{count}} अध्या.",
+    "emptyTitle": "यहाँ अभी कुछ नहीं है।",
+    "emptyHint": "प्रविष्टियाँ {{folder}} में रहती हैं।",
+    "selected": "चुनी गई प्रविष्टि",
+    "appearsIn": "कहाँ मौजूद",
+    "ofChapters_one": "{{count}} अध्याय में से {{present}}",
+    "ofChapters_other": "{{count}} अध्यायों में से {{present}}",
+    "relationships": "संबंध",
+    "graphLabel": "{{name}} के संबंध",
+    "moreNeighbours_one": "+{{count}} और",
+    "moreNeighbours_other": "+{{count}} और",
+    "reference": "{{relation}} → {{name}}",
+    "notFoundIn": "{{folders}} में नहीं मिला",
+    "notFound": "नहीं मिला",
+    "referencedBy": "इनमें उल्लेख",
+    "sheet": "विवरण पत्र",
+    "emptySection": "खाली"
+  },
+  "statistics": {
+    "unavailable": "जब तक प्रोजेक्ट पढ़ा नहीं जा सकता, आँकड़े उपलब्ध नहीं हैं।",
+    "tiles": {
+      "words": "शब्द",
+      "readingTime": "पढ़ने का समय",
+      "chapters": "अध्याय",
+      "average": "औसत अध्याय",
+      "balance": "संतुलन"
+    },
+    "variation": "{{percent}} विचलन",
+    "parts": {
+      "title": "भाग के अनुसार शब्द",
+      "noPart": "किसी भाग में नहीं",
+      "matter_one": "प्रारंभिक और अंतिम पृष्ठ: {{count}} शब्द",
+      "matter_other": "प्रारंभिक और अंतिम पृष्ठ: {{count}} शब्द"
+    },
+    "drafts": {
+      "title": "ड्राफ़्ट"
+    },
+    "frequent": {
+      "title": "सबसे ज़्यादा इस्तेमाल हुए शब्द",
+      "note": "आम शब्द शामिल नहीं किए गए हैं।"
+    },
+    "extremes": {
+      "title": "सबसे लंबे और सबसे छोटे",
+      "longest": "सबसे लंबे",
+      "shortest": "सबसे छोटे",
+      "above": "औसत से {{percent}} ज़्यादा",
+      "below": "औसत से {{percent}} कम",
+      "atAverage": "औसत के बराबर"
+    },
+    "holdings": {
+      "title": "प्रोजेक्ट में क्या है"
+    }
+  },
+  "builds": {
+    "count_one": "{{count}} आउटपुट",
+    "count_other": "{{count}} आउटपुट",
+    "nothingYet": "अभी कुछ बिल्ड नहीं हुआ",
+    "outputs": "आउटपुट",
+    "open": "खोलें",
+    "openFile": "{{file}} खोलें",
+    "formats": "कॉन्फ़िगर किए गए फ़ॉर्मैट",
+    "formatBuilt": "{{format}} · बिल्ड हुआ",
+    "formatNotBuilt": "{{format}} · अभी बिल्ड नहीं हुआ",
+    "noFormats": "कोई फ़ॉर्मैट कॉन्फ़िगर नहीं है।",
+    "formatsHint": "{{command}} ये फ़ॉर्मैट बनाता है। इन्हें {{file}} → {{key}} में बदलें।",
+    "lastBuild": "पिछला बिल्ड",
+    "succeeded": "{{when}} बिल्ड हुआ",
+    "failed": "पिछला बिल्ड विफल रहा (एग्ज़िट कोड {{code}})",
+    "failedNoCode": "पिछला बिल्ड विफल रहा",
+    "showOutput": "आउटपुट दिखाएँ",
+    "noBuildYet": "डैशबोर्ड शुरू होने के बाद से कोई बिल्ड नहीं चला।",
+    "staticCopy": "{{command}} इस डैशबोर्ड को एक पेज के रूप में भी लिखता है, जिसे आप खोल या साझा कर सकते हैं: {{path}}।"
+  },
+  "notes": {
+    "count_one": "{{count}} नोट",
+    "count_other": "{{count}} नोट्स",
+    "referenceCount_one": "{{count}} संदर्भ फ़ाइल",
+    "referenceCount_other": "{{count}} संदर्भ फ़ाइलें",
+    "filterLabel": "नोट्स फ़िल्टर करें",
+    "filterPlaceholder": "शीर्षक या फ़ाइल से फ़िल्टर करें",
+    "noMatch": "कोई नोट मेल नहीं खाता।",
+    "selected": "चुना गया नोट",
+    "reference": "संदर्भ सामग्री",
+    "referenceHint": "{{folder}} की फ़ाइलें सूचीबद्ध हैं, यहाँ खोली नहीं जातीं।",
+    "empty": "अभी कोई नोट नहीं है।",
+    "emptyHint": "नोट्स {{folder}} में रहते हैं।"
+  },
+  "book": {
+    "unavailable": "जब तक config.yaml पढ़ी नहीं जा सकती, पुस्तक का विवरण उपलब्ध नहीं है।",
+    "details": "विवरण",
+    "typography": "टाइपोग्राफ़ी",
+    "typographyHint": "प्रोजेक्ट प्रकार के डिफ़ॉल्ट, जिन्हें {{file}} → {{key}} बदलता है।",
+    "printLayout": "प्रिंट लेआउट",
+    "noPreset": "प्रिंट प्रीसेट तय नहीं किया जा सका।",
+    "overrides": "{{file}} में बदलाव",
+    "printPresetHint": "{{file}} में {{key}} से सेट करें।",
+    "options": "विकल्प",
+    "cover": "कवर",
+    "coverAlt": "{{title}} का कवर",
+    "noCover": "कोई कवर छवि नहीं। {{file}} में {{key}} सेट करें।",
+    "themeAndFormats": "थीम और फ़ॉर्मैट",
+    "theme": "थीम",
+    "formats": "फ़ॉर्मैट",
+    "extensions": "एक्सटेंशन",
+    "kinds": {
+      "type": "प्रकार",
+      "format": "फ़ॉर्मैट",
+      "preset": "प्रीसेट",
+      "theme": "थीम"
+    },
+    "builtIn": "अंतर्निहित ({{count}})",
+    "inUse": "उपयोग में",
+    "extensionsHint": "एक्सटेंशन प्रोजेक्ट के अपने फ़ोल्डरों या npm पैकेजों से आते हैं।",
+    "source": {
+      "builtin": "अंतर्निहित",
+      "project": "यह प्रोजेक्ट",
+      "package": "npm पैकेज"
+    }
+  },
+  "translations": {
+    "languages_one": "{{count}} भाषा",
+    "languages_other": "{{count}} भाषाएँ",
+    "translationOf": "{{project}} का अनुवाद",
+    "isTranslation": "यह प्रोजेक्ट एक अनुवाद है",
+    "sourceProject": "स्रोत प्रोजेक्ट",
+    "sourceLanguage": "स्रोत भाषा",
+    "targetLanguage": "लक्ष्य भाषा",
+    "followFromSource": "सभी अनुवादों पर नज़र रखने के लिए स्रोत प्रोजेक्ट का डैशबोर्ड खोलें।",
+    "choose": "अनुवाद चुनें",
+    "ofTotal": "{{total}} में से {{done}}",
+    "status": {
+      "translated": "अनूदित",
+      "outdated": "पुराना",
+      "untranslated": "अनूदित नहीं",
+      "missingSource": "स्रोत गायब"
+    },
+    "glossary": "शब्दावली",
+    "glossaryTerms_one": "{{count}} में से {{done}} शब्द",
+    "glossaryTerms_other": "{{count}} में से {{done}} शब्द",
+    "noGlossary": "कोई शब्दावली नहीं",
+    "files": "फ़ाइलें",
+    "noFiles": "अभी कोई अध्याय फ़ाइल नहीं।",
+    "all": "सभी",
+    "filterByState": "स्थिति से फ़िल्टर करें",
+    "showing": "{{total}} में से {{shown}} दिखाई जा रही हैं",
+    "commands": "{{folder}} में {{commands}} चलाएँ।",
+    "empty": "अभी कोई अनुवाद नहीं।",
+    "emptyHint": "{{command}} {{folder}} में एक अनुवाद बनाता है।"
+  },
+  "section": {
+    "dedication": "समर्पण",
+    "epigraph": "अधिवचन",
+    "preface": "भूमिका",
+    "foreword": "प्राक्कथन",
+    "prologue": "प्रस्तावना",
+    "epilogue": "उपसंहार",
+    "afterword": "परिशिष्ट लेख",
+    "appendix": "परिशिष्ट",
+    "author_note": "लेखक की टिप्पणी"
+  },
+  "document": {
+    "synopsis": "सारांश",
+    "backcover": "पिछला आवरण",
+    "thesis": "थीसिस",
+    "abstract": "सार",
+    "outline": {
+      "plot": "कथानक",
+      "contents": "विषय-सूची",
+      "structure": "संरचना"
+    },
+    "style": "शैली",
+    "timeline": "समयरेखा",
+    "bibliography": "संदर्भ-सूची"
+  }
+}
