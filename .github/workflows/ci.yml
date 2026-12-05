@@ -7,16 +7,27 @@ on:
     branches: [main]
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
-
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        node: [24]
+        # The oldest Node the tests run on: vitest needs 20, while package.json accepts 18.
+        include:
+          - os: ubuntu-latest
+            node: 20
+    runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: 22
-
+          node-version: ${{ matrix.node }}
+          cache: npm
       - run: npm ci
+      # The dependencies that ship with the package, without a known critical vulnerability.
+      # The level becomes high once puppeteer-core can move to 26, which needs Node 22.12.
+      - run: npm audit --omit=dev --audit-level=critical
+        if: matrix.os == 'ubuntu-latest' && matrix.node == 24
       - run: npm run build
       - run: npm test
