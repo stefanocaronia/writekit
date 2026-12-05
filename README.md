@@ -69,6 +69,14 @@ wk build html
 
 Open the generated file in `build/` with your browser. That's your book.
 
+### 5. See the whole project
+
+```bash
+wk dashboard
+```
+
+A dashboard opens in your browser: your plan, chapters with a live preview of the book, characters and places, the timeline, statistics and anything that needs fixing. It only shows — it never changes your files — and it updates while you write. See [Dashboard](#dashboard).
+
 ## What's inside a project
 
 When you create a project, writekit generates this structure:
@@ -286,7 +294,24 @@ Each target is a full writekit project — `wk check` and `wk build` work on it 
 
 ### Dashboard
 
-`wk dashboard` opens the project dashboard in your browser: chapters with their word counts and drafts, the outline, characters, locations and the other collections of the project type, the timeline, notes, statistics, the problems `wk check` finds, and the built files with what changed since the last build. It is read-only — it never changes your files — and updates by itself while you write. Its only actions are "check again" and "build". It shows a live preview of the book as `wk build html` would make it, rendered in memory without touching `build/`.
+`wk dashboard` opens the project dashboard in your browser. It is read-only — it never changes your files — and updates by itself while you write. Its only actions are "check again" and "build".
+
+What it shows depends on the project type; for a novel:
+
+| Screen | What it shows |
+|---|---|
+| Overview | Words, chapters written, drafts, the length of each chapter, the main problems, what changed since the last build |
+| Plan | The planning documents — synopsis, plot with its acts, back cover, style — each readable in full, with the ones still missing or unreadable |
+| Book | The details of `config.yaml`, the cover, typography, print layout, theme, formats and the extensions in use |
+| Manuscript | Chapters by part with front and back matter, and a live preview of the book as `wk build html` would make it, rendered in memory without touching `build/` |
+| Outline | The chapter-by-chapter plan with POV, characters and location, compared with what is written |
+| Timeline | Events in chronological order linked to their chapters, and where the telling departs from the chronology |
+| Characters, Locations… | One screen per collection of the project type (arguments and concepts for an essay): each entry with the chapters it appears in, its relationships and its sheet |
+| Notes | Your notes, readable, and the reference files |
+| Problems | Everything `wk check` finds, filtered by severity and area, with a hint on how to fix it |
+| Statistics | Totals, words by part, drafts, most used words, longest and shortest chapters |
+| Translations | Progress of each translation: translated, out of date, not translated, glossary |
+| Builds | The built files with their state, and the output of the last build |
 
 | Command | What it does |
 |---|---|
